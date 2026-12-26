@@ -21,6 +21,12 @@ class TestChangedModels(unittest.TestCase):
         self.assertEqual(models_to_build([], "[build-all]"), PUBLISHED)
         self.assertEqual(models_to_build([], "[build: nonsense]"), [])
 
+    def test_mansion_nightstand_in_published(self):
+        self.assertIn("mansion_nightstand", PUBLISHED)
+
+    def test_mansion_nightstand_script_triggers_rebuild(self):
+        self.assertEqual(models_to_build(["scripts/mansion_nightstand.py"], "add furniture"), ["mansion_nightstand"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -23,12 +23,13 @@ import clay_chibi  # noqa: E402
 import gorilla  # noqa: E402
 import lizard_refined  # noqa: E402
 import lizard_warrior  # noqa: E402
+import mansion_nightstand  # noqa: E402
 import round_buddy  # noqa: E402
 import snow_buddy  # noqa: E402
 import export_model  # noqa: E402
 
 GENERATOR_VERSION = "0.2.0"
-DEFAULT_NAMES = {"chibi_humanoid": "Forge Kid", "clay_chibi": "Clay Chibi", "gorilla": "Gorilla", "round_buddy": "Round Buddy", "snow_buddy": "Snow Buddy", "lizard_warrior": "Lizard Warrior", "lizard_refined": "Lizard Warrior Refined"}
+DEFAULT_NAMES = {"chibi_humanoid": "Forge Kid", "clay_chibi": "Clay Chibi", "gorilla": "Gorilla", "round_buddy": "Round Buddy", "snow_buddy": "Snow Buddy", "lizard_warrior": "Lizard Warrior", "lizard_refined": "Lizard Warrior Refined", "mansion_nightstand": "Nightstand"}
 
 # --- T-pose construction parameters (the validator re-checks these on the exported GLB) ---
 SHOULDER_Z = 0.645
@@ -361,14 +362,16 @@ def main():
         parts, bone_list = gorilla.build(a, material, part), gorilla.bones()
     elif a.model_type == "snow_buddy":
         parts, bone_list = snow_buddy.build(a, material), snow_buddy.bones()
+    elif a.model_type == "mansion_nightstand":
+        parts, bone_list = mansion_nightstand.build(a, material, part), mansion_nightstand.bones()
     else:
         parts, bone_list = build_character(a), BONES
     rig = None if a.no_rig else build_rig(parts, bone_list)
-    tpose = tpose_selfcheck(parts)
+    deform = deformation_selftest(rig, parts) if rig and a.model_type not in ["mansion_nightstand"] else None
+    tpose = tpose_selfcheck(parts) if a.model_type not in ["mansion_nightstand"] else {"pass": True}
     if not tpose["pass"]:
         raise SystemExit(f"T-pose self-check failed: {tpose}")
-    deform = deformation_selftest(rig, parts) if rig else None
-    if deform and not deform["pass"]:
+    if deform and deform.get("pass", False) is not True:
         raise SystemExit(f"Rig deformation self-test failed: {deform}")
 
     files = {"glb": export_model.export_glb(os.path.join(a.out, f"{slug}.glb"))}
