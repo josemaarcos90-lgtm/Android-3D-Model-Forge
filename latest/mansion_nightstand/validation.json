@@ -1,0 +1,91 @@
+{
+  "overall": "PASS",
+  "glb": "nightstand.glb",
+  "checks": [
+    {
+      "check": "glb_exists_nonempty",
+      "pass": true,
+      "detail": "out/nightstand.glb"
+    },
+    {
+      "check": "glb_structure_valid",
+      "pass": true,
+      "detail": "9 meshes, 2118 verts, 4200 tris"
+    },
+    {
+      "check": "triangle_budget",
+      "pass": true,
+      "detail": "4200 tris (limit 12,000)"
+    },
+    {
+      "check": "expected_parts_present",
+      "pass": true,
+      "detail": "5 parts"
+    },
+    {
+      "check": "height_in_range",
+      "pass": true,
+      "detail": "height 0.600m (expected 0.5-0.7m)"
+    },
+    {
+      "check": "grounded",
+      "pass": true,
+      "detail": "min z 0.0000m"
+    },
+    {
+      "check": "interactive_parts_found",
+      "pass": true,
+      "detail": "found: ['Drawer_Front']"
+    }
+  ],
+  "summary": {
+    "valid": true,
+    "bytes": 110580,
+    "meshes": 9,
+    "mesh_nodes": [
+      "Drawer_Front",
+      "Handle_Front",
+      "Leg_-1_-1",
+      "Leg_-1_1",
+      "Leg_1_-1",
+      "Leg_1_1",
+      "LowerCompartment",
+      "MainBody",
+      "TopSlab"
+    ],
+    "vertices": 2118,
+    "triangles": 4200,
+    "materials": [
+      "Brass",
+      "TopWood",
+      "Wood",
+      "WoodInner"
+    ],
+    "primitives_without_material": 0,
+    "skins": 1,
+    "joints": [
+      "drawer_front",
+      "root"
+    ],
+    "skinned_primitives": 9,
+    "generator": "Khronos glTF Blender I/O v4.2.70"
+  },
+  "dimensions_m": {
+    "height": 0.5999,
+    "size_xyz": [
+      0.5398,
+      0.4848,
+      0.5999
+    ],
+    "bbox_min": [
+      -0.2699,
+      -0.2449,
+      0.0
+    ],
+    "bbox_max": [
+      0.2699,
+      0.2399,
+      0.5999
+    ]
+  }
+}

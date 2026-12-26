@@ -1,0 +1,77 @@
+{
+  "generator": "mansion_nightstand",
+  "generator_version": "0.2.0",
+  "blender": "4.2.3 LTS",
+  "name": "Nightstand",
+  "slug": "nightstand",
+  "colors": {
+    "skin": "default",
+    "hair": "default",
+    "shirt": "#E8553D",
+    "shorts": "#2F4A8A",
+    "shoes": "#F4F1EA"
+  },
+  "parts": 9,
+  "triangles": 4200,
+  "vertices": 2118,
+  "materials": [
+    "Brass",
+    "TopWood",
+    "Wood",
+    "WoodInner"
+  ],
+  "bbox_min_m": [
+    -0.2699,
+    -0.2449,
+    -0.0
+  ],
+  "bbox_max_m": [
+    0.2699,
+    0.2399,
+    0.5999
+  ],
+  "rig": {
+    "bones": 2,
+    "skinning": "blended distance weights"
+  },
+  "tpose_selfcheck": {
+    "pass": true
+  },
+  "deformation_selftest": null,
+  "files": {
+    "glb": "nightstand.glb",
+    "blend": "nightstand.blend",
+    "previews": [
+      {
+        "view": "front",
+        "file": "nightstand-front.png",
+        "frame_extent": [
+          0.359,
+          0.641,
+          0.167,
+          0.484
+        ]
+      },
+      {
+        "view": "three-quarter",
+        "file": "nightstand-three-quarter.png",
+        "frame_extent": [
+          0.33,
+          0.669,
+          0.16,
+          0.519
+        ]
+      },
+      {
+        "view": "back",
+        "file": "nightstand-back.png",
+        "frame_extent": [
+          0.359,
+          0.641,
+          0.167,
+          0.484
+        ]
+      }
+    ]
+  }
+}

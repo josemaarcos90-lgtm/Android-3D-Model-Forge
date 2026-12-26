@@ -1,0 +1,1 @@
+run=1 type=mansion_nightstand status=success sha=c3e0ba59866f6ee3066ff33fd73b894bbabf84e6
