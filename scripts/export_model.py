@@ -95,9 +95,9 @@ def render_previews(parts, out_dir, slug, model_type=None):
         # Furniture views: farther back and higher than characters so the full
         # height (ground to top) fits inside the frame without clipping y0/y1.
         views = {
-            "front": ((0, -3.6, 0.9), (0, 0, 0.6)),
-            "three-quarter": ((2.6, -2.6, 1.1), (0, 0, 0.6)),
-            "back": ((0, 3.6, 1.1), (0, 0, 0.7)),
+            "front": ((0, -4.0, 1.4), (0, 0, 0.6)),
+            "three-quarter": ((2.9, -2.9, 1.4), (0, 0, 0.6)),
+            "back": ((0, 4.0, 1.4), (0, 0, 0.6)),
         }
     else:
         views = {
