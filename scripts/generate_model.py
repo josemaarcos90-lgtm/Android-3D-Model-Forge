@@ -25,12 +25,13 @@ import lizard_refined  # noqa: E402
 import lizard_warrior  # noqa: E402
 import mansion_dresser  # noqa: E402
 import mansion_nightstand  # noqa: E402
+import mansion_wardrobe  # noqa: E402
 import round_buddy  # noqa: E402
 import snow_buddy  # noqa: E402
 import export_model  # noqa: E402
 
 GENERATOR_VERSION = "0.2.0"
-DEFAULT_NAMES = {"chibi_humanoid": "Forge Kid", "clay_chibi": "Clay Chibi", "gorilla": "Gorilla", "round_buddy": "Round Buddy", "snow_buddy": "Snow Buddy", "lizard_warrior": "Lizard Warrior", "lizard_refined": "Lizard Warrior Refined", "mansion_nightstand": "Nightstand", "mansion_dresser": "80s Dresser"}
+DEFAULT_NAMES = {"chibi_humanoid": "Forge Kid", "clay_chibi": "Clay Chibi", "gorilla": "Gorilla", "round_buddy": "Round Buddy", "snow_buddy": "Snow Buddy", "lizard_warrior": "Lizard Warrior", "lizard_refined": "Lizard Warrior Refined", "mansion_nightstand": "Nightstand", "mansion_dresser": "80s Dresser", "mansion_wardrobe": "Wardrobe"}
 
 # --- T-pose construction parameters (the validator re-checks these on the exported GLB) ---
 SHOULDER_Z = 0.645
@@ -367,11 +368,13 @@ def main():
         parts, bone_list = mansion_nightstand.build(a, material, part), mansion_nightstand.bones()
     elif a.model_type == "mansion_dresser":
         parts, bone_list = mansion_dresser.build(a, material, part), mansion_dresser.bones()
+    elif a.model_type == "mansion_wardrobe":
+        parts, bone_list = mansion_wardrobe.build(a, material, part), mansion_wardrobe.bones()
     else:
         parts, bone_list = build_character(a), BONES
     rig = None if a.no_rig else build_rig(parts, bone_list)
-    deform = deformation_selftest(rig, parts) if rig and a.model_type not in ["mansion_nightstand", "mansion_dresser"] else None
-    tpose = tpose_selfcheck(parts) if a.model_type not in ["mansion_nightstand", "mansion_dresser"] else {"pass": True}
+    deform = deformation_selftest(rig, parts) if rig and a.model_type not in ["mansion_nightstand", "mansion_dresser", "mansion_wardrobe"] else None
+    tpose = tpose_selfcheck(parts) if a.model_type not in ["mansion_nightstand", "mansion_dresser", "mansion_wardrobe"] else {"pass": True}
     if not tpose["pass"]:
         raise SystemExit(f"T-pose self-check failed: {tpose}")
     if deform and deform.get("pass", False) is not True:

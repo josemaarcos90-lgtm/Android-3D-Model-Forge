@@ -17,6 +17,7 @@ import glb_inspect  # noqa: E402
 
 EXPECTED_PARTS = {
     "mansion_nightstand": ["MainBody", "TopSlab", "Drawer_Front", "Handle_Front", "LowerCompartment"],
+    "mansion_wardrobe": ["MainBody", "Interior", "Door_L", "Door_R", "Drawer_01_Front", "Drawer_01_Inner", "Drawer_02_Front", "Drawer_02_Inner", "Handle_L", "Handle_R"],
     "mansion_dresser": [
         "MainBody", "TopInner", "TopFrontBorder", "TopBackBorder", "TopLeftBorder", "TopRightBorder",
         "Leg_1_1", "Leg_1_-1", "Leg_-1_1", "Leg_-1_-1",
@@ -33,6 +34,7 @@ EXPECTED_PARTS = {
 HEIGHT_RANGE = {
     "mansion_nightstand": (0.5, 0.7),
     "mansion_dresser": (1.0, 1.4),
+    "mansion_wardrobe": (1.8, 2.3),
 }
 
 def parse_args():
