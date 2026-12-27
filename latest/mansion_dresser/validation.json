@@ -1,0 +1,188 @@
+{
+  "overall": "PASS",
+  "glb": "80s-dresser.glb",
+  "checks": [
+    {
+      "check": "glb_exists_nonempty",
+      "pass": true,
+      "detail": "out/80s-dresser.glb"
+    },
+    {
+      "check": "glb_structure_valid",
+      "pass": true,
+      "detail": "32 meshes, 3328 verts, 6460 tris"
+    },
+    {
+      "check": "triangle_budget",
+      "pass": true,
+      "detail": "6460 tris (limit 12,000)"
+    },
+    {
+      "check": "expected_parts_present",
+      "pass": true,
+      "detail": "32 parts"
+    },
+    {
+      "check": "five_separate_drawers",
+      "pass": true,
+      "detail": "found 5 drawer fronts (expected 5)"
+    },
+    {
+      "check": "hollow_interior",
+      "pass": true,
+      "detail": "found 5 drawer inners (expected 5)"
+    },
+    {
+      "check": "embedded_textures",
+      "pass": true,
+      "detail": "0 parts missing textures"
+    },
+    {
+      "check": "height_in_range",
+      "pass": true,
+      "detail": "height 1.200m (expected 1.0-1.4m)"
+    },
+    {
+      "check": "grounded",
+      "pass": true,
+      "detail": "min z 0.0000m"
+    },
+    {
+      "check": "interactive_parts_found",
+      "pass": true,
+      "detail": "found: ['Drawer_01_Bevel', 'Drawer_01_Front', 'Drawer_01_Inner', 'Drawer_02_Bevel', 'Drawer_02_Front', 'Drawer_02_Inner', 'Drawer_03_Bevel', 'Drawer_03_Front', 'Drawer_03_Inner', 'Drawer_04_Bevel', 'Drawer_04_Front', 'Drawer_04_Inner', 'Drawer_05_Bevel', 'Drawer_05_Front', 'Drawer_05_Inner']"
+    },
+    {
+      "check": "drawer_bones",
+      "pass": true,
+      "detail": "found 5 (expected 5)"
+    },
+    {
+      "check": "drawer_01_slide_0_35m",
+      "pass": true,
+      "detail": "0.050m of the box still inside when open"
+    },
+    {
+      "check": "drawer_01_front_visible",
+      "pass": true,
+      "detail": "front y -0.450, carcass starts at -0.420"
+    },
+    {
+      "check": "drawer_02_slide_0_35m",
+      "pass": true,
+      "detail": "0.050m of the box still inside when open"
+    },
+    {
+      "check": "drawer_02_front_visible",
+      "pass": true,
+      "detail": "front y -0.450, carcass starts at -0.420"
+    },
+    {
+      "check": "drawer_03_slide_0_35m",
+      "pass": true,
+      "detail": "0.050m of the box still inside when open"
+    },
+    {
+      "check": "drawer_03_front_visible",
+      "pass": true,
+      "detail": "front y -0.450, carcass starts at -0.420"
+    },
+    {
+      "check": "drawer_04_slide_0_35m",
+      "pass": true,
+      "detail": "0.050m of the box still inside when open"
+    },
+    {
+      "check": "drawer_04_front_visible",
+      "pass": true,
+      "detail": "front y -0.450, carcass starts at -0.420"
+    },
+    {
+      "check": "drawer_05_slide_0_35m",
+      "pass": true,
+      "detail": "0.050m of the box still inside when open"
+    },
+    {
+      "check": "drawer_05_front_visible",
+      "pass": true,
+      "detail": "front y -0.450, carcass starts at -0.420"
+    }
+  ],
+  "summary": {
+    "valid": true,
+    "bytes": 183036,
+    "meshes": 32,
+    "mesh_nodes": [
+      "BackWall",
+      "BottomShelf",
+      "Drawer_01_Bevel",
+      "Drawer_01_Front",
+      "Drawer_01_Inner",
+      "Drawer_02_Bevel",
+      "Drawer_02_Front",
+      "Drawer_02_Inner",
+      "Drawer_03_Bevel",
+      "Drawer_03_Front",
+      "Drawer_03_Inner",
+      "Drawer_04_Bevel",
+      "Drawer_04_Front",
+      "Drawer_04_Inner",
+      "Drawer_05_Bevel",
+      "Drawer_05_Front",
+      "Drawer_05_Inner",
+      "Handle_01",
+      "Handle_02",
+      "Handle_03",
+      "Handle_04",
+      "Handle_05",
+      "Leg_-1_-1",
+      "Leg_-1_1",
+      "Leg_1_-1",
+      "Leg_1_1",
+      "MainBody",
+      "TopBackBorder",
+      "TopFrontBorder",
+      "TopInner",
+      "TopLeftBorder",
+      "TopRightBorder"
+    ],
+    "vertices": 3328,
+    "triangles": 6460,
+    "materials": [
+      "Brass",
+      "TopWood",
+      "Wood",
+      "WoodInner"
+    ],
+    "primitives_without_material": 0,
+    "skins": 1,
+    "joints": [
+      "drawer_01",
+      "drawer_02",
+      "drawer_03",
+      "drawer_04",
+      "drawer_05",
+      "root"
+    ],
+    "skinned_primitives": 32,
+    "generator": "Khronos glTF Blender I/O v4.2.70"
+  },
+  "dimensions_m": {
+    "height": 1.2,
+    "size_xyz": [
+      0.5,
+      0.915,
+      1.2
+    ],
+    "bbox_min": [
+      -0.25,
+      -0.465,
+      0.0
+    ],
+    "bbox_max": [
+      0.25,
+      0.45,
+      1.2
+    ]
+  }
+}

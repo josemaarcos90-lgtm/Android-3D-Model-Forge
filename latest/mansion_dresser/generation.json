@@ -12,8 +12,8 @@
     "shoes": "#F4F1EA"
   },
   "parts": 32,
-  "triangles": 7064,
-  "vertices": 3596,
+  "triangles": 6460,
+  "vertices": 3328,
   "materials": [
     "Brass",
     "TopWood",
@@ -22,13 +22,13 @@
   ],
   "bbox_min_m": [
     -0.25,
-    -0.45,
-    -0.54
+    -0.465,
+    -0.0
   ],
   "bbox_max_m": [
     0.25,
-    0.46,
-    1.1999
+    0.45,
+    1.2
   ],
   "rig": {
     "bones": 6,
@@ -46,30 +46,30 @@
         "view": "front",
         "file": "80s-dresser-front.png",
         "frame_extent": [
-          0.383,
-          0.617,
-          0.225,
-          0.884
+          0.336,
+          0.664,
+          0.117,
+          0.866
         ]
       },
       {
         "view": "three-quarter",
         "file": "80s-dresser-three-quarter.png",
         "frame_extent": [
-          0.32,
-          0.731,
-          0.208,
-          0.883
+          0.301,
+          0.807,
+          0.124,
+          0.833
         ]
       },
       {
         "view": "back",
         "file": "80s-dresser-back.png",
         "frame_extent": [
-          0.395,
-          0.605,
-          0.129,
-          0.832
+          0.355,
+          0.645,
+          0.133,
+          0.795
         ]
       }
     ]
