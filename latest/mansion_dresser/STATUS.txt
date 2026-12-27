@@ -1,1 +1,1 @@
-run=19 type=mansion_dresser status=failure sha=8ef188b47d65bb06e84ee94002d1cdf746a8f03b
+run=20 type=mansion_dresser status=failure sha=f11bc45ef696fc35ea970e4cdf05f02f0ad182fe
