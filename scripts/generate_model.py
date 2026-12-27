@@ -381,7 +381,7 @@ def main():
     if a.blend:
         files["blend"] = export_model.save_blend(os.path.join(a.out, f"{slug}.blend"))
     if a.render:
-        files["previews"] = export_model.render_previews(parts, a.out, slug)
+        files["previews"] = export_model.render_previews(parts, a.out, slug, a.model_type)
 
     tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in parts)
     lo = Vector((1e9,) * 3)

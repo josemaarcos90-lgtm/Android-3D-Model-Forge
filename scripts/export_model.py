@@ -88,13 +88,22 @@ def _framing(scene, cam, parts):
     return min(xs), max(xs), min(ys), max(ys)
 
 
-def render_previews(parts, out_dir, slug):
+def render_previews(parts, out_dir, slug, model_type=None):
     scene, cam = _setup_scene()
-    views = {
-        "front": ((0, -2.9, 0.68), (0, 0, 0.64)),
-        "three-quarter": ((1.9, -2.2, 1.15), (0, 0, 0.62)),
-        "back": ((0, 2.9, 0.68), (0, 0, 0.64)),
-    }
+    # Views tuned for characters (~1.3m) vs furniture (wider, different proportions)
+    if model_type and model_type.startswith("mansion_"):
+        # Furniture views: lower camera, more centered on object
+        views = {
+            "front": ((0, -2.5, 0.5), (0, 0, 0.5)),      # Lower front, centered vertically
+            "three-quarter": ((1.7, -1.7, 0.75), (0, 0, 0.5)),
+            "back": ((0, 2.5, 0.5), (0, 0, 0.5)),
+        }
+    else:
+        views = {
+            "front": ((0, -2.9, 0.68), (0, 0, 0.64)),
+            "three-quarter": ((1.9, -2.2, 1.15), (0, 0, 0.62)),
+            "back": ((0, 2.9, 0.68), (0, 0, 0.64)),
+        }
     # views are tuned for a ~1.3 m figure; scale the camera distance for bigger/wider models
     pts = [o.matrix_world @ v.co for o in parts for v in o.data.vertices]
     size = max(max(p.x for p in pts) - min(p.x for p in pts), max(p.z for p in pts))
