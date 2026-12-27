@@ -30,299 +30,300 @@ test_filter_strips_unsafe_chars (test_timeline.TimelineTest.test_filter_strips_u
 test_shots_cover_all_frames_without_gaps (test_timeline.TimelineTest.test_shots_cover_all_frames_without_gaps) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.001s
+Ran 17 tests in 0.002s
 
 OK (skipped=3)
-04:58:59 | INFO: Starting glTF 2.0 export
-04:58:59 | INFO: Extracting primitive: BackWall
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: BottomShelf
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_01_Bevel
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_01_Front
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_01_Inner
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_02_Bevel
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_02_Front
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_02_Inner
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_03_Bevel
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_03_Front
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_03_Inner
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_04_Bevel
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_04_Front
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_04_Inner
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_05_Bevel
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_05_Front
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Drawer_05_Inner
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Handle_01
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Handle_02
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Handle_03
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Handle_04
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Handle_05
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Leg_-1_-1
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Leg_-1_1
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Leg_1_-1
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: Leg_1_1
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: MainBody
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: TopBackBorder
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: TopFrontBorder
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: TopInner
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: TopLeftBorder
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Extracting primitive: TopRightBorder
-04:58:59 | INFO: Primitives created: 1
-04:58:59 | INFO: Finished glTF 2.0 export in 0.06133246421813965 s
+05:02:57 | INFO: Starting glTF 2.0 export
+05:02:57 | INFO: Extracting primitive: BackWall
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: BottomShelf
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_01_Bevel
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_01_Front
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_01_Inner
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_02_Bevel
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_02_Front
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_02_Inner
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_03_Bevel
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_03_Front
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_03_Inner
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_04_Bevel
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_04_Front
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_04_Inner
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_05_Bevel
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_05_Front
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Drawer_05_Inner
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Handle_01
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Handle_02
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Handle_03
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Handle_04
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Handle_05
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Leg_-1_-1
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Leg_-1_1
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Leg_1_-1
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: Leg_1_1
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: MainBody
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: TopBackBorder
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: TopFrontBorder
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: TopInner
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: TopLeftBorder
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Extracting primitive: TopRightBorder
+05:02:57 | INFO: Primitives created: 1
+05:02:57 | INFO: Finished glTF 2.0 export in 0.09511518478393555 s
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
 Info: Total files 0 | Changed 0 | Failed 0
-Fra:1 Mem:18.98M (Peak 18.98M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MainBody
-Fra:1 Mem:18.98M (Peak 18.98M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BackWall
-Fra:1 Mem:19.05M (Peak 19.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BottomShelf
-Fra:1 Mem:19.10M (Peak 19.10M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopInner
-Fra:1 Mem:19.11M (Peak 19.11M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopFrontBorder
-Fra:1 Mem:19.12M (Peak 19.12M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopBackBorder
-Fra:1 Mem:19.15M (Peak 19.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Floor
-Fra:1 Mem:19.15M (Peak 19.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopRightBorder
-Fra:1 Mem:19.16M (Peak 19.16M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Bevel
-Fra:1 Mem:19.17M (Peak 19.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_1_1
-Fra:1 Mem:19.17M (Peak 19.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_05
-Fra:1 Mem:19.23M (Peak 19.23M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_1_-1
-Fra:1 Mem:19.24M (Peak 19.24M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Inner
-Fra:1 Mem:19.25M (Peak 19.25M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_1
-Fra:1 Mem:19.26M (Peak 19.26M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Front
-Fra:1 Mem:19.29M (Peak 19.29M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_-1
-Fra:1 Mem:19.31M (Peak 19.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Front
-Fra:1 Mem:19.33M (Peak 19.33M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Bevel
-Fra:1 Mem:19.33M (Peak 19.33M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Inner
-Fra:1 Mem:19.34M (Peak 19.34M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_04
-Fra:1 Mem:19.35M (Peak 19.35M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Bevel
-Fra:1 Mem:19.37M (Peak 19.37M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Front
-Fra:1 Mem:19.38M (Peak 19.38M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Inner
-Fra:1 Mem:19.39M (Peak 19.39M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Inner
-Fra:1 Mem:19.39M (Peak 19.39M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Front
-Fra:1 Mem:19.41M (Peak 19.41M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_02
-Fra:1 Mem:19.44M (Peak 19.44M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Bevel
-Fra:1 Mem:19.45M (Peak 19.45M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_03
-Fra:1 Mem:19.45M (Peak 19.45M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Bevel
-Fra:1 Mem:19.50M (Peak 19.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Front
-Fra:1 Mem:19.50M (Peak 19.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Inner
-Fra:1 Mem:19.53M (Peak 19.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:1 Mem:18.98M (Peak 19.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading TopWood_grain
-Fra:1 Mem:18.98M (Peak 19.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Wood_grain
-Fra:1 Mem:18.98M (Peak 19.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading WoodInner_grain
-Fra:1 Mem:20.81M (Peak 23.98M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Waiting for render to start
-Fra:1 Mem:20.81M (Peak 23.98M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:1 Mem:20.81M (Peak 23.98M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Scene
-Fra:1 Mem:20.81M (Peak 23.98M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Shaders
-Fra:1 Mem:20.89M (Peak 23.98M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Procedurals
-Fra:1 Mem:20.89M (Peak 23.98M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Background
-Fra:1 Mem:20.89M (Peak 23.98M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Camera
-Fra:1 Mem:20.89M (Peak 23.98M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Meshes Flags
-Fra:1 Mem:20.89M (Peak 23.98M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Objects
-Fra:1 Mem:20.89M (Peak 23.98M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:1 Mem:20.90M (Peak 23.98M) | Time:00:00.01 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:1 Mem:20.90M (Peak 23.98M) | Time:00:00.01 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Particle Systems
-Fra:1 Mem:20.90M (Peak 23.98M) | Time:00:00.01 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:1 Mem:20.90M (Peak 23.98M) | Time:00:00.01 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Meshes
-Fra:1 Mem:21.01M (Peak 23.98M) | Time:00:00.01 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:1 Mem:21.16M (Peak 23.98M) | Time:00:00.01 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:1 Mem:21.16M (Peak 23.98M) | Time:00:00.01 | Mem:3.16M, Peak:3.16M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:1 Mem:21.16M (Peak 23.98M) | Time:00:00.01 | Mem:3.16M, Peak:3.16M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:1 Mem:21.16M (Peak 23.98M) | Time:00:00.01 | Mem:3.37M, Peak:3.37M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:1 Mem:21.16M (Peak 23.98M) | Time:00:00.01 | Mem:3.62M, Peak:3.83M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:1 Mem:21.16M (Peak 23.98M) | Time:00:00.01 | Mem:3.62M, Peak:3.83M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.62M, Peak:3.83M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Objects Flags
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Images
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Camera Volume
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Lights
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Integrator
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Film
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.86M, Peak:3.94M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Updating Baking
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:1 Mem:21.40M (Peak 23.98M) | Time:00:00.01 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Sample 0/48
-Fra:1 Mem:67.81M (Peak 67.81M) | Time:00:00.43 | Remaining:00:19.89 | Mem:50.35M, Peak:50.35M | Scene, ViewLayer | Sample 1/48
-Fra:1 Mem:87.34M (Peak 116.64M) | Time:00:24.85 | Mem:50.35M, Peak:50.35M | Scene, ViewLayer | Sample 48/48
-Fra:1 Mem:87.34M (Peak 116.64M) | Time:00:24.85 | Mem:50.35M, Peak:50.35M | Scene, ViewLayer | Finished
+Fra:1 Mem:28.95M (Peak 28.95M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MainBody
+Fra:1 Mem:29.05M (Peak 29.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Floor
+Fra:1 Mem:29.04M (Peak 29.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Bevel
+Fra:1 Mem:29.05M (Peak 29.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_05
+Fra:1 Mem:29.14M (Peak 29.14M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopInner
+Fra:1 Mem:29.15M (Peak 29.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopFrontBorder
+Fra:1 Mem:29.18M (Peak 29.18M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopBackBorder
+Fra:1 Mem:29.20M (Peak 29.20M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopLeftBorder
+Fra:1 Mem:29.20M (Peak 29.20M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Inner
+Fra:1 Mem:29.21M (Peak 29.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopRightBorder
+Fra:1 Mem:29.22M (Peak 29.22M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Front
+Fra:1 Mem:29.23M (Peak 29.23M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_1_1
+Fra:1 Mem:29.27M (Peak 29.27M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_1_-1
+Fra:1 Mem:29.27M (Peak 29.27M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Bevel
+Fra:1 Mem:29.29M (Peak 29.29M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_1
+Fra:1 Mem:29.31M (Peak 29.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_04
+Fra:1 Mem:29.34M (Peak 29.34M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_-1
+Fra:1 Mem:29.39M (Peak 29.39M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Front
+Fra:1 Mem:29.42M (Peak 29.42M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Inner
+Fra:1 Mem:29.43M (Peak 29.43M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_01
+Fra:1 Mem:29.43M (Peak 29.43M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Front
+Fra:1 Mem:29.52M (Peak 29.52M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Inner
+Fra:1 Mem:29.52M (Peak 29.52M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Inner
+Fra:1 Mem:29.52M (Peak 29.52M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_02
+Fra:1 Mem:29.55M (Peak 29.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Front
+Fra:1 Mem:29.61M (Peak 29.61M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Bevel
+Fra:1 Mem:29.62M (Peak 29.62M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Bevel
+Fra:1 Mem:29.62M (Peak 29.62M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Front
+Fra:1 Mem:29.63M (Peak 29.63M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_03
+Fra:1 Mem:29.69M (Peak 29.69M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Inner
+Fra:1 Mem:29.73M (Peak 29.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:29.04M (Peak 29.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading TopWood_grain
+Fra:1 Mem:29.04M (Peak 29.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Wood_grain
+Fra:1 Mem:33.04M (Peak 33.04M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading WoodInner_grain
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:40.12M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.19M, Peak:12.19M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.19M, Peak:12.19M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.51M, Peak:12.51M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.02 | Mem:12.86M, Peak:13.18M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.02 | Mem:12.86M, Peak:13.18M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.02 | Mem:12.86M, Peak:13.18M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.02 | Mem:13.23M, Peak:13.23M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.02 | Mem:13.23M, Peak:13.23M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.02 | Mem:13.23M, Peak:13.23M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.02 | Mem:13.23M, Peak:13.23M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.02 | Mem:13.23M, Peak:13.23M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.02 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.02 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.02 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.02 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.02 | Mem:13.24M, Peak:13.32M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.02 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.02 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.02 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.02 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Sample 0/48
+Fra:1 Mem:87.08M (Peak 87.08M) | Time:00:00.55 | Remaining:00:25.16 | Mem:59.72M, Peak:59.72M | Scene, ViewLayer | Sample 1/48
+Fra:1 Mem:106.61M (Peak 135.91M) | Time:00:31.27 | Mem:59.72M, Peak:59.72M | Scene, ViewLayer | Sample 48/48
+Fra:1 Mem:106.61M (Peak 135.91M) | Time:00:31.27 | Mem:59.72M, Peak:59.72M | Scene, ViewLayer | Finished
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/80s-dresser-front.png'
-Time: 00:24.90 (Saving: 00:00.04)
+Time: 00:31.33 (Saving: 00:00.05)
 
-Fra:1 Mem:18.98M (Peak 18.98M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MainBody
-Fra:1 Mem:18.98M (Peak 18.98M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BottomShelf
-Fra:1 Mem:19.07M (Peak 19.07M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopInner
-Fra:1 Mem:19.13M (Peak 19.13M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopFrontBorder
-Fra:1 Mem:19.12M (Peak 19.13M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Floor
-Fra:1 Mem:19.13M (Peak 19.13M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Bevel
-Fra:1 Mem:19.13M (Peak 19.13M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopRightBorder
-Fra:1 Mem:19.14M (Peak 19.14M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_05
-Fra:1 Mem:19.17M (Peak 19.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_1_1
-Fra:1 Mem:19.19M (Peak 19.19M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Inner
-Fra:1 Mem:19.21M (Peak 19.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Front
-Fra:1 Mem:19.21M (Peak 19.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_1_-1
-Fra:1 Mem:19.24M (Peak 19.24M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Bevel
-Fra:1 Mem:19.24M (Peak 19.24M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_1
-Fra:1 Mem:19.26M (Peak 19.26M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_04
-Fra:1 Mem:19.29M (Peak 19.29M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_-1
-Fra:1 Mem:19.33M (Peak 19.33M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Inner
-Fra:1 Mem:19.35M (Peak 19.35M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Front
-Fra:1 Mem:19.35M (Peak 19.35M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_01
-Fra:1 Mem:19.40M (Peak 19.40M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Bevel
-Fra:1 Mem:19.41M (Peak 19.41M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Front
-Fra:1 Mem:19.42M (Peak 19.42M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Inner
-Fra:1 Mem:19.43M (Peak 19.43M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Bevel
-Fra:1 Mem:19.45M (Peak 19.45M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Bevel
-Fra:1 Mem:19.45M (Peak 19.45M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Front
-Fra:1 Mem:19.45M (Peak 19.45M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Inner
-Fra:1 Mem:19.53M (Peak 19.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:1 Mem:18.98M (Peak 19.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading TopWood_grain
-Fra:1 Mem:18.98M (Peak 19.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading WoodInner_grain
-Fra:1 Mem:20.81M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Waiting for render to start
-Fra:1 Mem:20.81M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:1 Mem:20.81M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Scene
-Fra:1 Mem:20.81M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Shaders
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Procedurals
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Background
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Camera
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Meshes Flags
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Objects
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:1 Mem:20.90M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:1 Mem:20.90M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Particle Systems
-Fra:1 Mem:20.90M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:1 Mem:20.90M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Meshes
-Fra:1 Mem:21.01M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.00 | Mem:3.16M, Peak:3.16M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.00 | Mem:3.16M, Peak:3.16M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.00 | Mem:3.37M, Peak:3.37M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.00 | Mem:3.62M, Peak:3.83M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.00 | Mem:3.62M, Peak:3.83M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.62M, Peak:3.83M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Objects Flags
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Images
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Camera Volume
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Lights
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Integrator
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Film
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.86M, Peak:3.94M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Updating Baking
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.00 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Sample 0/48
-Fra:1 Mem:67.81M (Peak 67.81M) | Time:00:00.35 | Remaining:00:16.01 | Mem:50.35M, Peak:50.35M | Scene, ViewLayer | Sample 1/48
-Fra:1 Mem:87.34M (Peak 116.64M) | Time:00:21.49 | Mem:50.35M, Peak:50.35M | Scene, ViewLayer | Sample 48/48
-Fra:1 Mem:87.34M (Peak 116.64M) | Time:00:21.49 | Mem:50.35M, Peak:50.35M | Scene, ViewLayer | Finished
+Fra:1 Mem:28.95M (Peak 28.95M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MainBody
+Fra:1 Mem:28.96M (Peak 28.96M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BottomShelf
+Fra:1 Mem:29.05M (Peak 29.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopInner
+Fra:1 Mem:29.05M (Peak 29.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopFrontBorder
+Fra:1 Mem:29.10M (Peak 29.10M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopBackBorder
+Fra:1 Mem:29.13M (Peak 29.13M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopLeftBorder
+Fra:1 Mem:29.12M (Peak 29.13M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_1_1
+Fra:1 Mem:29.17M (Peak 29.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_1_-1
+Fra:1 Mem:29.19M (Peak 29.19M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_1
+Fra:1 Mem:29.20M (Peak 29.20M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_-1
+Fra:1 Mem:29.21M (Peak 29.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Front
+Fra:1 Mem:29.22M (Peak 29.22M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Bevel
+Fra:1 Mem:29.23M (Peak 29.23M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Inner
+Fra:1 Mem:29.24M (Peak 29.24M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_05
+Fra:1 Mem:29.30M (Peak 29.30M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Bevel
+Fra:1 Mem:29.38M (Peak 29.38M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Inner
+Fra:1 Mem:29.38M (Peak 29.38M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Front
+Fra:1 Mem:29.41M (Peak 29.41M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Front
+Fra:1 Mem:29.41M (Peak 29.41M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Bevel
+Fra:1 Mem:29.45M (Peak 29.45M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Inner
+Fra:1 Mem:29.45M (Peak 29.45M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_02
+Fra:1 Mem:29.48M (Peak 29.48M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Bevel
+Fra:1 Mem:29.53M (Peak 29.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Front
+Fra:1 Mem:29.53M (Peak 29.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Inner
+Fra:1 Mem:29.54M (Peak 29.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_03
+Fra:1 Mem:29.57M (Peak 29.57M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Bevel
+Fra:1 Mem:29.62M (Peak 29.62M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Front
+Fra:1 Mem:29.63M (Peak 29.63M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Inner
+Fra:1 Mem:29.65M (Peak 29.65M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_04
+Fra:1 Mem:29.73M (Peak 29.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:29.04M (Peak 29.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading TopWood_grain
+Fra:1 Mem:29.04M (Peak 29.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading WoodInner_grain
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:40.12M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.19M, Peak:12.19M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.19M, Peak:12.19M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.51M, Peak:12.51M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.89M, Peak:13.22M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.89M, Peak:13.22M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:12.89M, Peak:13.22M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.27M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.27M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.27M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.27M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.27M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.35M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Sample 0/48
+Fra:1 Mem:87.08M (Peak 87.08M) | Time:00:00.48 | Remaining:00:22.17 | Mem:59.75M, Peak:59.75M | Scene, ViewLayer | Sample 1/48
+Fra:1 Mem:106.61M (Peak 135.91M) | Time:00:28.27 | Mem:59.75M, Peak:59.75M | Scene, ViewLayer | Sample 48/48
+Fra:1 Mem:106.61M (Peak 135.91M) | Time:00:28.27 | Mem:59.75M, Peak:59.75M | Scene, ViewLayer | Finished
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/80s-dresser-three-quarter.png'
-Time: 00:21.54 (Saving: 00:00.04)
+Time: 00:28.33 (Saving: 00:00.05)
 
-Fra:1 Mem:18.98M (Peak 18.98M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MainBody
-Fra:1 Mem:18.98M (Peak 18.98M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BottomShelf
-Fra:1 Mem:19.04M (Peak 19.04M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopInner
-Fra:1 Mem:19.07M (Peak 19.07M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopFrontBorder
-Fra:1 Mem:19.11M (Peak 19.11M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopBackBorder
-Fra:1 Mem:19.15M (Peak 19.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Floor
-Fra:1 Mem:19.13M (Peak 19.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopLeftBorder
-Fra:1 Mem:19.14M (Peak 19.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Bevel
-Fra:1 Mem:19.14M (Peak 19.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopRightBorder
-Fra:1 Mem:19.16M (Peak 19.16M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_1_1
-Fra:1 Mem:19.19M (Peak 19.19M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_05
-Fra:1 Mem:19.18M (Peak 19.19M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_1_-1
-Fra:1 Mem:19.23M (Peak 19.23M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_1
-Fra:1 Mem:19.25M (Peak 19.25M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_-1
-Fra:1 Mem:19.27M (Peak 19.27M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Inner
-Fra:1 Mem:19.28M (Peak 19.28M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Front
-Fra:1 Mem:19.29M (Peak 19.29M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Inner
-Fra:1 Mem:19.30M (Peak 19.30M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Front
-Fra:1 Mem:19.31M (Peak 19.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_01
-Fra:1 Mem:19.34M (Peak 19.34M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Bevel
-Fra:1 Mem:19.35M (Peak 19.35M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Bevel
-Fra:1 Mem:19.36M (Peak 19.36M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Front
-Fra:1 Mem:19.39M (Peak 19.39M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_04
-Fra:1 Mem:19.40M (Peak 19.40M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_02
-Fra:1 Mem:19.40M (Peak 19.40M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Bevel
-Fra:1 Mem:19.40M (Peak 19.40M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Front
-Fra:1 Mem:19.45M (Peak 19.45M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Inner
-Fra:1 Mem:19.46M (Peak 19.46M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_03
-Fra:1 Mem:19.47M (Peak 19.47M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Inner
-Fra:1 Mem:19.48M (Peak 19.48M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Front
-Fra:1 Mem:19.53M (Peak 19.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:1 Mem:18.98M (Peak 19.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading TopWood_grain
-Fra:1 Mem:18.98M (Peak 19.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading WoodInner_grain
-Fra:1 Mem:20.81M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Waiting for render to start
-Fra:1 Mem:20.81M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:1 Mem:20.81M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Scene
-Fra:1 Mem:20.81M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Shaders
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Procedurals
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Background
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Camera
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Meshes Flags
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Objects
-Fra:1 Mem:20.89M (Peak 22.99M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:1 Mem:20.90M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:1 Mem:20.90M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Particle Systems
-Fra:1 Mem:20.90M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:1 Mem:20.90M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Meshes
-Fra:1 Mem:21.01M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.00 | Mem:3.01M, Peak:3.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.00 | Mem:3.16M, Peak:3.16M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.00 | Mem:3.16M, Peak:3.16M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.00 | Mem:3.37M, Peak:3.37M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.01 | Mem:3.62M, Peak:3.83M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:1 Mem:21.16M (Peak 22.99M) | Time:00:00.01 | Mem:3.62M, Peak:3.83M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.62M, Peak:3.83M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Objects Flags
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Images
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Camera Volume
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.86M, Peak:3.86M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Lights
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Integrator
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.94M, Peak:3.94M | Scene, ViewLayer | Updating Film
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.86M, Peak:3.94M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Updating Baking
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:1 Mem:21.40M (Peak 22.99M) | Time:00:00.01 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Sample 0/48
-Fra:1 Mem:67.81M (Peak 67.81M) | Time:00:00.31 | Remaining:00:14.35 | Mem:50.35M, Peak:50.35M | Scene, ViewLayer | Sample 1/48
-Fra:1 Mem:87.34M (Peak 116.64M) | Time:00:20.26 | Mem:50.35M, Peak:50.35M | Scene, ViewLayer | Sample 48/48
-Fra:1 Mem:87.34M (Peak 116.64M) | Time:00:20.26 | Mem:50.35M, Peak:50.35M | Scene, ViewLayer | Finished
+Fra:1 Mem:28.95M (Peak 28.95M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MainBody
+Fra:1 Mem:28.95M (Peak 28.95M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BottomShelf
+Fra:1 Mem:29.03M (Peak 29.03M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopInner
+Fra:1 Mem:29.07M (Peak 29.07M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopFrontBorder
+Fra:1 Mem:29.07M (Peak 29.07M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopBackBorder
+Fra:1 Mem:29.12M (Peak 29.12M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopLeftBorder
+Fra:1 Mem:29.15M (Peak 29.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TopRightBorder
+Fra:1 Mem:29.14M (Peak 29.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_1_1
+Fra:1 Mem:29.16M (Peak 29.16M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Floor
+Fra:1 Mem:29.17M (Peak 29.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_1
+Fra:1 Mem:29.19M (Peak 29.19M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Bevel
+Fra:1 Mem:29.19M (Peak 29.19M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_-1_-1
+Fra:1 Mem:29.23M (Peak 29.23M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_05
+Fra:1 Mem:29.26M (Peak 29.26M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Front
+Fra:1 Mem:29.31M (Peak 29.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_01_Inner
+Fra:1 Mem:29.33M (Peak 29.33M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_01
+Fra:1 Mem:29.38M (Peak 29.38M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Front
+Fra:1 Mem:29.40M (Peak 29.40M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Inner
+Fra:1 Mem:29.41M (Peak 29.41M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Inner
+Fra:1 Mem:29.41M (Peak 29.41M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_05_Front
+Fra:1 Mem:29.44M (Peak 29.44M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_02
+Fra:1 Mem:29.47M (Peak 29.47M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_02_Bevel
+Fra:1 Mem:29.51M (Peak 29.51M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Front
+Fra:1 Mem:29.53M (Peak 29.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Inner
+Fra:1 Mem:29.55M (Peak 29.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_03
+Fra:1 Mem:29.57M (Peak 29.57M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_03_Bevel
+Fra:1 Mem:29.62M (Peak 29.62M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Front
+Fra:1 Mem:29.63M (Peak 29.63M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Drawer_04_Inner
+Fra:1 Mem:29.64M (Peak 29.64M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Handle_04
+Fra:1 Mem:29.73M (Peak 29.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:29.04M (Peak 29.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading TopWood_grain
+Fra:1 Mem:29.04M (Peak 29.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading WoodInner_grain
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:39.87M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:39.95M (Peak 53.04M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:39.96M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:40.12M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.19M, Peak:12.19M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.19M, Peak:12.19M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.51M, Peak:12.51M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.89M, Peak:13.22M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:40.30M (Peak 53.04M) | Time:00:00.01 | Mem:12.89M, Peak:13.22M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:12.89M, Peak:13.22M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.27M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.27M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.27M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.27M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.27M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:40.67M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.01 | Mem:13.27M, Peak:13.35M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:40.68M (Peak 53.04M) | Time:00:00.01 | Mem:13.35M, Peak:13.35M | Scene, ViewLayer | Sample 0/48
+Fra:1 Mem:87.08M (Peak 87.08M) | Time:00:00.44 | Remaining:00:20.32 | Mem:59.75M, Peak:59.75M | Scene, ViewLayer | Sample 1/48
+Fra:1 Mem:106.61M (Peak 135.91M) | Time:00:26.90 | Mem:59.75M, Peak:59.75M | Scene, ViewLayer | Sample 48/48
+Fra:1 Mem:106.61M (Peak 135.91M) | Time:00:26.90 | Mem:59.75M, Peak:59.75M | Scene, ViewLayer | Finished
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/80s-dresser-back.png'
-Time: 00:20.31 (Saving: 00:00.05)
+Time: 00:26.97 (Saving: 00:00.06)
 
 INFO Draco mesh compression is available, use library at /home/runner/blender/4.2/python/lib/python3.11/site-packages/libextern_draco.so
 
@@ -341,8 +342,8 @@ Info: Saved "80s-dresser.blend"
     "shoes": "#F4F1EA"
   },
   "parts": 32,
-  "triangles": 6804,
-  "vertices": 3584,
+  "triangles": 10524,
+  "vertices": 5664,
   "materials": [
     "Brass",
     "TopWood",
@@ -351,7 +352,7 @@ Info: Saved "80s-dresser.blend"
   ],
   "bbox_min_m": [
     -0.45,
-    -0.278,
+    -0.2725,
     -0.0
   ],
   "bbox_max_m": [
@@ -375,28 +376,28 @@ Info: Saved "80s-dresser.blend"
         "view": "front",
         "file": "80s-dresser-front.png",
         "frame_extent": [
-          0.195,
-          0.805,
-          0.13,
-          0.898
+          0.218,
+          0.782,
+          0.156,
+          0.867
         ]
       },
       {
         "view": "three-quarter",
         "file": "80s-dresser-three-quarter.png",
         "frame_extent": [
-          0.316,
-          0.858,
-          0.119,
-          0.85
+          0.314,
+          0.857,
+          0.117,
+          0.851
         ]
       },
       {
         "view": "back",
         "file": "80s-dresser-back.png",
         "frame_extent": [
-          0.194,
-          0.806,
+          0.193,
+          0.807,
           0.097,
           0.866
         ]
@@ -408,7 +409,7 @@ Info: Saved "80s-dresser.blend"
 Blender quit
 {
   "valid": true,
-  "bytes": 1139748,
+  "bytes": 1576476,
   "meshes": 32,
   "mesh_nodes": [
     "BackWall",
@@ -444,8 +445,8 @@ Blender quit
     "TopLeftBorder",
     "TopRightBorder"
   ],
-  "vertices": 6236,
-  "triangles": 6804,
+  "vertices": 11804,
+  "triangles": 10524,
   "materials": [
     "Brass",
     "TopWood",
@@ -465,43 +466,43 @@ Blender quit
   "skinned_primitives": 32,
   "generator": "Khronos glTF Blender I/O v4.2.70"
 }
-05:00:07 | INFO: Data are loaded, start creating Blender stuff
-05:00:07 | INFO: Blender create Mesh node BackWall
-05:00:07 | INFO: Blender create Mesh node BottomShelf
-05:00:07 | INFO: Blender create Mesh node Drawer_01_Bevel
-05:00:07 | INFO: Blender create Mesh node Drawer_01_Front
-05:00:07 | INFO: Blender create Mesh node Drawer_01_Inner
-05:00:07 | INFO: Blender create Mesh node Drawer_02_Bevel
-05:00:07 | INFO: Blender create Mesh node Drawer_02_Front
-05:00:07 | INFO: Blender create Mesh node Drawer_02_Inner
-05:00:07 | INFO: Blender create Mesh node Drawer_03_Bevel
-05:00:07 | INFO: Blender create Mesh node Drawer_03_Front
-05:00:07 | INFO: Blender create Mesh node Drawer_03_Inner
-05:00:07 | INFO: Blender create Mesh node Drawer_04_Bevel
-05:00:07 | INFO: Blender create Mesh node Drawer_04_Front
-05:00:07 | INFO: Blender create Mesh node Drawer_04_Inner
-05:00:07 | INFO: Blender create Mesh node Drawer_05_Bevel
-05:00:07 | INFO: Blender create Mesh node Drawer_05_Front
-05:00:07 | INFO: Blender create Mesh node Drawer_05_Inner
-05:00:07 | INFO: Blender create Mesh node Handle_01
-05:00:07 | INFO: Blender create Mesh node Handle_02
-05:00:07 | INFO: Blender create Mesh node Handle_03
-05:00:07 | INFO: Blender create Mesh node Handle_04
-05:00:07 | INFO: Blender create Mesh node Handle_05
-05:00:07 | INFO: Blender create Mesh node Leg_-1_-1
-05:00:07 | INFO: Blender create Mesh node Leg_-1_1
-05:00:07 | INFO: Blender create Mesh node Leg_1_-1
-05:00:07 | INFO: Blender create Mesh node Leg_1_1
-05:00:07 | INFO: Blender create Mesh node MainBody
-05:00:07 | INFO: Blender create Mesh node TopBackBorder
-05:00:07 | INFO: Blender create Mesh node TopFrontBorder
-05:00:07 | INFO: Blender create Mesh node TopInner
-05:00:07 | INFO: Blender create Mesh node TopLeftBorder
-05:00:07 | INFO: Blender create Mesh node TopRightBorder
-05:00:07 | INFO: glTF import finished in 0.04s
+05:04:25 | INFO: Data are loaded, start creating Blender stuff
+05:04:25 | INFO: Blender create Mesh node BackWall
+05:04:25 | INFO: Blender create Mesh node BottomShelf
+05:04:25 | INFO: Blender create Mesh node Drawer_01_Bevel
+05:04:25 | INFO: Blender create Mesh node Drawer_01_Front
+05:04:25 | INFO: Blender create Mesh node Drawer_01_Inner
+05:04:25 | INFO: Blender create Mesh node Drawer_02_Bevel
+05:04:25 | INFO: Blender create Mesh node Drawer_02_Front
+05:04:25 | INFO: Blender create Mesh node Drawer_02_Inner
+05:04:25 | INFO: Blender create Mesh node Drawer_03_Bevel
+05:04:25 | INFO: Blender create Mesh node Drawer_03_Front
+05:04:25 | INFO: Blender create Mesh node Drawer_03_Inner
+05:04:25 | INFO: Blender create Mesh node Drawer_04_Bevel
+05:04:25 | INFO: Blender create Mesh node Drawer_04_Front
+05:04:25 | INFO: Blender create Mesh node Drawer_04_Inner
+05:04:25 | INFO: Blender create Mesh node Drawer_05_Bevel
+05:04:25 | INFO: Blender create Mesh node Drawer_05_Front
+05:04:25 | INFO: Blender create Mesh node Drawer_05_Inner
+05:04:25 | INFO: Blender create Mesh node Handle_01
+05:04:25 | INFO: Blender create Mesh node Handle_02
+05:04:25 | INFO: Blender create Mesh node Handle_03
+05:04:25 | INFO: Blender create Mesh node Handle_04
+05:04:25 | INFO: Blender create Mesh node Handle_05
+05:04:25 | INFO: Blender create Mesh node Leg_-1_-1
+05:04:25 | INFO: Blender create Mesh node Leg_-1_1
+05:04:25 | INFO: Blender create Mesh node Leg_1_-1
+05:04:25 | INFO: Blender create Mesh node Leg_1_1
+05:04:25 | INFO: Blender create Mesh node MainBody
+05:04:25 | INFO: Blender create Mesh node TopBackBorder
+05:04:25 | INFO: Blender create Mesh node TopFrontBorder
+05:04:25 | INFO: Blender create Mesh node TopInner
+05:04:25 | INFO: Blender create Mesh node TopLeftBorder
+05:04:25 | INFO: Blender create Mesh node TopRightBorder
+05:04:25 | INFO: glTF import finished in 0.07s
 [PASS] glb_exists_nonempty out/80s-dresser.glb
-[PASS] glb_structure_valid 32 meshes, 6236 verts, 6804 tris
-[PASS] triangle_budget 6804 tris (limit 12,000)
+[PASS] glb_structure_valid 32 meshes, 11804 verts, 10524 tris
+[PASS] triangle_budget 10524 tris (limit 12,000)
 [PASS] expected_parts_present 32 parts
 [PASS] five_separate_drawers found 5 drawer fronts (expected 5)
 [PASS] hollow_interior found 5 drawer inners (expected 5)
@@ -527,7 +528,7 @@ Blender quit
 From https://github.com/josemaarcos90-lgtm/Android-3D-Model-Forge
  * branch            main       -> FETCH_HEAD
 Switched to a new branch 'publish'
-[publish 4b84f78] Update mansion_dresser preview from run 25 [skip ci]
- 4 files changed, 10 insertions(+), 10 deletions(-)
+[publish 6be1c18] Update mansion_dresser preview from run 26 [skip ci]
+ 4 files changed, 5 insertions(+), 5 deletions(-)
 To https://github.com/josemaarcos90-lgtm/Android-3D-Model-Forge
-   8b92f6f..4b84f78  HEAD -> main
+   e62fa03..6be1c18  HEAD -> main

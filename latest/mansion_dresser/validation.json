@@ -10,12 +10,12 @@
     {
       "check": "glb_structure_valid",
       "pass": true,
-      "detail": "32 meshes, 6236 verts, 6804 tris"
+      "detail": "32 meshes, 11804 verts, 10524 tris"
     },
     {
       "check": "triangle_budget",
       "pass": true,
-      "detail": "6804 tris (limit 12,000)"
+      "detail": "10524 tris (limit 12,000)"
     },
     {
       "check": "expected_parts_present",
@@ -110,7 +110,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 1139748,
+    "bytes": 1576476,
     "meshes": 32,
     "mesh_nodes": [
       "BackWall",
@@ -146,8 +146,8 @@
       "TopLeftBorder",
       "TopRightBorder"
     ],
-    "vertices": 6236,
-    "triangles": 6804,
+    "vertices": 11804,
+    "triangles": 10524,
     "materials": [
       "Brass",
       "TopWood",
@@ -171,12 +171,12 @@
     "height": 1.2,
     "size_xyz": [
       0.9,
-      0.528,
+      0.5225,
       1.2
     ],
     "bbox_min": [
       -0.45,
-      -0.278,
+      -0.2725,
       0.0
     ],
     "bbox_max": [
