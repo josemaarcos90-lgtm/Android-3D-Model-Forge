@@ -104,7 +104,7 @@ def _compute_camera(parts, scene, cam, view):
 
     1. Position camera in desired direction
     2. Use _look_at to orient towards object center
-    3. Call camera_fit_coords with lens*1.25
+    3. Call camera_fit_coords with lens*1.1.25 margin
     4. Apply result with co, _ = cam.camera_fit_coords(dg, coords)
     5. Restore lens
     """
@@ -114,6 +114,7 @@ def _compute_camera(parts, scene, cam, view):
     lo, hi, center, size = _bbox(parts)
 
     # Build coords list: collect vertices, displaced 0.35m in -Y for drawer objects
+    # Format: flat list of floats [x0, y0, z0, x1, y1, z1, ...]
     coords = []
     for o in parts:
         ev = o.evaluated_get(dg)
@@ -123,6 +124,7 @@ def _compute_camera(parts, scene, cam, view):
             # (drawer open position)
             if "Drawer" in o.name:
                 p_open = Vector((p.x, p.y - 0.35, p.z))
+                # Add both positions
                 coords.extend([p.x, p.y, p.z, p_open.x, p_open.y, p_open.z])
             else:
                 coords.extend([p.x, p.y, p.z])
@@ -148,6 +150,8 @@ def _compute_camera(parts, scene, cam, view):
     else:
         return None
 
+    bpy.context.view_layer.update()
+
     # Fit camera to coords - returns (location_vector, ortho_scale)
     co, _ = cam.camera_fit_coords(dg, coords)
     cam.location = co
@@ -158,21 +162,54 @@ def _compute_camera(parts, scene, cam, view):
     return coords
 
 
+def _fit(scene, cam, parts, direction):
+    """Fit camera for mansion_* models using iterative approach.
+
+    direction: tuple (dx, dy, dz) - direction from center to camera
+    """
+    pts = []
+    for o in parts:
+        for v in o.data.vertices:
+            p = o.matrix_world @ v.co
+            pts.append(p)
+            if o.name.startswith("Drawer_"):
+                pts.append(p + Vector((0, -0.35, 0)))
+    center = Vector([(min(c) + max(c)) / 2 for c in zip(*pts)])
+    size = Vector([max(c) - min(c) for c in zip(*pts)])
+    d = Vector(direction).normalized()
+    dist = size.length
+    for _ in range(60):
+        cam.location = center + d * dist
+        _look_at(cam, center)
+        bpy.context.view_layer.update()
+        ndc = [world_to_camera_view(scene, cam, p) for p in pts]
+        if all(0.1 <= c.x <= 0.9 and 0.1 <= c.y <= 0.9 and c.z > 0 for c in ndc):
+            return
+        dist *= 1.08
+    raise SystemExit("could not frame model")
+
+
 def render_previews(parts, out_dir, slug, model_type=None):
     scene, cam = _setup_scene()
 
-    # Views: front, three-quarter, back
-    views = ["front", "three-quarter", "back"]
-    orig_lens = cam.data.lens
+    # Check if this is a mansion_* model type
+    is_mansion = model_type and model_type.startswith("mansion_") if model_type else False
+
+    # View directions for mansion models (direction from center to camera)
+    mansion_directions = {
+        "front": (0, -1.5, 0.2),
+        "three-quarter": (1.2, -1.2, 0.3),
+        "back": (0, 1.5, 0.2),
+    }
 
     results = []
-    for view in views:
-        coords = _compute_camera(parts, scene, cam, view)
-        if coords is None:
-            continue
-
-        # Restore lens
-        cam.data.lens = orig_lens
+    for view in ("front", "three-quarter", "back"):
+        if is_mansion:
+            # Use iterative fit for mansion models
+            _fit(scene, cam, parts, mansion_directions[view])
+        else:
+            # Use camera_fit_coords for other models
+            _compute_camera(parts, scene, cam, view)
 
         bpy.context.view_layer.update()
         x0, x1, y0, y1 = _framing(scene, cam, parts)
