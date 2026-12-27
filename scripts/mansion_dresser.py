@@ -19,7 +19,7 @@ LEG_H = 0.10
 OVERHANG = 0.02        # the top sticks out past the carcass
 CASE_W = W - 2 * OVERHANG
 FRONT_T = 0.03         # drawer front thickness
-DRAWER_H, GAP = 0.19, 0.012
+DRAWER_H, GAP = 0.198, 0.012
 BOX_DEPTH = 0.40       # longer than the travel, so the box never leaves the carcass
 SLIDE = 0.35
 FRONT_Y = -D / 2 + FRONT_T / 2
@@ -55,13 +55,24 @@ def _join(objs, name):
 
 def _wood_texture(mat, hex_color, seed):
     """Procedural wood grain, packed into the GLB."""
-    size = 512
+    size = 1024
     rng = np.random.default_rng(seed)
-    u, v = np.meshgrid(np.linspace(0, 1, size, endpoint=False), np.linspace(0, 1, size, endpoint=False))
-    warp = 0.03 * np.sin(2 * np.pi * (u + 0.3 * np.sin(2 * np.pi * v))) + 0.012 * np.sin(6 * np.pi * u + 1.7)
-    grain = np.sin(2 * np.pi * 14 * (v + warp)) * 0.5 + np.sin(2 * np.pi * 37 * (v + 1.6 * warp)) * 0.25
-    fibre = np.repeat(rng.random((size, size // 16)), 16, axis=1) - 0.5
-    shade = 1.0 + 0.20 * grain + 0.16 * fibre
+    t = np.linspace(0, 1, size, endpoint=False)
+    u, v = np.meshgrid(t, t)
+
+    def streaks(cells, coord):
+        """Seamless 1D value noise across the grain."""
+        values = rng.random(cells)
+        x = (coord % 1.0) * cells
+        i = x.astype(int) % cells
+        f = x - np.floor(x)
+        f = f * f * (3 - 2 * f)
+        return values[i] * (1 - f) + values[(i + 1) % cells] * f - 0.5
+
+    # almost straight grain: a very gentle drift along the board
+    drift = v + 0.006 * np.sin(2 * np.pi * (u + rng.random())) + 0.003 * np.sin(4 * np.pi * (u + rng.random()))
+    pores = np.repeat(rng.random((size, size // 32)), 32, axis=1) - 0.5
+    shade = 1.0 + 0.30 * streaks(12, drift) + 0.22 * streaks(48, drift) + 0.14 * streaks(160, drift) + 0.08 * pores
     base = np.array([int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)])
     rgba = np.ones((size, size, 4), dtype=np.float32)
     rgba[..., :3] = np.clip(base * shade[..., None], 0, 1)
@@ -91,12 +102,12 @@ def build(a, material, part):
     """Hollow carcass on four turned legs with five overlay drawers."""
     wood = material("Wood", "#5D4037", 0.85)
     wood_inner = material("WoodInner", "#4A321F", 0.9)
-    brass = material("Brass", "#C5A059", 0.25)
+    brass = material("Brass", "#8F6F36", 0.38)    # aged brass
     top = material("TopWood", "#3E2723", 0.75)
 
-    _wood_texture(wood, "#7A4A2E", 1)
-    _wood_texture(wood_inner, "#8A6440", 2)
-    _wood_texture(top, "#5A321F", 3)
+    _wood_texture(wood, "#5E3822", 1)
+    _wood_texture(wood_inner, "#7A5636", 2)
+    _wood_texture(top, "#44261A", 3)
     brass.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.0
 
     def box(name, size, loc, mat, bone="", bevel=0.003):
@@ -151,13 +162,25 @@ def build(a, material, part):
                         (0, back_of_front + BOX_DEPTH - wall / 2, low + box_h / 2),
                         wood_inner, bone, bevel=0.0))
         parts.append(_join(tray, f"Drawer_{i:02d}_Inner"))
+        # classic drop handle: two round backplates and a curved bail hanging from them
+        def rod(name, size, loc, rot, segments=10):
+            return part(name, "cyl", size, loc, brass, bone, rot=rot, segments=segments)
+
         pulls = []
         for sx in (-1, 1):
-            x = sx * 0.22
-            pulls.append(box(f"_bar_{i}_{sx}", (0.11, 0.012, 0.016), (x, -D / 2 - 0.022, z), brass, bone))
-            for dx in (-0.04, 0.04):
-                pulls.append(box(f"_post_{i}_{sx}_{dx}", (0.012, 0.018, 0.012),
-                                 (x + dx, -D / 2 - 0.009, z), brass, bone, bevel=0.0))
+            x, hz, rx, rz = sx * 0.22, z + 0.012, 0.05, 0.034
+            for side in (-1, 1):
+                px = x + side * rx
+                pulls.append(rod(f"_plate_{i}_{sx}_{side}", (0.03, 0.03, 0.007),
+                                 (px, -D / 2 - 0.0035, hz), (90, 0, 0), 20))
+                pulls.append(rod(f"_pin_{i}_{sx}_{side}", (0.011, 0.011, 0.016),
+                                 (px, -D / 2 - 0.012, hz), (90, 0, 0)))
+            arc = [(x - rx * math.cos(math.pi * n / 10), hz - rz * math.sin(math.pi * n / 10)) for n in range(11)]
+            for n, ((x0, z0), (x1, z1)) in enumerate(zip(arc, arc[1:])):
+                length = math.hypot(x1 - x0, z1 - z0)
+                pulls.append(rod(f"_bail_{i}_{sx}_{n}", (0.009, 0.009, length + 0.004),
+                                 ((x0 + x1) / 2, -D / 2 - 0.018, (z0 + z1) / 2),
+                                 (0, math.degrees(math.atan2(x1 - x0, z1 - z0)), 0)))
         parts.append(_join(pulls, f"Handle_{i:02d}"))
         mw, mh, t = CASE_W - 0.07, DRAWER_H - 0.05, 0.012
         frame = [box(f"_mh_{i}_{s}", (mw, 0.008, t), (0, -D / 2 - 0.004, z + s * (mh - t) / 2), top, bone, bevel=0.0)
