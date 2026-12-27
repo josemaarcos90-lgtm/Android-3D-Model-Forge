@@ -121,34 +121,24 @@ def main():
     interactive_parts = [n for n in meshes.keys() if "Drawer" in n or "Door" in n]
     c.add("interactive_parts_found", len(interactive_parts) > 0, f"found: {interactive_parts}")
 
-    # Drawer slide checks: bone head->tail distance must be 0.35m (along -Y),
-    # and the drawer front must not cross the frame (frame y extent).
-    armatures = [o for o in bpy.context.scene.objects if o.type == "ARMATURE"]
-    drawer_bones = []
-    for ar in armatures:
-        for b in ar.bones:
-            if b.name.startswith("drawer_"):
-                drawer_bones.append((b.name, b.head, b.tail))
-    if len(drawer_bones) != 5:
-        c.add("slide_distance_0_35m", False, f"found {len(drawer_bones)} drawer bones (expected 5)")
-    else:
-        c.add("slide_distance_0_35m", True, "5 drawer bones found")
-    for name, head, tail in drawer_bones:
-        dist = (tail - head).length
-        if abs(dist - 0.35) > 0.01:
-            c.add(f"slide_0_35m_{name}", False, f"bone span {dist:.3f}m (expected 0.35)")
-        # slide direction must be along -Y (away from front face) or at least not into the frame
-        dy = tail.y - head.y
-        if not (dy < 0):  # tail should be further from front (front is at -Y)
-            c.add(f"slide_dir_{name}", False, f"dy={dy:.3f} (expected negative, sliding outward)")
-    # Drawer fronts must stay within frame y range (frame front at y=-D/2)
-    for n in meshes:
-        if n.endswith("_Front") and n.startswith("Drawer_"):
-            bb = B[n]
-            if bb[1][1] > -0.05:  # beyond frame front (-0.45)
-                c.add(f"slide_within_frame_{n}", False, f"front y max {bb[1][1]:.3f} (frame front y=-0.45)")
-            else:
-                c.add(f"slide_within_frame_{n}", True, f"y max {bb[1][1]:.3f}")
+    # Drawer checks. GLB stores only joint positions (Blender invents bone tails on import),
+    # so the 0.35 m travel is checked on the geometry instead of on bone length.
+    if a.model_type == "mansion_dresser":
+        joints = {b.name for o in bpy.context.scene.objects if o.type == "ARMATURE"
+                  for b in o.data.bones if b.name.startswith("drawer_")}
+        c.add("drawer_bones", len(joints) == 5, f"found {len(joints)} (expected 5)")
+        case_front = B["MainBody"][0].y
+        for i in range(1, 6):
+            inner = B.get(f"Drawer_{i:02d}_Inner")
+            front = B.get(f"Drawer_{i:02d}_Front")
+            if not inner or not front:
+                c.add(f"drawer_{i:02d}_slide", False, "parts missing")
+                continue
+            left_inside = inner[1].y - 0.35 - case_front
+            c.add(f"drawer_{i:02d}_slide_0_35m", left_inside > 0.02,
+                  f"{left_inside:.3f}m of the box still inside when open")
+            c.add(f"drawer_{i:02d}_front_visible", front[0].y < case_front,
+                  f"front y {front[0].y:.3f}, carcass starts at {case_front:.3f}")
 
     return finish(a, c, summary, height=height, size=size, lo=lo, hi=hi)
 
