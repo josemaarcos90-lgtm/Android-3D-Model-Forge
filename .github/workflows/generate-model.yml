@@ -6,7 +6,7 @@ on:
       model_type:
         description: "Model type"
         type: choice
-        options: [chibi_humanoid, clay_chibi, gorilla, round_buddy, snow_buddy, lizard_warrior, lizard_refined, mansion_nightstand]
+        options: [chibi_humanoid, clay_chibi, gorilla, round_buddy, snow_buddy, lizard_warrior, lizard_refined, mansion_nightstand, mansion_dresser]
         default: chibi_humanoid
       character_name:
         description: "Character name for file names (empty = the model's default name)"
@@ -149,7 +149,7 @@ jobs:
           set -o pipefail
           glb=$(ls out/*.glb)
           python3 scripts/glb_inspect.py "$glb" | tee -a logs.txt
-          if [[ "${{ matrix.model_type }}" == "mansion_nightstand" ]]; then
+          if [[ "${{ matrix.model_type }}" == "mansion_nightstand" ]] || [[ "${{ matrix.model_type }}" == "mansion_dresser" ]]; then
             ~/blender/blender -b --factory-startup --python-exit-code 1 \
               --python scripts/validate_furniture.py -- --glb "$glb" --report out/validation.json --model-type "${{ matrix.model_type }}" 2>&1 | tee -a logs.txt
           else

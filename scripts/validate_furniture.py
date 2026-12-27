@@ -17,11 +17,22 @@ import glb_inspect  # noqa: E402
 
 EXPECTED_PARTS = {
     "mansion_nightstand": ["MainBody", "TopSlab", "Drawer_Front", "Handle_Front", "LowerCompartment"],
+    "mansion_dresser": [
+        "MainBody", "TopInner", "TopFrontBorder", "TopBackBorder", "TopLeftBorder", "TopRightBorder",
+        "Leg_1_1", "Leg_1_-1", "Leg_-1_1", "Leg_-1_-1",
+        "Drawer_01_Front", "Drawer_01_Inner", "Handle_01", "Drawer_01_Bevel",
+        "Drawer_02_Front", "Drawer_02_Inner", "Handle_02", "Drawer_02_Bevel",
+        "Drawer_03_Front", "Drawer_03_Inner", "Handle_03", "Drawer_03_Bevel",
+        "Drawer_04_Front", "Drawer_04_Inner", "Handle_04", "Drawer_04_Bevel",
+        "Drawer_05_Front", "Drawer_05_Inner", "Handle_05", "Drawer_05_Bevel",
+        "BackWall", "BottomShelf",
+    ],
 }
 
 # Standard dimensions (min, max height in meters)
 HEIGHT_RANGE = {
     "mansion_nightstand": (0.5, 0.7),
+    "mansion_dresser": (1.0, 1.4),
 }
 
 def parse_args():
