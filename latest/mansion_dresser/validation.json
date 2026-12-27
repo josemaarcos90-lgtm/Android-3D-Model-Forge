@@ -10,12 +10,12 @@
     {
       "check": "glb_structure_valid",
       "pass": true,
-      "detail": "32 meshes, 3328 verts, 6460 tris"
+      "detail": "32 meshes, 6236 verts, 6804 tris"
     },
     {
       "check": "triangle_budget",
       "pass": true,
-      "detail": "6460 tris (limit 12,000)"
+      "detail": "6804 tris (limit 12,000)"
     },
     {
       "check": "expected_parts_present",
@@ -65,7 +65,7 @@
     {
       "check": "drawer_01_front_visible",
       "pass": true,
-      "detail": "front y -0.450, carcass starts at -0.420"
+      "detail": "front y -0.250, carcass starts at -0.220"
     },
     {
       "check": "drawer_02_slide_0_35m",
@@ -75,7 +75,7 @@
     {
       "check": "drawer_02_front_visible",
       "pass": true,
-      "detail": "front y -0.450, carcass starts at -0.420"
+      "detail": "front y -0.250, carcass starts at -0.220"
     },
     {
       "check": "drawer_03_slide_0_35m",
@@ -85,7 +85,7 @@
     {
       "check": "drawer_03_front_visible",
       "pass": true,
-      "detail": "front y -0.450, carcass starts at -0.420"
+      "detail": "front y -0.250, carcass starts at -0.220"
     },
     {
       "check": "drawer_04_slide_0_35m",
@@ -95,7 +95,7 @@
     {
       "check": "drawer_04_front_visible",
       "pass": true,
-      "detail": "front y -0.450, carcass starts at -0.420"
+      "detail": "front y -0.250, carcass starts at -0.220"
     },
     {
       "check": "drawer_05_slide_0_35m",
@@ -105,12 +105,12 @@
     {
       "check": "drawer_05_front_visible",
       "pass": true,
-      "detail": "front y -0.450, carcass starts at -0.420"
+      "detail": "front y -0.250, carcass starts at -0.220"
     }
   ],
   "summary": {
     "valid": true,
-    "bytes": 183036,
+    "bytes": 1139748,
     "meshes": 32,
     "mesh_nodes": [
       "BackWall",
@@ -146,8 +146,8 @@
       "TopLeftBorder",
       "TopRightBorder"
     ],
-    "vertices": 3328,
-    "triangles": 6460,
+    "vertices": 6236,
+    "triangles": 6804,
     "materials": [
       "Brass",
       "TopWood",
@@ -170,18 +170,18 @@
   "dimensions_m": {
     "height": 1.2,
     "size_xyz": [
-      0.5,
-      0.915,
+      0.9,
+      0.528,
       1.2
     ],
     "bbox_min": [
-      -0.25,
-      -0.465,
+      -0.45,
+      -0.278,
       0.0
     ],
     "bbox_max": [
-      0.25,
       0.45,
+      0.25,
       1.2
     ]
   }

@@ -8,18 +8,18 @@
 | Blender | 4.2.3 LTS |
 | Pose | T-pose (verified) |
 | Height | 1.2 m |
-| Size (x, y, z) | [0.5, 0.915, 1.2] m |
+| Size (x, y, z) | [0.9, 0.528, 1.2] m |
 | Mesh parts | 32 |
-| Vertices / triangles (GLB) | 3328 / 6460 |
+| Vertices / triangles (GLB) | 6236 / 6804 |
 | Materials | Brass, TopWood, Wood, WoodInner |
 | Rig | 6 bones, blended distance weights skinning |
-| GLB size | 179 KB |
+| GLB size | 1113 KB |
 
 ## Checks
 
 - ✅ `glb_exists_nonempty` out/80s-dresser.glb
-- ✅ `glb_structure_valid` 32 meshes, 3328 verts, 6460 tris
-- ✅ `triangle_budget` 6460 tris (limit 12,000)
+- ✅ `glb_structure_valid` 32 meshes, 6236 verts, 6804 tris
+- ✅ `triangle_budget` 6804 tris (limit 12,000)
 - ✅ `expected_parts_present` 32 parts
 - ✅ `five_separate_drawers` found 5 drawer fronts (expected 5)
 - ✅ `hollow_interior` found 5 drawer inners (expected 5)
@@ -29,12 +29,12 @@
 - ✅ `interactive_parts_found` found: ['Drawer_01_Bevel', 'Drawer_01_Front', 'Drawer_01_Inner', 'Drawer_02_Bevel', 'Drawer_02_Front', 'Drawer_02_Inner', 'Drawer_03_Bevel', 'Drawer_03_Front', 'Drawer_03_Inner', 'Drawer_04_Bevel', 'Drawer_04_Front', 'Drawer_04_Inner', 'Drawer_05_Bevel', 'Drawer_05_Front', 'Drawer_05_Inner']
 - ✅ `drawer_bones` found 5 (expected 5)
 - ✅ `drawer_01_slide_0_35m` 0.050m of the box still inside when open
-- ✅ `drawer_01_front_visible` front y -0.450, carcass starts at -0.420
+- ✅ `drawer_01_front_visible` front y -0.250, carcass starts at -0.220
 - ✅ `drawer_02_slide_0_35m` 0.050m of the box still inside when open
-- ✅ `drawer_02_front_visible` front y -0.450, carcass starts at -0.420
+- ✅ `drawer_02_front_visible` front y -0.250, carcass starts at -0.220
 - ✅ `drawer_03_slide_0_35m` 0.050m of the box still inside when open
-- ✅ `drawer_03_front_visible` front y -0.450, carcass starts at -0.420
+- ✅ `drawer_03_front_visible` front y -0.250, carcass starts at -0.220
 - ✅ `drawer_04_slide_0_35m` 0.050m of the box still inside when open
-- ✅ `drawer_04_front_visible` front y -0.450, carcass starts at -0.420
+- ✅ `drawer_04_front_visible` front y -0.250, carcass starts at -0.220
 - ✅ `drawer_05_slide_0_35m` 0.050m of the box still inside when open
-- ✅ `drawer_05_front_visible` front y -0.450, carcass starts at -0.420
+- ✅ `drawer_05_front_visible` front y -0.250, carcass starts at -0.220
