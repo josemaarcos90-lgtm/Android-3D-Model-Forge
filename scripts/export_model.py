@@ -88,35 +88,59 @@ def _framing(scene, cam, parts):
     return min(xs), max(xs), min(ys), max(ys)
 
 
+def _bbox(parts):
+    """Compute world-space bounding box of all parts, accounting for drawn pose/extent."""
+    pts = [o.matrix_world @ v.co for o in parts for v in o.data.vertices]
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    # Expand by 10% margin on all axes for safety
+    size = hi - lo
+    margin = size * 0.10
+    return lo - margin, hi + margin, (lo + hi) / 2, size
+
+def _compute_camera(view, lo, hi, center, size):
+    """Compute camera location and target for a given view direction."""
+    # View angles: front, three-quarter, back
+    # We want to frame the object with 10% margin on all sides
+    # Camera lens: 50mm, FOV ~45 degrees
+
+    # Distance should be ~1.2-1.5x the largest dimension for comfortable framing
+    diag = (size.x**2 + size.y**2 + size.z**2) ** 0.5
+    dist = max(1.4, diag * 1.6)  # 1.6x diagonal gives good margin
+
+    if view == "front":
+        # Front: camera along -Y, looking at +Y
+        loc = Vector((0, -dist, center.z))
+        target = Vector((center.x, 0, center.z))
+    elif view == "three-quarter":
+        # Three-quarter: from right-rear looking left-forward
+        loc = Vector((dist * 0.7, -dist * 0.7, center.z + 0.2))
+        target = Vector((center.x, 0, center.z))
+    elif view == "back":
+        # Back: camera along +Y, looking at -Y
+        loc = Vector((0, dist, center.z))
+        target = Vector((center.x, 0, center.z))
+    else:
+        return None, None
+
+    return loc, target
+
 def render_previews(parts, out_dir, slug, model_type=None):
     scene, cam = _setup_scene()
-    # Views tuned for characters (~1.3m) vs furniture (wider, different proportions)
-    if model_type and model_type.startswith("mansion_"):
-        # Furniture views: farther back and higher than characters so the full
-        # height (ground to top) fits inside the frame without clipping y0/y1.
-        views = {
-            # Camera positions raise target Z so floor (z=0) stays below y0 > 0.01
-            # Front: camera at z=1.4, target z=0.8 -> looks slightly up, floor stays below frame
-            "front": ((0, -4.0, 1.4), (0, 0, 0.8)),
-            # Three-quarter: camera at z=1.4, target z=0.8 -> same vertical correction
-            "three-quarter": ((2.9, -2.9, 1.4), (0, 0, 0.8)),
-            # Back: camera at z=1.4, target z=0.8 -> looks more horizontally/upward
-            "back": ((0, 4.0, 1.6), (0, 0, 0.8)),  # z raised to 1.6 to keep floor above y0=0.01
-        }
-    else:
-        views = {
-            "front": ((0, -2.9, 0.68), (0, 0, 0.64)),
-            "three-quarter": ((1.9, -2.2, 1.15), (0, 0, 0.62)),
-            "back": ((0, 2.9, 0.68), (0, 0, 0.64)),
-        }
-    # views are tuned for a ~1.3 m figure; scale the camera distance for bigger/wider models
-    pts = [o.matrix_world @ v.co for o in parts for v in o.data.vertices]
-    size = max(max(p.x for p in pts) - min(p.x for p in pts), max(p.z for p in pts))
-    k = max(1.0, size / 1.45)
+
+    # Compute bounding box with margin
+    lo, hi, center, size = _bbox(parts)
+
+    # Views: front, three-quarter, back
+    views = ["front", "three-quarter", "back"]
+
     results = []
-    for view, (loc, target) in views.items():
-        cam.location = Vector(loc) * k
-        target = Vector(target) * k
+    for view in views:
+        loc, target = _compute_camera(view, lo, hi, center, size)
+        if loc is None:
+            continue
+
+        cam.location = loc
         _look_at(cam, target)
         bpy.context.view_layer.update()
         x0, x1, y0, y1 = _framing(scene, cam, parts)
