@@ -8,18 +8,18 @@
 | Blender | 4.2.3 LTS |
 | Pose | T-pose (verified) |
 | Height | 1.2 m |
-| Size (x, y, z) | [0.9, 0.528, 1.2] m |
+| Size (x, y, z) | [0.9, 0.5225, 1.2] m |
 | Mesh parts | 32 |
-| Vertices / triangles (GLB) | 6236 / 6804 |
+| Vertices / triangles (GLB) | 11804 / 10524 |
 | Materials | Brass, TopWood, Wood, WoodInner |
 | Rig | 6 bones, blended distance weights skinning |
-| GLB size | 1113 KB |
+| GLB size | 1540 KB |
 
 ## Checks
 
 - ✅ `glb_exists_nonempty` out/80s-dresser.glb
-- ✅ `glb_structure_valid` 32 meshes, 6236 verts, 6804 tris
-- ✅ `triangle_budget` 6804 tris (limit 12,000)
+- ✅ `glb_structure_valid` 32 meshes, 11804 verts, 10524 tris
+- ✅ `triangle_budget` 10524 tris (limit 12,000)
 - ✅ `expected_parts_present` 32 parts
 - ✅ `five_separate_drawers` found 5 drawer fronts (expected 5)
 - ✅ `hollow_interior` found 5 drawer inners (expected 5)
