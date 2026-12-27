@@ -1,0 +1,2 @@
+Arquivo de teste criado em 2026-12-26.
+# CI trigger
