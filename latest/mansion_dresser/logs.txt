@@ -33,75 +33,75 @@ test_shots_cover_all_frames_without_gaps (test_timeline.TimelineTest.test_shots_
 Ran 17 tests in 0.001s
 
 OK (skipped=3)
-01:06:29 | INFO: Starting glTF 2.0 export
-01:06:29 | INFO: Extracting primitive: BackWall
-01:06:29 | INFO: Primitives created: 1
-01:06:29 | INFO: Extracting primitive: BottomShelf
-01:06:29 | INFO: Primitives created: 1
-01:06:29 | INFO: Extracting primitive: Drawer_01_Bevel
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_01_Front
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_01_Inner
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_02_Bevel
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_02_Front
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_02_Inner
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_03_Bevel
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_03_Front
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_03_Inner
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_04_Bevel
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_04_Front
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_04_Inner
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_05_Bevel
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_05_Front
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Drawer_05_Inner
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Handle_01
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Handle_02
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Handle_03
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Handle_04
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Handle_05
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Leg_-1_-1
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Leg_-1_1
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Leg_1_-1
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: Leg_1_1
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: MainBody
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: TopBackBorder
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: TopFrontBorder
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: TopInner
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: TopLeftBorder
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Extracting primitive: TopRightBorder
-01:06:30 | INFO: Primitives created: 1
-01:06:30 | INFO: Finished glTF 2.0 export in 0.07180285453796387 s
+01:12:55 | INFO: Starting glTF 2.0 export
+01:12:55 | INFO: Extracting primitive: BackWall
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: BottomShelf
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_01_Bevel
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_01_Front
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_01_Inner
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_02_Bevel
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_02_Front
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_02_Inner
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_03_Bevel
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_03_Front
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_03_Inner
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_04_Bevel
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_04_Front
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_04_Inner
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_05_Bevel
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_05_Front
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Drawer_05_Inner
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Handle_01
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Handle_02
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Handle_03
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Handle_04
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Handle_05
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Leg_-1_-1
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Leg_-1_1
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Leg_1_-1
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: Leg_1_1
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: MainBody
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: TopBackBorder
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: TopFrontBorder
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: TopInner
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: TopLeftBorder
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Extracting primitive: TopRightBorder
+01:12:55 | INFO: Primitives created: 1
+01:12:55 | INFO: Finished glTF 2.0 export in 0.04844236373901367 s
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
 Info: Total files 0 | Changed 0 | Failed 0
-Preview 'front' would clip the model: x=0.358..0.642 y=0.007..0.815
+Preview 'front' would clip the model: x=0.331..0.669 y=0.000..0.974
 INFO Draco mesh compression is available, use library at /home/runner/blender/4.2/python/lib/python3.11/site-packages/libextern_draco.so
 
 Info: Saved "80s-dresser.blend"
