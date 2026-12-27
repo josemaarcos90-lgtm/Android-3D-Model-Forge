@@ -21,8 +21,9 @@ OWN = {
     "lizard_refined": ("scripts/lizard_refined.py", "assets/reference/lizard-warrior/views/",
                        "assets/reference/lizard-warrior/triposr.glb"),
     "mansion_nightstand": ("scripts/mansion_nightstand.py",),
+    "mansion_dresser": ("scripts/mansion_dresser.py",),
 }
-PUBLISHED = ["chibi_humanoid", "gorilla", "round_buddy", "snow_buddy", "lizard_warrior", "lizard_refined", "mansion_nightstand"]  # clay_chibi is an unpublished example
+PUBLISHED = ["chibi_humanoid", "gorilla", "round_buddy", "snow_buddy", "lizard_warrior", "lizard_refined", "mansion_nightstand", "mansion_dresser"]  # clay_chibi is an unpublished example
 
 
 def models_to_build(paths, message):
