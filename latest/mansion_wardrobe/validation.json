@@ -1,5 +1,5 @@
 {
-  "overall": "FAIL",
+  "overall": "PASS",
   "glb": "wardrobe.glb",
   "checks": [
     {
@@ -19,8 +19,8 @@
     },
     {
       "check": "expected_parts_present",
-      "pass": false,
-      "detail": "missing: ['Interior', 'Handle_L', 'Handle_R']"
+      "pass": true,
+      "detail": "14 parts"
     },
     {
       "check": "separate_drawers",
