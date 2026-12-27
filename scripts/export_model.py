@@ -95,9 +95,13 @@ def render_previews(parts, out_dir, slug, model_type=None):
         # Furniture views: farther back and higher than characters so the full
         # height (ground to top) fits inside the frame without clipping y0/y1.
         views = {
-            "front": ((0, -4.0, 1.4), (0, 0, 0.6)),
-            "three-quarter": ((2.9, -2.9, 1.4), (0, 0, 0.6)),
-            "back": ((0, 4.0, 1.4), (0, 0, 0.6)),
+            # Camera positions raise target Z so floor (z=0) stays below y0 > 0.01
+            # Front: camera at z=1.4, target z=0.8 -> looks slightly up, floor stays below frame
+            "front": ((0, -4.0, 1.4), (0, 0, 0.8)),
+            # Three-quarter: camera at z=1.4, target z=0.8 -> same vertical correction
+            "three-quarter": ((2.9, -2.9, 1.4), (0, 0, 0.8)),
+            # Back: camera at z=1.4, target z=0.8 -> looks more horizontally/upward
+            "back": ((0, 4.0, 1.4), (0, 0, 0.8)),
         }
     else:
         views = {
