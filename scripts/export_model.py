@@ -92,11 +92,12 @@ def render_previews(parts, out_dir, slug, model_type=None):
     scene, cam = _setup_scene()
     # Views tuned for characters (~1.3m) vs furniture (wider, different proportions)
     if model_type and model_type.startswith("mansion_"):
-        # Furniture views: lower camera, more centered on object
+        # Furniture views: farther back and higher than characters so the full
+        # height (ground to top) fits inside the frame without clipping y0/y1.
         views = {
-            "front": ((0, -2.5, 0.5), (0, 0, 0.5)),      # Lower front, centered vertically
-            "three-quarter": ((1.7, -1.7, 0.75), (0, 0, 0.5)),
-            "back": ((0, 2.5, 0.5), (0, 0, 0.5)),
+            "front": ((0, -3.6, 0.9), (0, 0, 0.6)),
+            "three-quarter": ((2.6, -2.6, 1.1), (0, 0, 0.6)),
+            "back": ((0, 3.6, 0.9), (0, 0, 0.6)),
         }
     else:
         views = {

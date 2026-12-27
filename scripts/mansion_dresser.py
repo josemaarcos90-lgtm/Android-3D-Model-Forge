@@ -91,13 +91,14 @@ def build(a, material, part):
     parts.extend([left_border, right_border])
 
     # 3. Turned legs (pés torneados) - classic 80s style
+    # Reduced segments from 16 to 8 to lower triangle count
     leg_sz_x, leg_sz_y, leg_h = 0.04, 0.03, 0.22
     for sx in (1, -1):
         for sy in (1, -1):
             lx = sx * (W/2 - 0.035)
             ly = sy * (D/2 - 0.035)
             leg = part(f"Leg_{sx}_{sy}", "cyl", (leg_sz_x, leg_sz_y, leg_h),
-                       (lx, ly, leg_h/2), wood_mat, "", taper=0.85, bevel=0.003, segments=16)
+                       (lx, ly, leg_h/2), wood_mat, "", taper=0.85, bevel=0.003, segments=8)
             parts.append(leg)
 
     # 4. Five drawers - arranged vertically
@@ -133,10 +134,11 @@ def build(a, material, part):
         parts.append(drawer_inner)
 
         # Brass handle (central on each drawer front, extends outward)
+        # Reduced segments and removed subsurf to keep triangle count low
         handle = part(f"Handle_{i:02d}", "cube",
                       (0.07, 0.015, 0.025),
                       (0, drawer_y_center + 0.03, z_pos),
-                      brass_mat, f"drawer_{i:02d}", bevel=0.003, subsurf=1)
+                      brass_mat, f"drawer_{i:02d}", bevel=0.003)
         parts.append(handle)
 
         # Beveled edge on drawer front bottom
