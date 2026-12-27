@@ -17,7 +17,12 @@ import glb_inspect  # noqa: E402
 
 EXPECTED_PARTS = {
     "mansion_nightstand": ["MainBody", "TopSlab", "Drawer_Front", "Handle_Front", "LowerCompartment"],
-    "mansion_wardrobe": ["MainBody", "Interior", "Door_L", "Door_R", "Drawer_01_Front", "Drawer_01_Inner", "Drawer_02_Front", "Drawer_02_Inner", "Handle_L", "Handle_R"],
+    "mansion_wardrobe": [
+        "MainBody", "BackWall", "BottomShelf", "TopCrown",
+        "Door_L", "Door_R", "Handle_Door_L", "Handle_Door_R",
+        "Drawer_01_Front", "Drawer_01_Inner", "Handle_01",
+        "Drawer_02_Front", "Drawer_02_Inner", "Handle_02",
+    ],
     "mansion_dresser": [
         "MainBody", "TopInner", "TopFrontBorder", "TopBackBorder", "TopLeftBorder", "TopRightBorder",
         "Leg_1_1", "Leg_1_-1", "Leg_-1_1", "Leg_-1_-1",
