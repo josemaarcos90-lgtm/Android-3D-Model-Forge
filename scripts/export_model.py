@@ -98,50 +98,82 @@ def _bbox(parts):
     margin = size * 0.10
     return lo - margin, hi + margin, (lo + hi) / 2, size
 
-def _compute_camera(view, lo, hi, center, size):
-    """Compute camera location and target for a given view direction."""
-    # View angles: front, three-quarter, back
-    # We want to frame the object with 10% margin on all sides
-    # Camera lens: 50mm, FOV ~45 degrees
 
-    # Distance should be ~1.2-1.5x the largest dimension for comfortable framing
-    diag = (size.x**2 + size.y**2 + size.z**2) ** 0.5
-    dist = max(1.4, diag * 1.6)  # 1.6x diagonal gives good margin
+def _compute_camera(parts, scene, cam, view):
+    """Set up camera for a view using camera_fit_coords.
 
+    1. Position camera in desired direction
+    2. Use _look_at to orient towards object center
+    3. Call camera_fit_coords with lens*1.25
+    4. Apply result with co, _ = cam.camera_fit_coords(dg, coords)
+    5. Restore lens
+    """
+    dg = bpy.context.evaluated_depsgraph_get()
+
+    # Get bounding box for center calculation
+    lo, hi, center, size = _bbox(parts)
+
+    # Build coords list: collect vertices, displaced 0.35m in -Y for drawer objects
+    coords = []
+    for o in parts:
+        ev = o.evaluated_get(dg)
+        for v in ev.data.vertices:
+            p = ev.matrix_world @ v.co
+            # For drawer parts, also add vertices displaced 0.35m in -Y
+            # (drawer open position)
+            if "Drawer" in o.name:
+                p_open = Vector((p.x, p.y - 0.35, p.z))
+                coords.extend([p.x, p.y, p.z, p_open.x, p_open.y, p_open.z])
+            else:
+                coords.extend([p.x, p.y, p.z])
+
+    # Store original lens
+    orig_lens = cam.data.lens
+    # Temporarily increase lens to get 10% margin
+    cam.data.lens = orig_lens * 1.25
+
+    # Point camera based on view direction
     if view == "front":
-        # Front: camera along -Y, looking at +Y
-        loc = Vector((0, -dist, center.z))
-        target = Vector((center.x, 0, center.z))
+        # Front: from -Y looking at +Y (camera in front)
+        cam.location = (0, -2.0, 0.8)
+        _look_at(cam, center)
     elif view == "three-quarter":
         # Three-quarter: from right-rear looking left-forward
-        loc = Vector((dist * 0.7, -dist * 0.7, center.z + 0.2))
-        target = Vector((center.x, 0, center.z))
+        cam.location = (1.5, -1.5, 1.0)
+        _look_at(cam, center)
     elif view == "back":
-        # Back: camera along +Y, looking at -Y
-        loc = Vector((0, dist, center.z))
-        target = Vector((center.x, 0, center.z))
+        # Back: from +Y looking at -Y (camera behind)
+        cam.location = (0, 2.0, 0.8)
+        _look_at(cam, center)
     else:
-        return None, None
+        return None
 
-    return loc, target
+    # Fit camera to coords - returns (location_vector, ortho_scale)
+    co, _ = cam.camera_fit_coords(dg, coords)
+    cam.location = co
+
+    # Restore original lens
+    cam.data.lens = orig_lens
+
+    return coords
+
 
 def render_previews(parts, out_dir, slug, model_type=None):
     scene, cam = _setup_scene()
 
-    # Compute bounding box with margin
-    lo, hi, center, size = _bbox(parts)
-
     # Views: front, three-quarter, back
     views = ["front", "three-quarter", "back"]
+    orig_lens = cam.data.lens
 
     results = []
     for view in views:
-        loc, target = _compute_camera(view, lo, hi, center, size)
-        if loc is None:
+        coords = _compute_camera(parts, scene, cam, view)
+        if coords is None:
             continue
 
-        cam.location = loc
-        _look_at(cam, target)
+        # Restore lens
+        cam.data.lens = orig_lens
+
         bpy.context.view_layer.update()
         x0, x1, y0, y1 = _framing(scene, cam, parts)
         in_frame = x0 > 0.01 and x1 < 0.99 and y0 > 0.01 and y1 < 0.99
