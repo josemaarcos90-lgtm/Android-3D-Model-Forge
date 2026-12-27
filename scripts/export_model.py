@@ -97,7 +97,7 @@ def render_previews(parts, out_dir, slug, model_type=None):
         views = {
             "front": ((0, -3.6, 0.9), (0, 0, 0.6)),
             "three-quarter": ((2.6, -2.6, 1.1), (0, 0, 0.6)),
-            "back": ((0, 3.6, 0.9), (0, 0, 0.6)),
+            "back": ((0, 3.6, 1.1), (0, 0, 0.7)),
         }
     else:
         views = {
