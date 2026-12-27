@@ -101,7 +101,7 @@ def render_previews(parts, out_dir, slug, model_type=None):
             # Three-quarter: camera at z=1.4, target z=0.8 -> same vertical correction
             "three-quarter": ((2.9, -2.9, 1.4), (0, 0, 0.8)),
             # Back: camera at z=1.4, target z=0.8 -> looks more horizontally/upward
-            "back": ((0, 4.0, 1.4), (0, 0, 0.8)),
+            "back": ((0, 4.0, 1.6), (0, 0, 0.8)),  # z raised to 1.6 to keep floor above y0=0.01
         }
     else:
         views = {
