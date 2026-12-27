@@ -1,0 +1,107 @@
+Blender 4.2.3 LTS
+	build date: 2024-10-14
+	build time: 23:31:34
+	build commit date: 2024-10-14
+	build commit time: 15:20
+	build hash: 0e22e4fcea03
+	build branch: blender-v4.2-release
+	build platform: Linux
+	build type: Release
+	build c flags:  -Wall -Werror=implicit-function-declaration -Wstrict-prototypes -Werror=return-type -Werror=vla -Wmissing-prototypes -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wlogical-op -Wundef -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Wformat-signedness -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  
+	build c++ flags:  -Wuninitialized -Wredundant-decls -Wall -Wno-invalid-offsetof -Wno-sign-compare -Wlogical-op -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Werror=return-type -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wundef -Wcomma-subscript -Wformat-signedness -Wrestrict -Wno-suggest-override -Wuninitialized -Wno-stringop-overread -Wno-stringop-overflow -Wimplicit-fallthrough=5 -Wundef -Wmissing-declarations  -march=x86-64-v2 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  
+	build link flags:  -Wl,--version-script='/home/blender/git/blender-v420/blender.git/source/creator/symbols_unix.map'
+	build system: CMake
+test_mansion_nightstand_in_published (test_changed_models.TestChangedModels.test_mansion_nightstand_in_published) ... ok
+test_mansion_nightstand_script_triggers_rebuild (test_changed_models.TestChangedModels.test_mansion_nightstand_script_triggers_rebuild) ... ok
+test_own_script_builds_only_that_model (test_changed_models.TestChangedModels.test_own_script_builds_only_that_model) ... ok
+test_reference_images_count_as_own_files (test_changed_models.TestChangedModels.test_reference_images_count_as_own_files) ... ok
+test_shared_code_alone_builds_nothing (test_changed_models.TestChangedModels.test_shared_code_alone_builds_nothing) ... ok
+test_tags (test_changed_models.TestChangedModels.test_tags) ... ok
+test_missing_material_counted (test_glb_inspect.TestGLBInspect.test_missing_material_counted) ... ok
+test_rejects_bad_magic (test_glb_inspect.TestGLBInspect.test_rejects_bad_magic) ... ok
+test_rejects_length_mismatch (test_glb_inspect.TestGLBInspect.test_rejects_length_mismatch) ... ok
+test_report_renders (test_glb_inspect.TestGLBInspect.test_report_renders) ... ok
+test_valid_triangle (test_glb_inspect.TestGLBInspect.test_valid_triangle) ... ok
+test_boundary_is_closed (test_hull.TestHull.test_boundary_is_closed) ... skipped 'numpy not installed'
+test_disc_masks_carve_a_ball (test_hull.TestHull.test_disc_masks_carve_a_ball) ... skipped 'numpy not installed'
+test_limb_depth_follows_its_thickness (test_hull.TestHull.test_limb_depth_follows_its_thickness) ... skipped 'numpy not installed'
+test_captions_deterministic_and_ordered (test_timeline.TimelineTest.test_captions_deterministic_and_ordered) ... ok
+test_filter_strips_unsafe_chars (test_timeline.TimelineTest.test_filter_strips_unsafe_chars) ... ok
+test_shots_cover_all_frames_without_gaps (test_timeline.TimelineTest.test_shots_cover_all_frames_without_gaps) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.001s
+
+OK (skipped=3)
+01:06:29 | INFO: Starting glTF 2.0 export
+01:06:29 | INFO: Extracting primitive: BackWall
+01:06:29 | INFO: Primitives created: 1
+01:06:29 | INFO: Extracting primitive: BottomShelf
+01:06:29 | INFO: Primitives created: 1
+01:06:29 | INFO: Extracting primitive: Drawer_01_Bevel
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_01_Front
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_01_Inner
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_02_Bevel
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_02_Front
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_02_Inner
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_03_Bevel
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_03_Front
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_03_Inner
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_04_Bevel
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_04_Front
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_04_Inner
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_05_Bevel
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_05_Front
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Drawer_05_Inner
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Handle_01
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Handle_02
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Handle_03
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Handle_04
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Handle_05
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Leg_-1_-1
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Leg_-1_1
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Leg_1_-1
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: Leg_1_1
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: MainBody
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: TopBackBorder
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: TopFrontBorder
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: TopInner
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: TopLeftBorder
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Extracting primitive: TopRightBorder
+01:06:30 | INFO: Primitives created: 1
+01:06:30 | INFO: Finished glTF 2.0 export in 0.07180285453796387 s
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Info: Total files 0 | Changed 0 | Failed 0
+Preview 'front' would clip the model: x=0.358..0.642 y=0.007..0.815
+INFO Draco mesh compression is available, use library at /home/runner/blender/4.2/python/lib/python3.11/site-packages/libextern_draco.so
+
+Info: Saved "80s-dresser.blend"
