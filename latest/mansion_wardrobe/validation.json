@@ -1,0 +1,109 @@
+{
+  "overall": "FAIL",
+  "glb": "wardrobe.glb",
+  "checks": [
+    {
+      "check": "glb_exists_nonempty",
+      "pass": true,
+      "detail": "out/wardrobe.glb"
+    },
+    {
+      "check": "glb_structure_valid",
+      "pass": true,
+      "detail": "10 meshes, 1496 verts, 1880 tris"
+    },
+    {
+      "check": "triangle_budget",
+      "pass": true,
+      "detail": "1880 tris (limit 12,000)"
+    },
+    {
+      "check": "expected_parts_present",
+      "pass": true,
+      "detail": "10 parts"
+    },
+    {
+      "check": "five_separate_drawers",
+      "pass": false,
+      "detail": "found 2 drawer fronts (expected 5)"
+    },
+    {
+      "check": "hollow_interior",
+      "pass": false,
+      "detail": "found 2 drawer inners (expected 5)"
+    },
+    {
+      "check": "embedded_textures",
+      "pass": true,
+      "detail": "0 parts missing textures"
+    },
+    {
+      "check": "height_in_range",
+      "pass": true,
+      "detail": "height 2.100m (expected 1.8-2.3m)"
+    },
+    {
+      "check": "grounded",
+      "pass": true,
+      "detail": "min z -0.0000m"
+    },
+    {
+      "check": "interactive_parts_found",
+      "pass": true,
+      "detail": "found: ['Door_L', 'Door_R', 'Drawer_01_Front', 'Drawer_01_Inner', 'Drawer_02_Front', 'Drawer_02_Inner']"
+    }
+  ],
+  "summary": {
+    "valid": true,
+    "bytes": 468388,
+    "meshes": 10,
+    "mesh_nodes": [
+      "Door_L",
+      "Door_R",
+      "Drawer_01_Front",
+      "Drawer_01_Inner",
+      "Drawer_02_Front",
+      "Drawer_02_Inner",
+      "Handle_L",
+      "Handle_R",
+      "Interior",
+      "MainBody"
+    ],
+    "vertices": 1496,
+    "triangles": 1880,
+    "materials": [
+      "Brass",
+      "Wood",
+      "WoodInner"
+    ],
+    "primitives_without_material": 0,
+    "skins": 1,
+    "joints": [
+      "door_l",
+      "door_r",
+      "drawer_01",
+      "drawer_02",
+      "root"
+    ],
+    "skinned_primitives": 10,
+    "generator": "Khronos glTF Blender I/O v4.2.70"
+  },
+  "dimensions_m": {
+    "height": 2.1,
+    "size_xyz": [
+      1.2,
+      0.63,
+      2.1
+    ],
+    "bbox_min": [
+      -0.6,
+      -0.33,
+      -0.0
+    ],
+    "bbox_max": [
+      0.6,
+      0.3,
+      2.1
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "generator": "mansion_wardrobe",
+  "generator_version": "0.2.0",
+  "blender": "4.2.3 LTS",
+  "name": "Wardrobe",
+  "slug": "wardrobe",
+  "colors": {
+    "skin": "default",
+    "hair": "default",
+    "shirt": "#E8553D",
+    "shorts": "#2F4A8A",
+    "shoes": "#F4F1EA"
+  },
+  "parts": 10,
+  "triangles": 1880,
+  "vertices": 960,
+  "materials": [
+    "Brass",
+    "Wood",
+    "WoodInner"
+  ],
+  "bbox_min_m": [
+    -0.6,
+    -0.33,
+    -0.0
+  ],
+  "bbox_max_m": [
+    0.6,
+    0.3,
+    2.1
+  ],
+  "rig": {
+    "bones": 5,
+    "skinning": "blended distance weights"
+  },
+  "tpose_selfcheck": {
+    "pass": true
+  },
+  "deformation_selftest": null,
+  "files": {
+    "glb": "wardrobe.glb",
+    "blend": "wardrobe.blend",
+    "previews": [
+      {
+        "view": "front",
+        "file": "wardrobe-front.png",
+        "frame_extent": [
+          0.268,
+          0.732,
+          0.121,
+          0.897
+        ]
+      },
+      {
+        "view": "three-quarter",
+        "file": "wardrobe-three-quarter.png",
+        "frame_extent": [
+          0.349,
+          0.754,
+          0.126,
+          0.846
+        ]
+      },
+      {
+        "view": "back",
+        "file": "wardrobe-back.png",
+        "frame_extent": [
+          0.283,
+          0.717,
+          0.128,
+          0.852
+        ]
+      }
+    ]
+  }
+}
