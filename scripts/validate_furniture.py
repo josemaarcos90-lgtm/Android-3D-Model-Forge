@@ -90,13 +90,15 @@ def main():
     missing = [p for p in expected if p not in summary["mesh_nodes"]]
     c.add("expected_parts_present", not missing, f"missing: {missing}" if missing else f"{len(expected)} parts")
 
-    # Check for 5 separate drawers (Front parts)
-    drawer_fronts = [p for p in summary["mesh_nodes"] if p.startswith("Drawer_") and p.endswith("_Front")]
-    c.add("five_separate_drawers", len(drawer_fronts) == 5, f"found {len(drawer_fronts)} drawer fronts (expected 5)")
+    # Check for separate drawers (Front parts)
+    drawer_fronts = [p for p in summary["mesh_nodes"] if "Drawer" in p and p.endswith("_Front")]
+    expected_drawers = 5 if a.model_type == "mansion_dresser" else (2 if a.model_type == "mansion_wardrobe" else 1)
+    c.add("separate_drawers", len(drawer_fronts) == expected_drawers, f"found {len(drawer_fronts)} drawer fronts (expected {expected_drawers})")
 
     # Check for hollow interior (Inner parts should exist)
-    drawer_inners = [p for p in summary["mesh_nodes"] if p.startswith("Drawer_") and p.endswith("_Inner")]
-    c.add("hollow_interior", len(drawer_inners) == 5, f"found {len(drawer_inners)} drawer inners (expected 5)")
+    drawer_inners = [p for p in summary["mesh_nodes"] if "Drawer" in p and p.endswith("_Inner")]
+    expected_inners = 5 if a.model_type == "mansion_dresser" else (2 if a.model_type == "mansion_wardrobe" else 0)
+    c.add("hollow_interior", len(drawer_inners) == expected_inners, f"found {len(drawer_inners)} drawer inners (expected {expected_inners})")
 
     # Check for embedded textures (all parts should have materials)
     primitives_without_material = summary.get("primitives_without_material", 0)
