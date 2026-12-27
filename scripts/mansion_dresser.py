@@ -20,15 +20,14 @@ def bones():
     """
     slide_dist = 0.35  # 0.35m slide travel
     # Bones positioned at center of each drawer in stacked arrangement
-    drawer_y = -0.175  # Center Y position for drawers (front half of dresser)
+    drawer_y = -0.28   # Center Y of drawer front (front half of dresser)
+    drawer_z = [1.10, 1.005, 0.91, 0.815, 0.72]  # Matches drawer_positions in build()
 
     return [
         ("root", (0, 0, 0), (0, 0, 0.10), None),
-        ("drawer_01", (0, drawer_y, 0.25), (0, drawer_y - slide_dist, 0.25), "root"),
-        ("drawer_02", (0, drawer_y, 0.18), (0, drawer_y - slide_dist, 0.18), "root"),
-        ("drawer_03", (0, drawer_y, 0.11), (0, drawer_y - slide_dist, 0.11), "root"),
-        ("drawer_04", (0, drawer_y, 0.04), (0, drawer_y - slide_dist, 0.04), "root"),
-        ("drawer_05", (0, drawer_y, 0.03), (0, drawer_y - slide_dist, 0.03), "root"),
+    ] + [
+        (f"drawer_{i:02d}", (0, drawer_y, z), (0, drawer_y - slide_dist, z), "root")
+        for i, z in enumerate(drawer_z, 1)
     ]
 
 def build(a, material, part):
@@ -168,7 +167,5 @@ def build(a, material, part):
         for obj in parts:
             if f"Drawer_{i:02d}_" in obj.name or f"Handle_{i:02d}" in obj.name:
                 obj["bone"] = bone_name
-            else:
-                obj["bone"] = ""
 
     return parts
