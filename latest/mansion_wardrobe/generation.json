@@ -11,22 +11,23 @@
     "shorts": "#2F4A8A",
     "shoes": "#F4F1EA"
   },
-  "parts": 10,
-  "triangles": 1880,
-  "vertices": 960,
+  "parts": 22,
+  "triangles": 11320,
+  "vertices": 5872,
   "materials": [
     "Brass",
+    "TopWood",
     "Wood",
     "WoodInner"
   ],
   "bbox_min_m": [
     -0.6,
-    -0.33,
+    -0.3225,
     -0.0
   ],
   "bbox_max_m": [
     0.6,
-    0.3,
+    0.3025,
     2.1
   ],
   "rig": {
@@ -45,30 +46,30 @@
         "view": "front",
         "file": "wardrobe-front.png",
         "frame_extent": [
-          0.268,
-          0.732,
-          0.121,
-          0.897
+          0.267,
+          0.733,
+          0.125,
+          0.898
         ]
       },
       {
         "view": "three-quarter",
         "file": "wardrobe-three-quarter.png",
         "frame_extent": [
-          0.349,
-          0.754,
-          0.126,
-          0.846
+          0.348,
+          0.753,
+          0.133,
+          0.847
         ]
       },
       {
         "view": "back",
         "file": "wardrobe-back.png",
         "frame_extent": [
-          0.283,
-          0.717,
-          0.128,
-          0.852
+          0.263,
+          0.737,
+          0.101,
+          0.886
         ]
       }
     ]

@@ -1,1 +1,1 @@
-run=27 type=mansion_wardrobe status=failure sha=29d4767b0bc1d14b668aa6831bb9be98837c4528
+run=28 type=mansion_wardrobe status=failure sha=550576403fdc1dd6650a77e2dc59b6c9af2eec24

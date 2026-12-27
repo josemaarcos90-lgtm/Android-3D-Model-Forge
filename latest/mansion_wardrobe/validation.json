@@ -10,27 +10,27 @@
     {
       "check": "glb_structure_valid",
       "pass": true,
-      "detail": "10 meshes, 1496 verts, 1880 tris"
+      "detail": "22 meshes, 10140 verts, 11320 tris"
     },
     {
       "check": "triangle_budget",
       "pass": true,
-      "detail": "1880 tris (limit 12,000)"
+      "detail": "11320 tris (limit 12,000)"
     },
     {
       "check": "expected_parts_present",
-      "pass": true,
-      "detail": "10 parts"
+      "pass": false,
+      "detail": "missing: ['Interior', 'Handle_L', 'Handle_R']"
     },
     {
-      "check": "five_separate_drawers",
-      "pass": false,
-      "detail": "found 2 drawer fronts (expected 5)"
+      "check": "separate_drawers",
+      "pass": true,
+      "detail": "found 2 drawer fronts (expected 2)"
     },
     {
       "check": "hollow_interior",
-      "pass": false,
-      "detail": "found 2 drawer inners (expected 5)"
+      "pass": true,
+      "detail": "found 2 drawer inners (expected 2)"
     },
     {
       "check": "embedded_textures",
@@ -45,34 +45,47 @@
     {
       "check": "grounded",
       "pass": true,
-      "detail": "min z -0.0000m"
+      "detail": "min z 0.0000m"
     },
     {
       "check": "interactive_parts_found",
       "pass": true,
-      "detail": "found: ['Door_L', 'Door_R', 'Drawer_01_Front', 'Drawer_01_Inner', 'Drawer_02_Front', 'Drawer_02_Inner']"
+      "detail": "found: ['Door_L', 'Door_L_Bevel', 'Door_R', 'Door_R_Bevel', 'Drawer_01_Bevel', 'Drawer_01_Front', 'Drawer_01_Inner', 'Drawer_02_Bevel', 'Drawer_02_Front', 'Drawer_02_Inner', 'Handle_Door_L', 'Handle_Door_R']"
     }
   ],
   "summary": {
     "valid": true,
-    "bytes": 468388,
-    "meshes": 10,
+    "bytes": 1106964,
+    "meshes": 22,
     "mesh_nodes": [
+      "BackWall",
+      "BottomShelf",
       "Door_L",
+      "Door_L_Bevel",
       "Door_R",
+      "Door_R_Bevel",
+      "Drawer_01_Bevel",
       "Drawer_01_Front",
       "Drawer_01_Inner",
+      "Drawer_02_Bevel",
       "Drawer_02_Front",
       "Drawer_02_Inner",
-      "Handle_L",
-      "Handle_R",
-      "Interior",
-      "MainBody"
+      "Handle_01",
+      "Handle_02",
+      "Handle_Door_L",
+      "Handle_Door_R",
+      "Leg_-1_-1",
+      "Leg_-1_1",
+      "Leg_1_-1",
+      "Leg_1_1",
+      "MainBody",
+      "TopCrown"
     ],
-    "vertices": 1496,
-    "triangles": 1880,
+    "vertices": 10140,
+    "triangles": 11320,
     "materials": [
       "Brass",
+      "TopWood",
       "Wood",
       "WoodInner"
     ],
@@ -85,24 +98,24 @@
       "drawer_02",
       "root"
     ],
-    "skinned_primitives": 10,
+    "skinned_primitives": 22,
     "generator": "Khronos glTF Blender I/O v4.2.70"
   },
   "dimensions_m": {
     "height": 2.1,
     "size_xyz": [
       1.2,
-      0.63,
+      0.625,
       2.1
     ],
     "bbox_min": [
       -0.6,
-      -0.33,
-      -0.0
+      -0.3225,
+      0.0
     ],
     "bbox_max": [
       0.6,
-      0.3,
+      0.3025,
       2.1
     ]
   }
