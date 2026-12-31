@@ -248,7 +248,7 @@ project(10, "Body", art, (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.118, 0.031),
 
 # left sleeve (T-pose: text "up" points to the shoulder): the logo cut from her character sheet
 art = Image.open("assets/vrm/logo_turbina.png").convert("RGBA")
-project(13, "Tops", art, (0.31, 1.235, 0.045), (0, 0.85, -0.52), (-1, 0, 0), (0.084, 0.132), (0, 0.52, 0.85))
+project(13, "Tops", art, (0.31, 1.232, 0.05), (0, 0.87, -0.5), (-1, 0, 0), (0.096, 0.15), (0, 0.5, 0.87))
 
 # back of the jacket
 art, draw = canvas(600, 640)

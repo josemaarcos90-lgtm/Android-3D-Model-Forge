@@ -498,7 +498,7 @@ weave = np.sin(xx * 1.6) * np.sin(yy * 1.6) * 0.18
 wrinkles = noise(size, (22, 9), r2) * 7 + noise(size, (60, 34), r2) * 2.2
 relief = {"Tops": normal_map(wrinkles + weave, 0.9),
           "Bottoms": normal_map(noise(size, (70, 8), r2) * 3 + weave, 0.9),
-          "Shoes": normal_map(noise(size, (260, 260), r2) * 1.3 + noise(size, (40, 40), r2) * 1.6, 1.0)}
+          "Shoes": normal_map(noise(size, (260, 260), r2) * 0.45 + noise(size, (40, 40), r2) * 0.8, 1.0)}
 for m in g["materials"]:
     for key, tex in relief.items():
         if key in m["name"] or (key == "Shoes" and m["name"] == "K_rubber"):
@@ -535,7 +535,8 @@ for name, sf in list(surf.items()):
     prim = sf["prim"]
     att = {k: read(v) for k, v in prim["attributes"].items()}
     all_tris = read(prim["indices"]).reshape(-1, 3).astype(int)
-    stubs = (np.abs(att["POSITION"][all_tris][..., 0]).min(1) > 0.09) & (att["POSITION"][all_tris][..., 1].min(1) > 1.455)
+    ribbon = "HAIR_06" in name
+    stubs = ribbon | (np.abs(att["POSITION"][all_tris][..., 0]).min(1) > 0.09) & (att["POSITION"][all_tris][..., 1].min(1) > 1.455)
     all_tris[stubs] = 0
     sf2 = {"idx": all_tris.ravel(), "pos": att["POSITION"]}
     tris, ids = welded(sf2)
@@ -565,13 +566,14 @@ for name, sf in list(surf.items()):
             q[:, 0] += r2.uniform(-0.006, 0.006) * fall ** 2
             pos_[v_] = q
         elif q[:, 1].min() < 1.2 and q[:, 2].mean() < 0 and r2.random() < 0.7:  # long back locks
-            order_ = np.digitize(q[:, 1], np.linspace(q[:, 1].min(), q[:, 1].max(), 10))
+            # narrow each lock around a smooth centre line (interpolated, so no steps)
+            levels = np.linspace(q[:, 1].min(), q[:, 1].max(), 8)
+            band_of = np.abs(q[:, 1][:, None] - levels[None]).argmin(1)
+            have = [b_ for b_ in range(8) if (band_of == b_).any()]
             thin = q.copy()
-            for b_ in np.unique(order_):
-                sel = order_ == b_
-                centre = q[sel].mean(0)
-                thin[sel, 0] = centre[0] + (q[sel, 0] - centre[0]) * 0.3
-                thin[sel, 2] = centre[2] + (q[sel, 2] - centre[2]) * 0.3
+            for axis in (0, 2):
+                centre = np.interp(q[:, 1], levels[have], [q[band_of == b_, axis].mean() for b_ in have])
+                thin[:, axis] = centre + (q[:, axis] - centre) * 0.35
             fall = np.clip((1.36 - thin[:, 1]) / 0.3, 0, 1)
             thin[:, 0] += r2.uniform(-0.028, 0.028) * fall
             thin[:, 2] -= r2.uniform(0.008, 0.022) * fall
