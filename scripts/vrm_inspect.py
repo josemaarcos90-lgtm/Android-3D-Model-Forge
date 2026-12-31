@@ -95,7 +95,7 @@ scene.render.resolution_x, scene.render.resolution_y = 720, 1280
 scene.world = bpy.data.worlds.new("w")
 scene.world.use_nodes = True
 scene.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.18, 0.18, 0.18, 1)
-for name, energy, rx, rz in (("key", 3.0, 50, 35), ("fill", 1.2, 65, -60), ("rim", 2.0, 60, 180)):
+for name, energy, rx, rz in (("key", 2.4, 50, 35), ("fill", 1.5, 70, -55), ("rim", 2.0, 60, 180)):
     sun = bpy.data.objects.new(name, bpy.data.lights.new(name, "SUN"))
     sun.data.energy = energy
     sun.data.angle = 0.2
@@ -117,6 +117,13 @@ for name, deg in (("front", 0), ("quarter", 35), ("side", 90), ("back", 180)):
 
 # close-ups to check the prints
 scene.render.resolution_x, scene.render.resolution_y = 720, 720
+cam.data.ortho_scale = 0.75
+cam.data.ortho_scale = 0.42
+head = Vector((0, 0, lo.z + 1.47))
+cam.location = head + Vector((0.9, front * 5, 0))
+cam.rotation_euler = (head - cam.location).to_track_quat("-Z", "Y").to_euler()
+scene.render.filepath = os.path.abspath(os.path.join(out, "head.png"))
+bpy.ops.render.render(write_still=True)
 cam.data.ortho_scale = 0.75
 chest = Vector((0, 0, lo.z + 1.28))
 for name, dist in (("torso", 5), ("torso_back", -5)):

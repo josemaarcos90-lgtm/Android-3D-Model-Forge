@@ -349,7 +349,7 @@ for side in (-1, 1):
 
 # knitted welt at the top of each stocking
 for leg in ("leftUpperLeg", "rightUpperLeg"):
-    band(RIB, [body], 0.605, 0.018, cx=world(human[leg])[0], limit=0.085, gap=0.0015)
+    band(RIB, [body], 0.605, 0.018, cx=world(human[leg])[0], limit=0.085, gap=-0.0035)
 
 
 # buckles and cross stitches on the hanging straps
@@ -465,6 +465,133 @@ for mesh in g["meshes"]:
         write(key, q)
     if wanted:
         print("face shapes:", [names[i] for i in wanted])
+
+# ---- art pass: fabric relief, zipper, thinner locks, uneven fringe ----
+import io
+from PIL import Image
+
+
+def noise(size, cells, rng_):
+    small = Image.fromarray((rng_.random((cells[1], cells[0])) * 255).astype("u1"))
+    return np.array(small.resize((size, size), Image.BICUBIC), float) / 255 - 0.5
+
+
+def normal_map(height, strength):
+    gy, gx = np.gradient(height)
+    n_ = np.dstack([-gx * strength, gy * strength, np.ones_like(gx)])
+    n_ /= np.linalg.norm(n_, axis=2)[..., None]
+    out = io.BytesIO()
+    Image.fromarray(((n_ * 0.5 + 0.5) * 255).astype("u1")).save(out, "PNG")
+    png = out.getvalue()
+    blob.extend(b"\0" * (-len(blob) % 4))
+    g["bufferViews"].append({"buffer": 0, "byteOffset": len(blob), "byteLength": len(png)})
+    blob.extend(png)
+    g["images"].append({"bufferView": len(g["bufferViews"]) - 1, "mimeType": "image/png"})
+    g["textures"].append({"source": len(g["images"]) - 1})
+    return {"index": len(g["textures"]) - 1}
+
+
+r2 = np.random.default_rng(11)
+size = 1024
+yy, xx = np.mgrid[0:size, 0:size]
+weave = np.sin(xx * 1.6) * np.sin(yy * 1.6) * 0.18
+wrinkles = noise(size, (22, 9), r2) * 7 + noise(size, (60, 34), r2) * 2.2
+relief = {"Tops": normal_map(wrinkles + weave, 0.9),
+          "Bottoms": normal_map(noise(size, (70, 8), r2) * 3 + weave, 0.9),
+          "Shoes": normal_map(noise(size, (260, 260), r2) * 1.3 + noise(size, (40, 40), r2) * 1.6, 1.0)}
+for m in g["materials"]:
+    for key, tex in relief.items():
+        if key in m["name"] or (key == "Shoes" and m["name"] == "K_rubber"):
+            m["normalTexture"] = dict(tex)
+    if "HAIR_0" in m["name"]:
+        m["pbrMetallicRoughness"]["roughnessFactor"] = 0.56
+
+# zipper teeth down both front openings of the jacket
+tris, ids = welded(tops)
+seen = {}
+for t in tris:
+    for a_, b_ in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+        seen.setdefault(tuple(sorted((ids[a_], ids[b_]))), []).append((a_, b_))
+for pairs in seen.values():
+    if len(pairs) != 1:
+        continue
+    a_, b_ = pairs[0]
+    p0, p1 = tops["pos"][a_], tops["pos"][b_]
+    mid, d = (p0 + p1) / 2, p1 - p0
+    if not (abs(mid[0]) < 0.13 and mid[2] > 0.04 and 0.8 < mid[1] < 1.17 and abs(d[1]) > abs(d[0])):
+        continue
+    for t in np.arange(0.006, np.linalg.norm(d), 0.011) / np.linalg.norm(d):
+        c = p0 + d * t + (0, 0, 0.0035)
+        v_ = c + np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]) * (0.0032, 0.0022, 0.0015)
+        quads = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        emit(STEEL, v_, [f for q in quads for f in ((q[0], q[1], q[2]), (q[0], q[2], q[3]))],
+             np.tile(tops["j"][a_], (8, 1)), np.tile(tops["w"][a_], (8, 1)))
+
+# hair: extra thin locks floating over the back, and an uneven fringe
+added = 0
+for name, sf in list(surf.items()):
+    if "HAIR" not in name:
+        continue
+    prim = sf["prim"]
+    att = {k: read(v) for k, v in prim["attributes"].items()}
+    all_tris = read(prim["indices"]).reshape(-1, 3).astype(int)
+    stubs = (np.abs(att["POSITION"][all_tris][..., 0]).min(1) > 0.09) & (att["POSITION"][all_tris][..., 1].min(1) > 1.455)
+    all_tris[stubs] = 0
+    sf2 = {"idx": all_tris.ravel(), "pos": att["POSITION"]}
+    tris, ids = welded(sf2)
+    root = np.arange(ids.max() + 1)
+
+    def top_of(a_):
+        while root[a_] != a_:
+            root[a_] = root[root[a_]]
+            a_ = root[a_]
+        return a_
+
+    for t in ids[tris]:
+        a_ = top_of(t[0])
+        root[top_of(t[1])] = a_
+        root[top_of(t[2])] = a_
+    label = np.array([top_of(ids[t[0]]) for t in tris])
+    extra = {k: [] for k in att}
+    new_tris, base_count = [], len(att["POSITION"])
+    pos_ = att["POSITION"].copy()
+    for lab in np.unique(label):
+        mine = tris[label == lab]
+        v_ = np.unique(mine)
+        q = pos_[v_].copy()
+        if q[:, 1].min() > 1.36 and q[:, 2].mean() > 0.04:  # fringe
+            fall = np.clip((q[:, 1].max() - q[:, 1]) / (np.ptp(q[:, 1]) + 1e-6), 0, 1)
+            q[:, 1] += r2.uniform(-0.016, 0.009) * fall ** 2
+            q[:, 0] += r2.uniform(-0.006, 0.006) * fall ** 2
+            pos_[v_] = q
+        elif q[:, 1].min() < 1.2 and q[:, 2].mean() < 0 and r2.random() < 0.7:  # long back locks
+            order_ = np.digitize(q[:, 1], np.linspace(q[:, 1].min(), q[:, 1].max(), 10))
+            thin = q.copy()
+            for b_ in np.unique(order_):
+                sel = order_ == b_
+                centre = q[sel].mean(0)
+                thin[sel, 0] = centre[0] + (q[sel, 0] - centre[0]) * 0.3
+                thin[sel, 2] = centre[2] + (q[sel, 2] - centre[2]) * 0.3
+            fall = np.clip((1.36 - thin[:, 1]) / 0.3, 0, 1)
+            thin[:, 0] += r2.uniform(-0.028, 0.028) * fall
+            thin[:, 2] -= r2.uniform(0.008, 0.022) * fall
+            thin[:, 1] += np.clip(1.36 - thin[:, 1], 0, None) * r2.uniform(-0.04, 0.16)
+            remap = {old_: base_count + i for i, old_ in enumerate(v_)}
+            base_count += len(v_)
+            for k in att:
+                extra[k].append(thin if k == "POSITION" else att[k][v_])
+            new_tris += [[remap[i] for i in t] for t in mine]
+            added += 1
+    merged = {k: np.concatenate([pos_ if k == "POSITION" else att[k]] + extra[k]) for k in att}
+    for k, values in merged.items():
+        a_ = g["accessors"][prim["attributes"][k]]
+        ctype, kind = a_["componentType"], a_["type"]
+        prim["attributes"][k] = add(values, ctype, kind, k == "POSITION")
+        if "normalized" in a_:
+            g["accessors"][-1]["normalized"] = a_["normalized"]
+    full = np.concatenate([all_tris, np.array(new_tris, int).reshape(-1, 3)])
+    prim["indices"] = add(full.reshape(-1, 1), 5125, "SCALAR")
+print("extra locks:", added)
 
 # ---- one extra skin and mesh for everything new ----
 base = g["skins"][skin_of[next(k for k in surf if "Body_00_SKIN" in k)]]

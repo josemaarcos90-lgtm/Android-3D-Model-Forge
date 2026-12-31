@@ -5,7 +5,7 @@ import struct
 import sys
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 src, dst = sys.argv[1], sys.argv[2]
 data = open(src, "rb").read()
@@ -98,6 +98,43 @@ cyan = where(shoes, lambda r, g, b, a: b > r + 60 and g > r + 50)
 white = where(shoes, lambda r, g, b, a: min(r, g, b) > 150)
 shoes = Image.composite(Image.new("RGBA", shoes.size, RED + (255,)), shoes, cyan)
 save(12, Image.composite(tone(shoes, (90, 6, 18), (190, 22, 42)), tone(shoes, (8, 7, 10), (55, 50, 58)), white))
+
+# ---- art pass: eyes, lashes, hair grain, stitching ----
+rng = np.random.default_rng(3)
+for i in (15, 18):
+    hair = np.array(load(i)).astype(float)
+    h, w = hair.shape[:2]
+    grain = np.array(Image.fromarray((rng.random((1, w // 3)) * 255).astype("u1")).resize((w, 1), Image.BICUBIC),
+                     float)[0] / 255
+    fine = np.array(Image.fromarray((rng.random((1, w)) * 255).astype("u1")), float)[0] / 255
+    hair[..., :3] *= (0.72 + 0.42 * grain + 0.18 * fine)[None, :, None]
+    save(i, Image.fromarray(hair.clip(0, 255).astype("u1")))
+
+lash = load(9)
+alpha = lash.getchannel("A")
+dark_lash = Image.new("RGBA", lash.size, (16, 8, 12, 255))
+thick = alpha.filter(ImageFilter.MaxFilter(3))
+dark_lash.putalpha(thick)
+dark_lash.alpha_composite(Image.blend(lash, Image.new("RGBA", lash.size, (0, 0, 0, 0)), 0.35))
+save(9, dark_lash)
+
+iris = load(3)
+px = np.array(iris).astype(float)
+box_ = alpha_box = iris.getchannel("A").getbbox()
+ramp = np.clip((np.arange(px.shape[0]) - box_[1]) / max(1, box_[3] - box_[1]), 0, 1)[:, None, None]
+px[..., :3] *= 0.45 + 0.75 * ramp
+save(3, Image.fromarray(px.clip(0, 255).astype("u1")))
+
+for i in (13, 14):
+    cloth = load(i)
+    mask = cloth.getchannel("A").point(lambda v: 255 if v > 128 else 0)
+    k = max(5, cloth.width // 150) | 1
+    inner = mask.filter(ImageFilter.MinFilter(k))
+    line = ImageChops.subtract(inner, inner.filter(ImageFilter.MinFilter(3)))
+    yy, xx = np.mgrid[0:cloth.height, 0:cloth.width]
+    dash = Image.fromarray((((xx + yy) // max(3, cloth.width // 300)) % 2 * 255).astype("u1"))
+    line = ImageChops.multiply(line, dash)
+    save(i, Image.composite(Image.new("RGBA", cloth.size, (112, 100, 112, 255)), cloth, line))
 
 # ---- prints, projected in 3D so they land right whatever the UV layout ----
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -211,7 +248,7 @@ project(10, "Body", art, (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.118, 0.031),
 
 # left sleeve (T-pose: text "up" points to the shoulder): the logo cut from her character sheet
 art = Image.open("assets/vrm/logo_turbina.png").convert("RGBA")
-project(13, "Tops", art, (0.31, 1.245, 0.035), (0, 0.707, -0.707), (-1, 0, 0), (0.098, 0.154), (0, 0.707, 0.707))
+project(13, "Tops", art, (0.31, 1.235, 0.045), (0, 0.85, -0.52), (-1, 0, 0), (0.084, 0.132), (0, 0.52, 0.85))
 
 # back of the jacket
 art, draw = canvas(600, 640)
