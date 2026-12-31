@@ -109,14 +109,23 @@ LEATHER = material("K_leather", (0.008, 0.007, 0.009), 0.32)
 RED = material("K_red", (0.42, 0.004, 0.018), 0.38)
 METAL = material("K_metal", (0.5, 0.5, 0.54), 0.28, 1.0)
 # ---- twin tails off: the two high side chains and everything skinned to them ----
-drop = set()
-for i, nd in enumerate(nodes):
-    if nd.get("name") in ("J_Sec_Hair1_07", "J_Sec_Hair1_08"):
-        stack = [i]
-        while stack:
-            x = stack.pop()
-            drop.add(x)
-            stack += nodes[x].get("children", [])
+# the tail bones are whichever ones hold the hair that sticks out high at the sides
+from collections import Counter
+votes = Counter()
+for name, sf in surf.items():
+    if "HAIR" in name:
+        used = np.unique(sf["idx"])
+        p = sf["pos"][used]
+        out = used[(np.abs(p[:, 0]) > 0.14) & (p[:, 1] > 1.30)]
+        votes.update(sf["j"][out, sf["w"][out].argmax(1)].tolist())
+drop = {j for j, c in votes.items() if c >= 8 and str(nodes[j].get("name")).startswith("J_Sec_Hair")}
+for x in list(drop):
+    stack = [x]
+    while stack:
+        y = stack.pop()
+        drop.add(y)
+        stack += nodes[y].get("children", [])
+print(sorted((nodes[j]["name"], votes.get(j, 0)) for j in drop))
 for name, s in surf.items():
     if "HAIR" not in name:
         continue
