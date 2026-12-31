@@ -2,31 +2,32 @@ STATUS Installed "vrm"
 Info: Preferences saved
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
 saved out/katsumi.vrm
-05:04:28 | INFO: Data are loaded, start creating Blender stuff
-05:04:28 | INFO: Blender create Mesh node Face (merged)(Clone)
-05:04:28 | INFO: Blender create Mesh node Body (merged)
-05:04:28 | INFO: Blender create Mesh node Hair001 (merged)
-05:04:29 | INFO: Blender create Mesh node BlenderVrmAddonImport027842846518380Temp_32_
-05:04:29 | INFO: Blender create Mesh node BlenderVrmAddonImport027842846518380Temp_35_
-05:04:29 | INFO: glTF import finished in 0.17s
+height 1.6 m, head 22.5 cm, 7.10 heads
+05:08:45 | INFO: Data are loaded, start creating Blender stuff
+05:08:45 | INFO: Blender create Mesh node Face (merged)(Clone)
+05:08:45 | INFO: Blender create Mesh node Body (merged)
+05:08:45 | INFO: Blender create Mesh node Hair001 (merged)
+05:08:45 | INFO: Blender create Mesh node BlenderVrmAddonImport140119090718520Temp_32_
+05:08:45 | INFO: Blender create Mesh node BlenderVrmAddonImport140119090718520Temp_35_
+05:08:45 | INFO: glTF import finished in 0.14s
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/front.png'
-Time: 00:16.25 (Saving: 00:00.08)
+Time: 00:11.09 (Saving: 00:00.06)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/quarter.png'
-Time: 00:15.22 (Saving: 00:00.07)
+Time: 00:10.33 (Saving: 00:00.06)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/side.png'
-Time: 00:14.31 (Saving: 00:00.07)
+Time: 00:09.38 (Saving: 00:00.06)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/back.png'
-Time: 00:15.27 (Saving: 00:00.07)
+Time: 00:10.10 (Saving: 00:00.06)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/torso.png'
-Time: 00:14.07 (Saving: 00:00.05)
+Time: 00:07.51 (Saving: 00:00.04)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/torso_back.png'
-Time: 00:11.98 (Saving: 00:00.05)
+Time: 00:06.38 (Saving: 00:00.03)
 
 
 Blender quit
