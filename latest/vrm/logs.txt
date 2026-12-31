@@ -2,28 +2,28 @@ STATUS Installed "vrm"
 Info: Preferences saved
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
 saved out/katsumi.vrm
-04:43:37 | INFO: Data are loaded, start creating Blender stuff
-04:43:37 | INFO: Blender create Mesh node Face (merged)(Clone)
-04:43:37 | INFO: Blender create Mesh node Body (merged)
-04:43:37 | INFO: Blender create Mesh node Hair001 (merged)
-04:43:37 | INFO: Blender create Mesh node BlenderVrmAddonImport032652534385356Temp_32_
-04:43:37 | INFO: Blender create Mesh node BlenderVrmAddonImport032652534385356Temp_35_
-04:43:37 | INFO: glTF import finished in 0.14s
+04:45:59 | INFO: Data are loaded, start creating Blender stuff
+04:45:59 | INFO: Blender create Mesh node Face (merged)(Clone)
+04:45:59 | INFO: Blender create Mesh node Body (merged)
+04:45:59 | INFO: Blender create Mesh node Hair001 (merged)
+04:45:59 | INFO: Blender create Mesh node BlenderVrmAddonImport036714136417813Temp_32_
+04:45:59 | INFO: Blender create Mesh node BlenderVrmAddonImport036714136417813Temp_35_
+04:45:59 | INFO: glTF import finished in 0.14s
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/front.png'
-Time: 00:06.53 (Saving: 00:00.06)
+Time: 00:06.60 (Saving: 00:00.06)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/side.png'
-Time: 00:05.78 (Saving: 00:00.06)
+Time: 00:05.90 (Saving: 00:00.06)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/back.png'
-Time: 00:05.94 (Saving: 00:00.06)
+Time: 00:06.03 (Saving: 00:00.06)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/torso.png'
-Time: 00:04.28 (Saving: 00:00.04)
+Time: 00:04.34 (Saving: 00:00.04)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/torso_back.png'
-Time: 00:05.45 (Saving: 00:00.04)
+Time: 00:03.97 (Saving: 00:00.03)
 
 
 Blender quit
