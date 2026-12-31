@@ -248,9 +248,10 @@
   },
   {
    "name": "K_outfit",
-   "vertices": 15216,
+   "vertices": 7536,
    "materials": [
     "K_red",
+    "K_metal_link",
     "K_fabric_rib",
     "K_metal"
    ],

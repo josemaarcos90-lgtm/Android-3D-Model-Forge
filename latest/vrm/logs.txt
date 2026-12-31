@@ -6,37 +6,37 @@ saved out/katsumi.vrm
 tail bones: 18
 face shapes: ['Fcl_BRW_Angry', 'Fcl_EYE_Angry', 'Fcl_EYE_Close']
 extra locks: 14
-outfit saved; triangles added: 5072
+outfit saved; triangles added: 2512
 height 1.6 m, head 22.5 cm, 7.10 heads
-11:06:47 | INFO: Data are loaded, start creating Blender stuff
-11:06:47 | INFO: Blender create Mesh node Face (merged)(Clone)
-11:06:47 | INFO: Blender create Mesh node Body (merged)
-11:06:47 | INFO: Blender create Mesh node Hair001 (merged)
-11:06:47 | INFO: Blender create Mesh node K_outfit
-11:06:47 | INFO: Blender create Mesh node BlenderVrmAddonImport042440862538797Temp_35_
-11:06:47 | INFO: Blender create Mesh node BlenderVrmAddonImport042440862538797Temp_38_
-11:06:47 | INFO: glTF import finished in 0.18s
+11:18:05 | INFO: Data are loaded, start creating Blender stuff
+11:18:05 | INFO: Blender create Mesh node Face (merged)(Clone)
+11:18:05 | INFO: Blender create Mesh node Body (merged)
+11:18:05 | INFO: Blender create Mesh node Hair001 (merged)
+11:18:05 | INFO: Blender create Mesh node K_outfit
+11:18:05 | INFO: Blender create Mesh node BlenderVrmAddonImport074928277946012Temp_35_
+11:18:05 | INFO: Blender create Mesh node BlenderVrmAddonImport074928277946012Temp_38_
+11:18:05 | INFO: glTF import finished in 0.22s
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/front.png'
-Time: 00:13.84 (Saving: 00:00.05)
+Time: 00:25.48 (Saving: 00:00.08)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/quarter.png'
-Time: 00:13.17 (Saving: 00:00.05)
+Time: 00:25.12 (Saving: 00:00.08)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/side.png'
-Time: 00:11.63 (Saving: 00:00.05)
+Time: 00:22.36 (Saving: 00:00.08)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/back.png'
-Time: 00:13.06 (Saving: 00:00.05)
+Time: 00:24.89 (Saving: 00:00.08)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/head.png'
-Time: 00:10.42 (Saving: 00:00.03)
+Time: 00:18.92 (Saving: 00:00.05)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/torso.png'
-Time: 00:10.85 (Saving: 00:00.03)
+Time: 00:19.39 (Saving: 00:00.05)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/torso_back.png'
-Time: 00:07.59 (Saving: 00:00.03)
+Time: 00:14.84 (Saving: 00:00.05)
 
 
 Blender quit
