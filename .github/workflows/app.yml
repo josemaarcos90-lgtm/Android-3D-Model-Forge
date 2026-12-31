@@ -28,6 +28,7 @@ jobs:
           sudo apt-get install -y -qq ffmpeg > /dev/null
           node app/preview.mjs 2>&1 | tee logs.txt
           ffmpeg -v error -y -framerate 12 -i out/frames/%04d.png -c:v libx264 -crf 23 -pix_fmt yuv420p -movflags +faststart out/anim.mp4
+          ffmpeg -v error -y -i out/hands/%02d.png -vf "crop=360:400,scale=360:400,tile=4x4" -frames:v 1 out/hands.png
           ffmpeg -v error -y -i out/frames/%04d.png -vf "select='not(mod(n\,32))',scale=360:640,tile=6x1" -frames:v 1 out/anim_sheet.png
       - name: Save CI results snapshot
         if: always()
@@ -36,7 +37,7 @@ jobs:
         run: |
           set +e
           rm -rf /tmp/ci && mkdir -p /tmp/ci
-          cp logs.txt out/report.json out/anim_sheet.png out/anim.mp4 /tmp/ci/ 2>/dev/null
+          cp logs.txt out/report.json out/anim_sheet.png out/hands.png out/anim.mp4 /tmp/ci/ 2>/dev/null
           echo "run=${{ github.run_number }} type=app status=$STATUS sha=${{ github.sha }}" > /tmp/ci/STATUS.txt
           git fetch origin ci-results
           git worktree add -B ci-results /tmp/wt origin/ci-results

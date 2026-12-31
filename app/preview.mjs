@@ -21,6 +21,27 @@ for (let i = 0; i < 192; i++) {   // 16 s a 12 quadros por segundo
   await page.evaluate(() => { step(1 / 24); step(1 / 24); });
   fs.writeFileSync(`out/frames/${String(i + 1).padStart(4, '0')}.png`, Buffer.from((await png()).split(',')[1], 'base64'));
 }
+// closeups das maos: frente e tres quartos, em varios momentos do idle
+fs.mkdirSync('out/hands', {recursive: true});
+let n = 0;
+for (let k = 0; k < 4; k++) {
+  await page.evaluate(() => { for (let i = 0; i < 40; i++) step(1 / 24); });
+  for (const [side, yaw] of [['left', 0], ['right', 0], ['left', -1.1], ['right', 1.1]]) {
+    const url = await page.evaluate(([side, yaw]) => {
+      const {vrm, camera} = window.dbg;
+      vrm.scene.rotation.y = yaw; step(0);
+      vrm.scene.updateMatrixWorld(true);
+      const e = vrm.humanoid.getRawBoneNode(side + 'Hand').matrixWorld.elements;
+      const old = camera.position.clone();
+      camera.position.set(e[12], e[13] - 0.02, e[14] + 0.9); camera.lookAt(e[12], e[13] - 0.02, e[14]); camera.updateMatrixWorld();
+      step(0);
+      const u = document.querySelector('canvas').toDataURL();
+      vrm.scene.rotation.y = 0; camera.position.copy(old); camera.lookAt(0, old.y, 0);
+      return u;
+    }, [side, yaw]);
+    fs.writeFileSync(`out/hands/${String(++n).padStart(2, '0')}.png`, Buffer.from(url.split(',')[1], 'base64'));
+  }
+}
 fs.writeFileSync('out/report.json', JSON.stringify({errors}, null, 1));
 await browser.close();
 if (errors.length) { console.log(errors.join('\n')); process.exit(1); }

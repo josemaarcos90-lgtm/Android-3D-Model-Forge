@@ -102,6 +102,7 @@ loader.load('katsumi.vrm', gltf => {
     vrm.update(dt);
     renderer.render(scene, camera);
   };
+  window.dbg = {vrm, camera};
   step(0);
   if (!window.manual) setInterval(() => step(Math.min(clock.getDelta(), 0.1)), 33);
 }, undefined, e => msg.textContent = 'Erro: ' + e.message);
