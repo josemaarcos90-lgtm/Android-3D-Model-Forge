@@ -1,0 +1,17 @@
+{
+ "max_bone_swing_degrees": {
+  "Bust": 20.3,
+  "Hair": 52.8,
+  "Ribbon0": 20.4,
+  "Ribbon1": 23.8,
+  "Skirt": 24.0,
+  "TopsUpperArm": 79.3
+ },
+ "face_shapes_tested": [
+  "Fcl_ALL_Joy",
+  "Fcl_EYE_Close",
+  "Fcl_MTH_A",
+  "Fcl_MTH_I",
+  "Fcl_MTH_U"
+ ]
+}
