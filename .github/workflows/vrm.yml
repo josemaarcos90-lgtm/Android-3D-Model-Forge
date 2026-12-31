@@ -49,11 +49,11 @@ jobs:
           python3 scripts/vrm_outfit.py out/katsumi.vrm | tee -a logs.txt
           python3 scripts/vrm_proportions.py out/katsumi.vrm | tee -a logs.txt
           ~/blender/blender -b --python-exit-code 1 --python scripts/vrm_inspect.py -- out/katsumi.vrm out 2>&1 | grep -v "^Fra:" | tee -a logs.txt
-      - name: Animation test
+      - name: Idle preview
         run: |
           set -o pipefail
           sudo apt-get install -y -qq ffmpeg > /dev/null
-          ~/blender/blender -b --python-exit-code 1 --python scripts/vrm_anim.py -- out/katsumi.vrm out 2>&1 | grep -v "^Fra:" | tee -a logs.txt
+          ~/blender/blender -b --python-exit-code 1 --python scripts/vrm_idle.py -- out/katsumi.vrm out 2>&1 | grep -v "^Fra:" | tee -a logs.txt
           ffmpeg -v error -y -framerate 12 -i out/frames/%04d.png -c:v libx264 -crf 23 -pix_fmt yuv420p -movflags +faststart out/anim.mp4
           ffmpeg -v error -y -i out/frames/%04d.png -vf "select='not(mod(n\,6))',scale=270:480,tile=6x2" -frames:v 1 out/anim_sheet.png
       - uses: actions/upload-artifact@v4
