@@ -29,7 +29,7 @@ jobs:
           sudo apt-get install -y -qq ffmpeg > /dev/null
           node app/preview.mjs 2>&1 | tee logs.txt
           ffmpeg -v error -y -framerate 12 -i out/frames/%04d.png -c:v libx264 -crf 23 -pix_fmt yuv420p -movflags +faststart out/anim.mp4
-          ffmpeg -v error -y -i out/zoom/%d.png -vf "scale=240:480,tile=4x1:padding=8:color=red" -frames:v 1 out/zoom.png
+          ffmpeg -v error -y -i out/zoom/%d.png -vf "scale=360:480,tile=4x1:padding=8:color=red" -frames:v 1 out/zoom.png
           ffmpeg -v error -y -i out/frames/%04d.png -vf "select='not(mod(n\,32))',scale=360:640,tile=6x1" -frames:v 1 out/anim_sheet.png
       - name: Save CI results snapshot
         if: always()
