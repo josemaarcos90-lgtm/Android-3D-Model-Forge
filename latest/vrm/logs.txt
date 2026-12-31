@@ -1,5 +1,22 @@
 STATUS Installed "vrm"
 Info: Preferences saved
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+04:38:29 | INFO: Data are loaded, start creating Blender stuff
+04:38:29 | INFO: Blender create Mesh node Face (merged)(Clone)
+04:38:29 | INFO: Blender create Mesh node Body (merged)
+04:38:29 | INFO: Blender create Mesh node Hair001 (merged)
+04:38:29 | INFO: Blender create Mesh node BlenderVrmAddonImport621265245762089Temp_32_
+04:38:29 | INFO: Blender create Mesh node BlenderVrmAddonImport621265245762089Temp_35_
+04:38:29 | INFO: glTF import finished in 0.15s
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
-VRM add-on OK; no input file yet: assets/vrm/base.vrm
+Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/front.png'
+Time: 00:09.87 (Saving: 00:00.06)
+
+Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/side.png'
+Time: 00:09.36 (Saving: 00:00.06)
+
+Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/back.png'
+Time: 00:09.51 (Saving: 00:00.06)
+
+
+Blender quit
