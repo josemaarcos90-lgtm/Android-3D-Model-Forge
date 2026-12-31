@@ -100,12 +100,13 @@ for name, dist in (("torso", 5), ("torso_back", -5)):
     cam.location = chest + Vector((0, front * dist, 0))
     cam.rotation_euler = (chest - cam.location).to_track_quat("-Z", "Y").to_euler()
     if name == "torso_back":
+        import bmesh
         for o in meshes:
-            for i, m in enumerate(o.data.materials):
-                if m and "HAIR" in m.name:
-                    m.node_tree.nodes.clear()
-                    t = m.node_tree.nodes.new("ShaderNodeBsdfTransparent")
-                    e = m.node_tree.nodes.new("ShaderNodeOutputMaterial")
-                    m.node_tree.links.new(t.outputs[0], e.inputs["Surface"])
+            bm = bmesh.new()
+            bm.from_mesh(o.data)
+            hair = [f for f in bm.faces if "HAIR" in o.data.materials[f.material_index].name.upper()]
+            bmesh.ops.delete(bm, geom=hair, context="FACES")
+            bm.to_mesh(o.data)
+            bm.free()
     scene.render.filepath = os.path.abspath(os.path.join(out, name + ".png"))
     bpy.ops.render.render(write_still=True)

@@ -80,7 +80,9 @@ for x0, x1 in ((0, 0.245), (0.755, 1)):
 stocking = Image.new("RGBA", body.size, (30, 26, 32, 255))
 stocking = ImageChops.multiply(stocking, Image.new("RGBA", body.size, (255, 255, 255, 255)))
 legs = ImageChops.multiply(legs, body.getchannel("A"))
-save(10, Image.composite(stocking, body, legs))
+body = Image.composite(stocking, body, legs)
+purple = where(body, lambda r, g, b, a: b > r + 8 and r < 90)
+save(10, Image.composite(Image.new("RGBA", body.size, (20, 16, 22, 255)), body, purple))
 
 save(13, tone(load(13).point(lambda v: v), (10, 9, 12), (58, 50, 58)))  # jacket
 skirt = tone(load(14), (8, 7, 10), (52, 46, 54))
@@ -114,7 +116,7 @@ def accessor(i):
     return np.frombuffer(raw[rows].tobytes(), dtype).reshape(a["count"], cols)
 
 
-def project(image_index, material_part, art, center, right, up, size, normal):
+def project(image_index, material_part, art, center, right, up, size, normal, only=None):
     """Paint `art` on the surface as seen from `normal`; glTF axes: +Y up, +Z front."""
     tex = np.array(load(image_index))
     h, w = tex.shape[:2]
@@ -153,6 +155,8 @@ def project(image_index, material_part, art, center, right, up, size, normal):
                 sample = art[(v[inside] * art.shape[0]).astype(int), (u[inside] * art.shape[1]).astype(int)]
                 px, py = gx[inside].astype(int), gy[inside].astype(int)
                 alpha = sample[:, 3:4] / 255.0
+                if only is not None:
+                    alpha = alpha * only(tex[py, px, :3].astype(int))[:, None]
                 tex[py, px, :3] = (sample[:, :3] * alpha + tex[py, px, :3] * (1 - alpha)).astype(np.uint8)
     save(image_index, Image.fromarray(tex))
 
@@ -181,9 +185,16 @@ def triangle(draw, cx, cy, side, width):
         draw.line(pts + pts[:2], fill=RED, width=width, joint="curve")
 
 
-# crop top: cover the old print, then the name
-patch = Image.new("RGBA", (64, 64), (27, 25, 28, 255))
-project(10, "Body", patch, (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.175, 0.075), (0, 0, 1))
+# crop top: erase the old print and the chest stickers, keeping fabric and skin colours
+texels = np.array(load(10))[..., :3].reshape(-1, 3).astype(int)
+dark = texels[(texels.max(1) < 60) & (texels.min(1) > 15)]
+skin = texels[(texels[:, 0] > 235) & (texels[:, 1] > 195) & (texels[:, 1] < 235)]
+fabric = tuple(int(v) for v in np.median(dark, 0)) + (255,)
+project(10, "Body", Image.new("RGBA", (8, 8), fabric), (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.19, 0.08), (0, 0, 1),
+        only=lambda c: (c.max(1) > 70) & ~((c[:, 0] > 200) & (c[:, 1] > 160)))
+project(10, "Body", Image.new("RGBA", (8, 8), tuple(int(v) for v in np.median(skin, 0)) + (255,)),
+        (0.035, 1.215, 0.06), (1, 0, 0), (0, 1, 0), (0.07, 0.05), (0, 0, 1),
+        only=lambda c: (c[:, 0] - c[:, 1] > 90) | (c.max(1) < 70) & (c[:, 0] > c[:, 2]))
 art, draw = canvas(640, 170)
 words(draw, (0, 0, 640, 170), [("KATSUMI", RED)])
 project(10, "Body", art, (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.14, 0.037), (0, 0, 1))
@@ -199,13 +210,28 @@ for k in range(9):
     draw.pieslice((150, 160, 330, 340), k * 40, k * 40 + 24, fill=(185, 188, 196))
 draw.ellipse((210, 220, 270, 280), fill=(90, 92, 100), outline=(15, 12, 16), width=8)
 words(draw, (0, 450, 480, 900), [("AR \u00c9", CREAM), ("DE GRA\u00c7A", CREAM)])
-project(13, "Tops", art, (0.31, 1.23, 0.05), (0, 1, 0), (-1, 0, 0), (0.125, 0.25), (0, 0, 1))
+project(13, "Tops", art, (0.31, 1.212, 0.05), (0, 1, 0), (-1, 0, 0), (0.092, 0.23), (0, 0, 1))
 
 # back of the jacket
 art, draw = canvas(600, 640)
 triangle(draw, 300, 300, 420, 34)
 words(draw, (0, 450, 600, 600), [("KATSUMI", RED)])
 project(13, "Tops", art, (0, 1.03, -0.1), (-1, 0, 0), (0, 1, 0), (0.22, 0.235), (0, 0, -1))
+
+# the ornament that hung from the removed ribbon would float: collapse its triangles
+for mesh in gltf["meshes"]:
+    for prim in mesh["primitives"]:
+        if "HAIR_03" not in gltf["materials"][prim["material"]]["name"]:
+            continue
+        a = gltf["accessors"][prim["indices"]]
+        view = a["bufferView"]
+        dtype = {5125: "<u4", 5123: "<u2"}[a["componentType"]]
+        pos = accessor(prim["attributes"]["POSITION"])
+        raw = bytearray(views[view])
+        idx = np.frombuffer(raw, dtype, a["count"], a.get("byteOffset", 0)).reshape(-1, 3)
+        centre = pos[idx].mean(1)
+        idx[(centre[:, 0] < -0.07) & (centre[:, 1] > 1.47)] = idx[0, 0]
+        views[view] = bytes(raw)
 
 # hair clips: the star becomes her triangle, the other stars go away
 clips = load(20)
