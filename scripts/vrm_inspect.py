@@ -68,6 +68,20 @@ for mat in bpy.data.materials:
     nt.links.new(emit.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], end.inputs["Surface"])
 
+# relaxed pose for the previews only, so the silhouette can be judged
+from mathutils import Matrix
+for bone, sign in (("leftUpperArm", 1), ("rightUpperArm", -1)):
+    human = ext.vrm1.humanoid.human_bones
+    name = getattr(human, "left_upper_arm" if sign > 0 else "right_upper_arm").node.bone_name
+    pb = arm.pose.bones[name]
+    head = pb.head.copy()
+    direction = (pb.tail - pb.head).normalized()
+    side = 1 if pb.head.x > 0 else -1
+    target = Vector((side * 0.27, 0, -0.96)).normalized()
+    turn = direction.rotation_difference(target).to_matrix().to_4x4()
+    pb.matrix = Matrix.Translation(head) @ turn @ Matrix.Translation(-head) @ pb.matrix
+    bpy.context.view_layer.update()
+dg = bpy.context.evaluated_depsgraph_get()
 pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 lo = Vector([min(p[i] for p in pts) for i in range(3)])
 hi = Vector([max(p[i] for p in pts) for i in range(3)])
@@ -104,7 +118,7 @@ for name, deg in (("front", 0), ("quarter", 35), ("side", 90), ("back", 180)):
 # close-ups to check the prints
 scene.render.resolution_x, scene.render.resolution_y = 720, 720
 cam.data.ortho_scale = 0.75
-chest = Vector((0.12, 0, lo.z + 1.13))
+chest = Vector((0, 0, lo.z + 1.28))
 for name, dist in (("torso", 5), ("torso_back", -5)):
     cam.location = chest + Vector((0, front * dist, 0))
     cam.rotation_euler = (chest - cam.location).to_track_quat("-Z", "Y").to_euler()
