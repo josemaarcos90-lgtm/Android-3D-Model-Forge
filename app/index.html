@@ -87,8 +87,69 @@ loader.load('katsumi.vrm', gltf => {
     }
   }
 
+  // ---- boca sincronizada com a voz ----
+  // O app chama speak(audioEmBase64): a pagina toca o audio e a boca segue o volume.
+  let actx, analyser, voice = null, peak = 0.05;
+  const wav = new Float32Array(1024), spec = new Uint8Array(512);
+  const shape = {aa: 0, ih: 0, ou: 0};
+
+  window.stopSpeaking = () => {
+    const v = voice; voice = null;
+    if (v) { v.onended = null; v.stop(); }
+  };
+  let request = 0;
+  window.speak = async b64 => {
+    const mine = ++request;
+    try {
+      if (!actx) {
+        actx = new AudioContext();
+        analyser = actx.createAnalyser();
+        analyser.fftSize = 1024;
+        analyser.smoothingTimeConstant = 0.4;
+        analyser.connect(actx.destination);
+      }
+      await actx.resume();
+      const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const buffer = await actx.decodeAudioData(bytes.buffer);
+      if (mine !== request) return;          // chegou uma fala mais nova
+      stopSpeaking();
+      voice = actx.createBufferSource();
+      voice.buffer = buffer;
+      voice.connect(analyser);
+      voice.onended = () => { voice = null; window.KatsumiApp?.onSpeechEnd(); };
+      voice.start();
+    } catch (e) {
+      console.warn('speak: ' + e.message);
+      window.KatsumiApp?.onSpeechEnd();      // nunca deixa o app esperando
+    }
+  };
+
+  function lipsync(t, dt) {
+    let open = 0, bright = 0.3;
+    if (voice) {
+      analyser.getFloatTimeDomainData(wav);
+      const rms = Math.sqrt(wav.reduce((a, v) => a + v * v, 0) / wav.length);
+      peak = Math.max(rms, 0.05, peak * (1 - dt * 0.3));   // vale para voz alta ou baixa
+      if (rms > 0.012) open = Math.min(1, Math.pow(rms / peak, 0.8));
+      analyser.getByteFrequencyData(spec);
+      const hz = actx.sampleRate / analyser.fftSize;
+      const band = (a, b) => { let n = 0; for (let i = Math.floor(a / hz); i < b / hz; i++) n += spec[i]; return n / ((b - a) / hz); };
+      const low = band(200, 900), high = band(1800, 4000);
+      bright = high / (low + high + 1);
+    } else if (window.talking) {             // sem o audio: imita silabas, sem sincronia
+      open = Math.abs(Math.sin(t * 11)) * (0.5 + 0.5 * Math.abs(Math.sin(t * 2.7)));
+    }
+    const target = {aa: open * 0.8, ih: open * bright * 0.6, ou: open * (1 - bright) * 0.25};
+    for (const k in shape) {
+      shape[k] += (target[k] - shape[k]) * Math.min(1, dt * (target[k] > shape[k] ? 30 : 18));
+      vrm.expressionManager?.setValue(k, shape[k]);
+    }
+    window.mouthOpen = shape.aa;
+  }
+  // ---- fim da boca ----
+
   const clock = new THREE.Clock();
-  let t = 0, nextBlink = 2, mouth = 0;
+  let t = 0, nextBlink = 2;
   window.step = dt => {
     t += dt;
     idle(t);
@@ -97,10 +158,8 @@ loader.load('katsumi.vrm', gltf => {
       blink = Math.sin(Math.min(1, (t - nextBlink) / 0.18) * Math.PI);
       if (t > nextBlink + 0.18) nextBlink = t + 1.5 + Math.random() * 4;
     }
-    const target = window.talking ? Math.abs(Math.sin(t * 11)) * 0.7 : 0;
-    mouth += (target - mouth) * Math.min(1, dt * 20);
     vrm.expressionManager?.setValue('blink', blink);
-    vrm.expressionManager?.setValue('aa', mouth);
+    lipsync(t, dt);
     vrm.update(dt);
     renderer.render(scene, camera);
   };
