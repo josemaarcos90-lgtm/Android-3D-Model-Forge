@@ -235,7 +235,7 @@
   },
   {
    "name": "Hair",
-   "vertices": 8860,
+   "vertices": 15036,
    "materials": [
     "N00_000_Hair_00_HAIR_01 (Instance)",
     "N00_000_Hair_00_HAIR_02 (Instance)",
@@ -248,7 +248,7 @@
   },
   {
    "name": "K_outfit",
-   "vertices": 12660,
+   "vertices": 15216,
    "materials": [
     "K_red",
     "K_fabric_rib",
