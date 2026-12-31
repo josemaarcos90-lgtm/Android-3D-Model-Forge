@@ -190,8 +190,7 @@ texels = np.array(load(10))[..., :3].reshape(-1, 3).astype(int)
 dark = texels[(texels.max(1) < 60) & (texels.min(1) > 15)]
 skin = texels[(texels[:, 0] > 235) & (texels[:, 1] > 195) & (texels[:, 1] < 235)]
 fabric = tuple(int(v) for v in np.median(dark, 0)) + (255,)
-project(10, "Body", Image.new("RGBA", (8, 8), fabric), (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.19, 0.08), (0, 0, 1),
-        only=lambda c: (c.max(1) > 70) & ~((c[:, 0] > 200) & (c[:, 1] > 160)))
+project(10, "Body", Image.new("RGBA", (8, 8), fabric), (0, 1.156, 0.08), (1, 0, 0), (0, 1, 0), (0.2, 0.074), (0, 0, 1))
 project(10, "Body", Image.new("RGBA", (8, 8), tuple(int(v) for v in np.median(skin, 0)) + (255,)),
         (0.035, 1.215, 0.06), (1, 0, 0), (0, 1, 0), (0.07, 0.05), (0, 0, 1),
         only=lambda c: (c[:, 0] - c[:, 1] > 90) | (c.max(1) < 70) & (c[:, 0] > c[:, 2]))
