@@ -8,262 +8,262 @@ face shapes: ['Fcl_BRW_Angry', 'Fcl_EYE_Angry', 'Fcl_EYE_Close']
 extra locks: 14
 outfit saved; triangles added: 2488
 height 1.6 m, head 22.5 cm, 7.10 heads
-12:06:58 | INFO: Data are loaded, start creating Blender stuff
-12:06:58 | INFO: Blender create Mesh node Face (merged)(Clone)
-12:06:59 | INFO: Blender create Mesh node Body (merged)
-12:06:59 | INFO: Blender create Mesh node Hair001 (merged)
-12:06:59 | INFO: Blender create Mesh node K_outfit
-12:06:59 | INFO: Blender create Mesh node BlenderVrmAddonImport015163525880254Temp_35_
-12:06:59 | INFO: Blender create Mesh node BlenderVrmAddonImport015163525880254Temp_38_
-12:06:59 | INFO: glTF import finished in 0.18s
+22:52:49 | INFO: Data are loaded, start creating Blender stuff
+22:52:49 | INFO: Blender create Mesh node Face (merged)(Clone)
+22:52:49 | INFO: Blender create Mesh node Body (merged)
+22:52:49 | INFO: Blender create Mesh node Hair001 (merged)
+22:52:49 | INFO: Blender create Mesh node K_outfit
+22:52:49 | INFO: Blender create Mesh node BlenderVrmAddonImport037075802900676Temp_35_
+22:52:49 | INFO: Blender create Mesh node BlenderVrmAddonImport037075802900676Temp_38_
+22:52:49 | INFO: glTF import finished in 0.17s
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/front.png'
-Time: 00:20.27 (Saving: 00:00.06)
+Time: 00:12.86 (Saving: 00:00.05)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/quarter.png'
-Time: 00:19.94 (Saving: 00:00.07)
+Time: 00:12.81 (Saving: 00:00.05)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/side.png'
-Time: 00:17.83 (Saving: 00:00.06)
+Time: 00:11.22 (Saving: 00:00.05)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/back.png'
-Time: 00:19.93 (Saving: 00:00.06)
+Time: 00:12.80 (Saving: 00:00.05)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/head.png'
-Time: 00:15.15 (Saving: 00:00.04)
+Time: 00:10.39 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/torso.png'
-Time: 00:15.51 (Saving: 00:00.04)
+Time: 00:10.67 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/torso_back.png'
-Time: 00:11.91 (Saving: 00:00.04)
+Time: 00:07.70 (Saving: 00:00.03)
 
 
 Blender quit
-12:09:16 | INFO: Data are loaded, start creating Blender stuff
-12:09:16 | INFO: Blender create Mesh node Face (merged)(Clone)
-12:09:16 | INFO: Blender create Mesh node Body (merged)
-12:09:16 | INFO: Blender create Mesh node Hair001 (merged)
-12:09:16 | INFO: Blender create Mesh node K_outfit
-12:09:16 | INFO: Blender create Mesh node BlenderVrmAddonImport219655993216949Temp_35_
-12:09:16 | INFO: Blender create Mesh node BlenderVrmAddonImport219655993216949Temp_38_
-12:09:16 | INFO: glTF import finished in 0.18s
+22:54:20 | INFO: Data are loaded, start creating Blender stuff
+22:54:20 | INFO: Blender create Mesh node Face (merged)(Clone)
+22:54:21 | INFO: Blender create Mesh node Body (merged)
+22:54:21 | INFO: Blender create Mesh node Hair001 (merged)
+22:54:21 | INFO: Blender create Mesh node K_outfit
+22:54:21 | INFO: Blender create Mesh node BlenderVrmAddonImport596918171877716Temp_35_
+22:54:21 | INFO: Blender create Mesh node BlenderVrmAddonImport596918171877716Temp_38_
+22:54:21 | INFO: glTF import finished in 0.17s
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0001.png'
-Time: 00:08.11 (Saving: 00:00.04)
+Time: 00:04.87 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0002.png'
-Time: 00:08.12 (Saving: 00:00.04)
+Time: 00:04.82 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0003.png'
-Time: 00:08.12 (Saving: 00:00.04)
+Time: 00:04.75 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0004.png'
-Time: 00:08.17 (Saving: 00:00.04)
+Time: 00:04.82 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0005.png'
-Time: 00:08.16 (Saving: 00:00.04)
+Time: 00:04.82 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0006.png'
-Time: 00:08.12 (Saving: 00:00.04)
+Time: 00:04.86 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0007.png'
-Time: 00:08.11 (Saving: 00:00.04)
+Time: 00:04.81 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0008.png'
-Time: 00:08.10 (Saving: 00:00.04)
+Time: 00:04.79 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0009.png'
-Time: 00:08.13 (Saving: 00:00.04)
+Time: 00:04.77 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0010.png'
-Time: 00:08.12 (Saving: 00:00.04)
+Time: 00:04.79 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0011.png'
-Time: 00:08.10 (Saving: 00:00.04)
+Time: 00:04.67 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0012.png'
-Time: 00:08.13 (Saving: 00:00.04)
+Time: 00:04.83 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0013.png'
-Time: 00:08.08 (Saving: 00:00.04)
+Time: 00:04.77 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0014.png'
-Time: 00:08.08 (Saving: 00:00.04)
+Time: 00:04.87 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0015.png'
-Time: 00:08.07 (Saving: 00:00.04)
+Time: 00:04.84 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0016.png'
-Time: 00:08.06 (Saving: 00:00.04)
+Time: 00:04.82 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0017.png'
-Time: 00:08.04 (Saving: 00:00.04)
+Time: 00:04.78 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0018.png'
-Time: 00:08.07 (Saving: 00:00.04)
+Time: 00:04.79 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0019.png'
-Time: 00:08.11 (Saving: 00:00.04)
+Time: 00:04.86 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0020.png'
-Time: 00:08.03 (Saving: 00:00.04)
+Time: 00:04.81 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0021.png'
-Time: 00:08.01 (Saving: 00:00.04)
+Time: 00:04.76 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0022.png'
-Time: 00:08.02 (Saving: 00:00.04)
+Time: 00:04.77 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0023.png'
-Time: 00:08.01 (Saving: 00:00.04)
+Time: 00:04.71 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0024.png'
-Time: 00:08.02 (Saving: 00:00.04)
+Time: 00:04.67 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0025.png'
-Time: 00:08.03 (Saving: 00:00.04)
+Time: 00:04.69 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0026.png'
-Time: 00:08.01 (Saving: 00:00.04)
+Time: 00:04.65 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0027.png'
-Time: 00:08.03 (Saving: 00:00.04)
+Time: 00:04.76 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0028.png'
-Time: 00:08.07 (Saving: 00:00.04)
+Time: 00:04.80 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0029.png'
-Time: 00:08.01 (Saving: 00:00.04)
+Time: 00:04.79 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0030.png'
-Time: 00:08.02 (Saving: 00:00.04)
+Time: 00:04.74 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0031.png'
-Time: 00:08.05 (Saving: 00:00.04)
+Time: 00:04.87 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0032.png'
-Time: 00:08.07 (Saving: 00:00.04)
+Time: 00:04.83 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0033.png'
-Time: 00:08.05 (Saving: 00:00.04)
+Time: 00:04.82 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0034.png'
-Time: 00:08.02 (Saving: 00:00.04)
+Time: 00:04.75 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0035.png'
-Time: 00:08.05 (Saving: 00:00.04)
+Time: 00:04.75 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0036.png'
-Time: 00:08.02 (Saving: 00:00.04)
+Time: 00:04.68 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0037.png'
-Time: 00:08.04 (Saving: 00:00.04)
+Time: 00:04.79 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0038.png'
-Time: 00:08.10 (Saving: 00:00.04)
+Time: 00:04.90 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0039.png'
-Time: 00:08.03 (Saving: 00:00.04)
+Time: 00:04.81 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0040.png'
-Time: 00:08.04 (Saving: 00:00.04)
+Time: 00:04.76 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0041.png'
-Time: 00:08.04 (Saving: 00:00.04)
+Time: 00:04.82 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0042.png'
-Time: 00:08.03 (Saving: 00:00.04)
+Time: 00:04.78 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0043.png'
-Time: 00:08.07 (Saving: 00:00.04)
+Time: 00:04.73 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0044.png'
-Time: 00:08.06 (Saving: 00:00.04)
+Time: 00:04.80 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0045.png'
-Time: 00:08.08 (Saving: 00:00.04)
+Time: 00:04.86 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0046.png'
-Time: 00:08.09 (Saving: 00:00.04)
+Time: 00:04.87 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0047.png'
-Time: 00:08.08 (Saving: 00:00.04)
+Time: 00:04.86 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0048.png'
-Time: 00:08.07 (Saving: 00:00.04)
+Time: 00:04.82 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0049.png'
-Time: 00:08.15 (Saving: 00:00.04)
+Time: 00:04.82 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0050.png'
-Time: 00:08.23 (Saving: 00:00.04)
+Time: 00:04.85 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0051.png'
-Time: 00:08.18 (Saving: 00:00.04)
+Time: 00:04.82 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0052.png'
-Time: 00:08.09 (Saving: 00:00.04)
+Time: 00:04.78 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0053.png'
-Time: 00:08.13 (Saving: 00:00.04)
+Time: 00:04.65 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0054.png'
-Time: 00:08.07 (Saving: 00:00.04)
+Time: 00:04.64 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0055.png'
-Time: 00:08.04 (Saving: 00:00.04)
+Time: 00:04.71 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0056.png'
-Time: 00:08.05 (Saving: 00:00.04)
+Time: 00:04.70 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0057.png'
-Time: 00:08.02 (Saving: 00:00.04)
+Time: 00:04.74 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0058.png'
-Time: 00:08.04 (Saving: 00:00.04)
+Time: 00:04.82 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0059.png'
-Time: 00:08.08 (Saving: 00:00.04)
+Time: 00:04.86 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0060.png'
-Time: 00:08.17 (Saving: 00:00.04)
+Time: 00:04.87 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0061.png'
-Time: 00:08.11 (Saving: 00:00.04)
+Time: 00:04.85 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0062.png'
-Time: 00:08.05 (Saving: 00:00.04)
+Time: 00:04.88 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0063.png'
-Time: 00:08.08 (Saving: 00:00.04)
+Time: 00:04.88 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0064.png'
-Time: 00:08.09 (Saving: 00:00.04)
+Time: 00:04.84 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0065.png'
-Time: 00:08.09 (Saving: 00:00.04)
+Time: 00:04.72 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0066.png'
-Time: 00:08.09 (Saving: 00:00.04)
+Time: 00:04.66 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0067.png'
-Time: 00:08.12 (Saving: 00:00.04)
+Time: 00:04.73 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0068.png'
-Time: 00:08.19 (Saving: 00:00.04)
+Time: 00:04.80 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0069.png'
-Time: 00:08.17 (Saving: 00:00.04)
+Time: 00:04.69 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0070.png'
-Time: 00:08.20 (Saving: 00:00.04)
+Time: 00:04.64 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0071.png'
-Time: 00:08.16 (Saving: 00:00.04)
+Time: 00:04.59 (Saving: 00:00.03)
 
 Saved: '/home/runner/work/Android-3D-Model-Forge/Android-3D-Model-Forge/out/frames/0072.png'
-Time: 00:08.12 (Saving: 00:00.04)
+Time: 00:04.70 (Saving: 00:00.05)
 
 ANIM {"max_bone_swing_degrees": {"Bust": 0.6, "Hair": 11.3, "Ribbon0": 1.1, "Ribbon1": 0.1, "Skirt": 0.0, "TopsUpperArm": 0.0}, "face_shapes_tested": ["Fcl_EYE_Close"]}
 
