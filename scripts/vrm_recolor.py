@@ -57,7 +57,7 @@ for i in (15, 18):
     fade.putdata([int(255 * min(1, max(0, (y / h - 0.45) / 0.4))) for y in range(h)])
     mixed = Image.composite(tone(hair, (25, 4, 10), (150, 18, 40)), tone(hair, (8, 7, 10), (70, 58, 68)), fade.resize((w, h)))
     save(i, mixed)
-save(24, tone(load(24), DARK, RED))                    # coloured streaks
+save(24, tone(load(24), (10, 8, 12), (60, 40, 48)))                    # coloured streaks
 save(26, Image.new("RGBA", load(26).size, (0, 0, 0, 0)))  # ribbons off
 save(20, tone(load(20), DARK, (235, 40, 60)))          # hair clips
 save(22, tone(load(22), BLACK, (150, 30, 45)))
@@ -97,7 +97,7 @@ shoes = load(12)
 cyan = where(shoes, lambda r, g, b, a: b > r + 60 and g > r + 50)
 white = where(shoes, lambda r, g, b, a: min(r, g, b) > 150)
 shoes = Image.composite(Image.new("RGBA", shoes.size, RED + (255,)), shoes, cyan)
-save(12, Image.composite(tone(shoes, BLACK, (70, 62, 70)), shoes, white))
+save(12, Image.composite(tone(shoes, (90, 6, 18), (190, 22, 42)), tone(shoes, (8, 7, 10), (55, 50, 58)), white))
 
 # ---- prints, projected in 3D so they land right whatever the UV layout ----
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -229,10 +229,19 @@ for mesh in gltf["meshes"]:
         idx[(centre[:, 0] < -0.07) & (centre[:, 1] > 1.47)] = idx[0, 0]
         views[view] = bytes(raw)
 
+# eyes: no sparkle stars, just one small catch light
+spark = load(4)
+mask = Image.new("L", spark.size, 0)
+w4, h4 = spark.size
+for cx in (0.315, 0.815):
+    ImageDraw.Draw(mask).ellipse((w4 * (cx - 0.035), h4 * 0.225, w4 * (cx + 0.035), h4 * 0.29), fill=255)
+spark.putalpha(ImageChops.multiply(spark.getchannel("A"), mask))
+save(4, spark)
+
 # hair clips: the star becomes her triangle, the other stars go away
 clips = load(20)
 draw = ImageDraw.Draw(clips)
-draw.rectangle((0, 340, 372, 590), fill=(0, 0, 0, 0))
+draw.rectangle((0, 260, 512, 700), fill=(0, 0, 0, 0))
 draw.polygon([(88, 362), (170, 545), (6, 545)], outline=(235, 35, 55), width=24)
 save(20, clips)
 pins = load(22)

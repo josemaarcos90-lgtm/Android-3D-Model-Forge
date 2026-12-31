@@ -108,53 +108,23 @@ def material(name, colour, rough, metal=0.0):
 LEATHER = material("K_leather", (0.008, 0.007, 0.009), 0.32)
 RED = material("K_red", (0.42, 0.004, 0.018), 0.38)
 METAL = material("K_metal", (0.5, 0.5, 0.54), 0.28, 1.0)
-for m in g["materials"]:
-    name = m["name"]
-    look = next((v for k, v in {"Tops": (0.55, 0.05), "Bottoms": (0.6, 0.0), "Shoes": (0.3, 0.05),
-                                "HAIR_0": (0.36, 0.0)}.items() if k in name), None)
-    if look:
-        for ext in ("VRMC_materials_mtoon", "KHR_materials_unlit"):
-            m.get("extensions", {}).pop(ext, None)
-        m.pop("emissiveFactor", None)
-        m.pop("emissiveTexture", None)
-        pbr = m.setdefault("pbrMetallicRoughness", {})
-        pbr["roughnessFactor"], pbr["metallicFactor"] = look
-        pbr.pop("metallicRoughnessTexture", None)
-
-# ---- twin tails off: drop the loose strands that stick out high on the sides ----
+# ---- twin tails off: the two high side chains and everything skinned to them ----
+drop = set()
+for i, nd in enumerate(nodes):
+    if nd.get("name") in ("J_Sec_Hair1_07", "J_Sec_Hair1_08"):
+        stack = [i]
+        while stack:
+            x = stack.pop()
+            drop.add(x)
+            stack += nodes[x].get("children", [])
 for name, s in surf.items():
     if "HAIR" not in name:
         continue
     tris = s["idx"].reshape(-1, 3)
-    _, weld = np.unique(s["pos"].round(5), axis=0, return_inverse=True)
-    root = np.arange(weld.max() + 1)
-
-    def find(a):
-        while root[a] != a:
-            root[a] = root[root[a]]
-            a = root[a]
-        return a
-
-    for t in weld[tris]:
-        a = find(t[0])
-        root[find(t[1])] = a
-        root[find(t[2])] = a
-    label = np.array([find(weld[t[0]]) for t in tris])
-    for lab in np.unique(label):
-        p = s["pos"][tris[label == lab].ravel()]
-        tail = (np.abs(p[:, 0]) > 0.13) & (p[:, 1] > 1.34)
-        if tail.sum() > 0.01 * len(p) and p[:, 1].max() > 1.40:
-            tris[label == lab] = tris[label == lab][:, :1]
+    on_tail = (np.isin(s["j"], list(drop)) * s["w"]).sum(1)
+    tris[on_tail[tris].max(1) > 0.3] = tris[on_tail[tris].max(1) > 0.3][:, :1]
     write(s["prim"]["indices"], tris.reshape(-1, 1))
-
-# ---- jacket slides off the shoulders ----
-pos = tops["pos"]
-edge = 1.165 - 0.015 * np.clip(1 - np.abs(pos[:, 0]) / 0.17, 0, 1)
-own = np.zeros(len(pos), bool)
-own[tops["idx"]] = True
-high = own & (np.abs(pos[:, 0]) < 0.175) & (pos[:, 1] > edge)
-pos[high, 1] = edge[high]
-write(tops["prim"]["attributes"]["POSITION"], pos)
+print("tail bones:", len(drop))
 
 # ---- new pieces ----
 pieces = {}
@@ -251,39 +221,16 @@ def triangle(c, s, source):
 
 
 neck_y = world(human["neck"])[1]
-p = band(LEATHER, [body], neck_y + 0.018, 0.03, limit=0.07, gap=0.003)
-box(RED, (0, p[1], p[2] + 0.006), (0.016, 0.02, 0.006), body)
-triangle((0, neck_y - 0.035, front([body], 0, neck_y - 0.035) + 0.012), 0.036, body)
-chest_strap(LEATHER, (-0.048, neck_y + 0.005), (-0.004, neck_y - 0.03), 0.009)
-chest_strap(LEATHER, (0.048, neck_y + 0.005), (0.004, neck_y - 0.03), 0.009)
-
-band(LEATHER, [body], 1.095, 0.024, limit=0.14)
-chest_strap(LEATHER, (0.098, 1.215), (0.082, 1.095), 0.016)
-for y in (1.19, 1.095):
-    x = 0.082 + 0.016 * (y - 1.095) / 0.12
-    box(METAL, (x, y, front([body], x, y) + 0.013), (0.026, 0.02, 0.008), body)
-
+triangle((0, neck_y - 0.028, front([body], 0, neck_y - 0.028) + 0.014), 0.036, body)
 waist = 0.975
-p = band(LEATHER, [skirt], waist, 0.032, limit=0.2)
-box(METAL, (0, waist, p[2] + 0.008), (0.042, 0.03, 0.008), skirt)
 triangle((-0.07, waist - 0.035, front([skirt], -0.07, waist - 0.035) + 0.012), 0.038, skirt)
-
-for leg, sign in (("leftUpperLeg", 1), ("rightUpperLeg", -1)):
-    cx = world(human[leg])[0]
-    p = band(LEATHER, [body], 0.62, 0.028, cx=cx, limit=0.085)
-    box(METAL, (cx, 0.62, p[2] + 0.008), (0.03, 0.03, 0.008), body)
-    band(RED, [body], 0.598, 0.006, cx=cx, limit=0.085, gap=0.006)
-    x = cx + sign * 0.035
-    strip(LEATHER, [(x, 0.625, front([body], x, 0.625) + 0.006), (x, 0.74, front([body], x, 0.74) + 0.012)],
-          [(0, 0, 1)] * 2, [(1, 0, 0)] * 2, 0.014, skin_from=body)
 
 # ---- hanging ribbons with their own spring bones ----
 spring = g["extensions"]["VRMC_springBone"]
 groups = sorted({c for s in spring["springs"] if "Skirt" in str(s.get("name")) for c in s.get("colliderGroups", [])})
 hips = human["hips"]
 new_joints = []
-for k, (x, length, mat, width) in enumerate(((0.045, 0.44, RED, 0.022), (-0.115, 0.34, RED, 0.016),
-                                              (0.125, 0.30, LEATHER, 0.02))):
+for k, (x, length, mat, width) in enumerate(((0.045, 0.42, RED, 0.022), (-0.115, 0.30, RED, 0.014))):
     top = np.array((x, waist, front([skirt], x, waist) + 0.014))
     tip_z = max(front([skirt], x, h) for h in np.linspace(waist - length, waist, 9)) + 0.022
     chain, prev = [], hips
@@ -301,12 +248,6 @@ for k, (x, length, mat, width) in enumerate(((0.045, 0.44, RED, 0.022), (-0.115,
         j = np.array([[chain[i], hips, hips, hips], [chain[i + 1], hips, hips, hips]])
         w = np.array([[1, 0, 0, 0], [1, 0, 0, 0]], float)
         strip(mat, points[i:i + 2], [(0, 0, 1)] * 2, [(1, 0, 0)] * 2, width, bind=(j, w))
-    tip = points[-1]
-    j = np.tile([chain[-1], hips, hips, hips], (8, 1))
-    v = tip + np.array([[a, b, c] for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]) * (width * 0.75, 0.014, 0.006)
-    quads = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
-    emit(METAL, v, [t for q in quads for t in ((q[0], q[1], q[2]), (q[0], q[2], q[3]))], j,
-         np.tile([1.0, 0, 0, 0], (8, 1)))
     spring["springs"].append({"name": f"Ribbon{k}", "colliderGroups": groups, "joints": [
         {"node": c, "hitRadius": 0.015, "stiffness": 0.8, "gravityPower": 0.15, "gravityDir": [0, -1, 0],
          "dragForce": 0.5} for c in chain]})
