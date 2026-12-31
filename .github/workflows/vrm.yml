@@ -1,0 +1,63 @@
+name: VRM Katsumi
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["assets/vrm/**", "scripts/vrm_*.py", ".github/workflows/vrm.yml"]
+
+permissions:
+  contents: write
+
+env:
+  BLENDER_VERSION: "4.2.3"
+  BLENDER_SERIES: "4.2"
+
+jobs:
+  vrm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+      - name: Download pinned Blender
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          file="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          curl -fsSL --retry 3 -o "/tmp/$file" "https://download.blender.org/release/Blender${BLENDER_SERIES}/$file"
+          mkdir -p ~/blender && tar -xf "/tmp/$file" -C ~/blender --strip-components=1
+      - name: Install libraries and VRM add-on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1 > /dev/null
+          gh release download -R saturday06/VRM-Addon-for-Blender --pattern '*Extension*.zip' --dir /tmp/vrm
+          ~/blender/blender -b --command extension install-file -r user_default -e /tmp/vrm/*.zip 2>&1 | tee logs.txt
+      - name: Inspect and render
+        run: |
+          set -o pipefail
+          ~/blender/blender -b --python-exit-code 1 --python scripts/vrm_inspect.py -- assets/vrm/base.vrm out 2>&1 | grep -v "^Fra:" | tee -a logs.txt
+      - name: Save CI results snapshot
+        if: always()
+        env:
+          STATUS: ${{ job.status }}
+        run: |
+          set +e
+          rm -rf /tmp/ci && mkdir -p /tmp/ci
+          cp logs.txt out/*.json out/*.png /tmp/ci/ 2>/dev/null
+          echo "run=${{ github.run_number }} type=vrm status=$STATUS sha=${{ github.sha }}" > /tmp/ci/STATUS.txt
+          git fetch origin ci-results
+          git worktree add -B ci-results /tmp/wt origin/ci-results
+          d=/tmp/wt/latest/vrm; rm -rf "$d" && mkdir -p "$d" && cp /tmp/ci/* "$d"/
+          cd /tmp/wt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "VRM results run ${{ github.run_number }}: $STATUS"
+          for i in 1 2 3; do git pull -q --rebase origin ci-results && git push -q origin ci-results && break; sleep 5; done
