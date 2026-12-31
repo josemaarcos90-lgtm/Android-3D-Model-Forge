@@ -46,6 +46,8 @@ with open(os.path.join(out, "report.json"), "w", encoding="utf-8") as f:
 for mat in bpy.data.materials:
     tex = None
     try:
+        if not mat.vrm_addon_extension.mtoon1.extensions.vrmc_materials_mtoon.enabled:
+            continue
         tex = mat.vrm_addon_extension.mtoon1.pbr_metallic_roughness.base_color_texture.index.source
     except AttributeError:
         pass
@@ -72,20 +74,27 @@ hi = Vector([max(p[i] for p in pts) for i in range(3)])
 mid = (lo + hi) / 2
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
-scene.cycles.samples = 16
+scene.cycles.samples = 40
 scene.cycles.transparent_max_bounces = 32
 scene.view_settings.view_transform = "Standard"
 scene.render.resolution_x, scene.render.resolution_y = 720, 1280
 scene.world = bpy.data.worlds.new("w")
 scene.world.use_nodes = True
 scene.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.18, 0.18, 0.18, 1)
+for name, energy, rx, rz in (("key", 3.0, 50, 35), ("fill", 1.2, 65, -60), ("rim", 4.0, 60, 180)):
+    sun = bpy.data.objects.new(name, bpy.data.lights.new(name, "SUN"))
+    sun.data.energy = energy
+    sun.data.angle = 0.2
+    base_z = 0 if ext.spec_version.startswith("1") else 180
+    sun.rotation_euler = (math.radians(rx), 0, math.radians(rz + base_z))
+    scene.collection.objects.link(sun)
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
 scene.collection.objects.link(cam)
 scene.camera = cam
 cam.data.type = "ORTHO"
 cam.data.ortho_scale = max(hi.z - lo.z, (hi.x - lo.x) * 16 / 9) * 1.08
 front = -1 if ext.spec_version.startswith("1") else 1  # VRM 0.x faces the other way
-for name, deg in (("front", 0), ("side", 90), ("back", 180)):
+for name, deg in (("front", 0), ("quarter", 35), ("side", 90), ("back", 180)):
     a = math.radians(deg)
     cam.location = mid + Vector((math.sin(a) * 5, front * math.cos(a) * 5, 0))
     cam.rotation_euler = (mid - cam.location).to_track_quat("-Z", "Y").to_euler()
