@@ -119,6 +119,8 @@ for name, sf in surf.items():
         out = used[(np.abs(p[:, 0]) > 0.14) & (p[:, 1] > 1.30)]
         votes.update(sf["j"][out, sf["w"][out].argmax(1)].tolist())
 drop = {j for j, c in votes.items() if c >= 8 and str(nodes[j].get("name")).startswith("J_Sec_Hair")}
+# the short stubs where the tails were tied
+drop |= {i for i, nd in enumerate(nodes) if nd.get("name") in ("J_Sec_Hair1_07", "J_Sec_Hair1_08")}
 for x in list(drop):
     stack = [x]
     while stack:
