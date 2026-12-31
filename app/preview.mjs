@@ -17,16 +17,16 @@ await page.addStyleTag({content: 'html,body{background:#777!important}'});
 await page.waitForFunction(() => window.step, null, {timeout: 300000});
 fs.mkdirSync('out/frames', {recursive: true});
 const png = () => page.evaluate(() => { step(0); return document.querySelector('canvas').toDataURL(); });
-for (let i = 0; i < 192; i++) {   // 16 s a 12 quadros por segundo
+for (let i = 0; i < 96; i++) {   // 16 s a 12 quadros por segundo
   await page.evaluate(() => { step(1 / 24); step(1 / 24); });
   fs.writeFileSync(`out/frames/${String(i + 1).padStart(4, '0')}.png`, Buffer.from((await png()).split(',')[1], 'base64'));
 }
 // closeups das maos: frente e tres quartos, em varios momentos do idle
 fs.mkdirSync('out/hands', {recursive: true});
 let n = 0;
-for (let k = 0; k < 4; k++) {
-  await page.evaluate(() => { for (let i = 0; i < 40; i++) step(1 / 24); });
-  for (const [side, yaw] of [['left', 0], ['right', 0], ['left', -1.1], ['right', 1.1]]) {
+for (const tuck of [0.35, 0.6, 0.85, 1.1]) {
+  await page.evaluate(tuck => { window.thumbTuck = tuck; for (let i = 0; i < 40; i++) step(1 / 24); }, tuck);
+  for (const [side, yaw] of [['left', 0], ['right', 0], ['left', -1.5], ['right', 1.5]]) {
     const url = await page.evaluate(([side, yaw]) => {
       const {vrm, camera} = window.dbg;
       vrm.scene.rotation.y = yaw; step(0);
