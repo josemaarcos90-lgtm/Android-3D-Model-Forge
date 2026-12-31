@@ -110,7 +110,7 @@ RED = material("K_red", (0.42, 0.004, 0.018), 0.38)
 METAL = material("K_metal", (0.5, 0.5, 0.54), 0.28, 1.0)
 for m in g["materials"]:
     name = m["name"]
-    look = next((v for k, v in {"Tops": (0.42, 0.1), "Bottoms": (0.6, 0.0), "Shoes": (0.3, 0.05),
+    look = next((v for k, v in {"Tops": (0.55, 0.05), "Bottoms": (0.6, 0.0), "Shoes": (0.3, 0.05),
                                 "HAIR_0": (0.36, 0.0)}.items() if k in name), None)
     if look:
         for ext in ("VRMC_materials_mtoon", "KHR_materials_unlit"):
@@ -143,14 +143,16 @@ for name, s in surf.items():
     for lab in np.unique(label):
         p = s["pos"][tris[label == lab].ravel()]
         tail = (np.abs(p[:, 0]) > 0.13) & (p[:, 1] > 1.34)
-        if tail.sum() > 0.04 * len(p) and p[:, 1].max() > 1.40:
+        if tail.sum() > 0.01 * len(p) and p[:, 1].max() > 1.40:
             tris[label == lab] = tris[label == lab][:, :1]
     write(s["prim"]["indices"], tris.reshape(-1, 1))
 
 # ---- jacket slides off the shoulders ----
 pos = tops["pos"]
 edge = 1.165 - 0.015 * np.clip(1 - np.abs(pos[:, 0]) / 0.17, 0, 1)
-high = (np.abs(pos[:, 0]) < 0.175) & (pos[:, 1] > edge)
+own = np.zeros(len(pos), bool)
+own[tops["idx"]] = True
+high = own & (np.abs(pos[:, 0]) < 0.175) & (pos[:, 1] > edge)
 pos[high, 1] = edge[high]
 write(tops["prim"]["attributes"]["POSITION"], pos)
 

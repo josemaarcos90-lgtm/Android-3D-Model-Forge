@@ -81,7 +81,7 @@ scene.render.resolution_x, scene.render.resolution_y = 720, 1280
 scene.world = bpy.data.worlds.new("w")
 scene.world.use_nodes = True
 scene.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.18, 0.18, 0.18, 1)
-for name, energy, rx, rz in (("key", 3.0, 50, 35), ("fill", 1.2, 65, -60), ("rim", 4.0, 60, 180)):
+for name, energy, rx, rz in (("key", 3.0, 50, 35), ("fill", 1.2, 65, -60), ("rim", 2.0, 60, 180)):
     sun = bpy.data.objects.new(name, bpy.data.lights.new(name, "SUN"))
     sun.data.energy = energy
     sun.data.angle = 0.2
