@@ -258,9 +258,9 @@ chest_strap(LEATHER, (-0.048, neck_y + 0.005), (-0.004, neck_y - 0.03), 0.009)
 chest_strap(LEATHER, (0.048, neck_y + 0.005), (0.004, neck_y - 0.03), 0.009)
 
 band(LEATHER, [body], 1.095, 0.024, limit=0.14)
-chest_strap(LEATHER, (0.075, 1.215), (0.055, 1.095), 0.018)
+chest_strap(LEATHER, (0.098, 1.215), (0.082, 1.095), 0.016)
 for y in (1.19, 1.095):
-    x = 0.055 + 0.02 * (y - 1.095) / 0.12
+    x = 0.082 + 0.016 * (y - 1.095) / 0.12
     box(METAL, (x, y, front([body], x, y) + 0.013), (0.026, 0.02, 0.008), body)
 
 waist = 0.975
