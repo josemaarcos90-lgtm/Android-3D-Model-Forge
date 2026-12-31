@@ -136,6 +136,22 @@ for i in (13, 14):
     line = ImageChops.multiply(line, dash)
     save(i, Image.composite(Image.new("RGBA", cloth.size, (112, 100, 112, 255)), cloth, line))
 
+# face: brows and mouth line a touch firmer
+brow = load(8)
+thick = brow.getchannel("A").filter(ImageFilter.MaxFilter(3))
+brow = Image.new("RGBA", brow.size, (26, 14, 20, 255))
+brow.putalpha(thick)
+save(8, brow)
+skin_ = np.array(load(5)).astype(float)
+h_, w_ = skin_.shape[:2]
+lips = (skin_[..., 0] - skin_[..., 1] > 70) & (skin_[..., 0] < 235)
+lips[: int(h_ * 0.65)] = False
+lips[int(h_ * 0.85):] = False
+lips[:, : int(w_ * 0.35)] = False
+lips[:, int(w_ * 0.65):] = False
+skin_[lips, :3] *= (0.86, 0.68, 0.72)
+save(5, Image.fromarray(skin_.clip(0, 255).astype("u1")))
+
 # ---- prints, projected in 3D so they land right whatever the UV layout ----
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 CREAM = (235, 228, 225)
@@ -248,7 +264,7 @@ project(10, "Body", art, (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.118, 0.031),
 
 # left sleeve (T-pose: text "up" points to the shoulder): the logo cut from her character sheet
 art = Image.open("assets/vrm/logo_turbina.png").convert("RGBA")
-project(13, "Tops", art, (0.31, 1.232, 0.05), (0, 0.87, -0.5), (-1, 0, 0), (0.096, 0.15), (0, 0.5, 0.87))
+project(13, "Tops", art, (0.31, 1.248, 0.035), (0, 0.707, -0.707), (-1, 0, 0), (0.084, 0.132), (0, 0.707, 0.707))
 
 # back of the jacket
 art, draw = canvas(600, 640)
@@ -279,6 +295,12 @@ for cx in (0.315, 0.815):
     ImageDraw.Draw(mask).ellipse((w4 * (cx - 0.035), h4 * 0.225, w4 * (cx + 0.035), h4 * 0.29), fill=255)
 spark.putalpha(ImageChops.multiply(spark.getchannel("A"), mask))
 save(4, spark)
+
+# a soft shadow on the forehead, so the fringe sits on the face
+shade = np.zeros((64, 64, 4), "u1")
+shade[..., :3] = (150, 88, 92)
+shade[..., 3] = (np.clip(1 - np.arange(64) / 63, 0, 1) * 110).astype("u1")[:, None]
+project(5, "Face_00_SKIN", Image.fromarray(shade), (0, 1.437, 0.08), (1, 0, 0), (0, 1, 0), (0.13, 0.032), (0, 0, 1))
 
 # hair clips: the star becomes her triangle, the other stars go away
 clips = load(20)

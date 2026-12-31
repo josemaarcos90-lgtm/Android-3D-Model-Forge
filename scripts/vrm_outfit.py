@@ -232,7 +232,15 @@ def triangle(c, s, source):
 
 
 neck_y = world(human["neck"])[1]
+g["materials"].append({"name": "K_metal_link", "doubleSided": True, "pbrMetallicRoughness": {
+    "baseColorFactor": [0.55, 0.55, 0.6, 1], "roughnessFactor": 0.3, "metallicFactor": 1.0}})
+STEEL_ = len(g["materials"]) - 1
 triangle((0, neck_y - 0.028, front([body], 0, neck_y - 0.028) + 0.014), 0.036, body)
+z_ = front([body], 0, neck_y - 0.008) + 0.016
+for dx in (-0.0035, 0.0035):
+    strip(STEEL_, [(dx, neck_y + 0.008, z_), (dx, neck_y - 0.019, z_)], [(0, 0, 1)] * 2, [(1, 0, 0)] * 2, 0.0022, skin_from=body)
+for y_ in (neck_y + 0.008, neck_y - 0.019):
+    strip(STEEL_, [(-0.0045, y_, z_), (0.0045, y_, z_)], [(0, 0, 1)] * 2, [(0, 1, 0)] * 2, 0.0025, skin_from=body)
 waist = 0.975
 triangle((-0.07, waist - 0.035, front([skirt], -0.07, waist - 0.035) + 0.012), 0.038, skirt)
 
@@ -331,7 +339,6 @@ for i in used:
     p[i] += radial / (np.linalg.norm(radial) + 1e-9) * amount
 write(tops["prim"]["attributes"]["POSITION"], p)
 
-piping(tops, RIB, 0.003)
 
 # ribbed cuffs
 jp = p[used]
@@ -341,7 +348,7 @@ for side in (-1, 1):
         if not len(near):
             continue
         cy, cz = near[:, 1].mean(), near[:, 2].mean()
-        rad = np.percentile(np.hypot(near[:, 1] - cy, near[:, 2] - cz), 85) + 0.002
+        rad = np.percentile(np.hypot(near[:, 1] - cy, near[:, 2] - cz), 70)
         t = np.linspace(0, 2 * np.pi, 28, endpoint=False)
         out = np.stack([np.zeros(28), np.cos(t), np.sin(t)], 1)
         line = np.array((side * x, cy, cz)) + out * rad
@@ -468,7 +475,7 @@ for mesh in g["meshes"]:
 
 # ---- art pass: fabric relief, zipper, thinner locks, uneven fringe ----
 import io
-from PIL import Image
+from PIL import Image, ImageFilter
 
 
 def noise(size, cells, rng_):
@@ -496,7 +503,18 @@ size = 1024
 yy, xx = np.mgrid[0:size, 0:size]
 weave = np.sin(xx * 1.6) * np.sin(yy * 1.6) * 0.18
 wrinkles = noise(size, (22, 9), r2) * 7 + noise(size, (60, 34), r2) * 2.2
-relief = {"Tops": normal_map(wrinkles + weave, 0.9),
+def grooves(image_index):
+    view = g["bufferViews"][g["images"][image_index]["bufferView"]]
+    png = bytes(blob[view["byteOffset"]:view["byteOffset"] + view["byteLength"]])
+    alpha = Image.open(io.BytesIO(png)).convert("RGBA").getchannel("A").resize((size, size))
+    cut = alpha.point(lambda v: 255 if v > 128 else 0)
+    near = cut.filter(ImageFilter.MinFilter(13))
+    line = np.array(near, float) - np.array(near.filter(ImageFilter.MinFilter(5)), float)
+    return -np.array(Image.fromarray(line.clip(0, 255).astype("u1")).filter(ImageFilter.GaussianBlur(1.2)), float) / 40
+
+
+cloth_image = g["textures"][g["materials"][tops["prim"]["material"]]["pbrMetallicRoughness"]["baseColorTexture"]["index"]]
+relief = {"Tops": normal_map(wrinkles + weave * 1.4 + grooves(cloth_image["source"]), 0.9),
           "Bottoms": normal_map(noise(size, (70, 8), r2) * 3 + weave, 0.9),
           "Shoes": normal_map(noise(size, (260, 260), r2) * 0.45 + noise(size, (40, 40), r2) * 0.8, 1.0)}
 for m in g["materials"]:
@@ -504,28 +522,10 @@ for m in g["materials"]:
         if key in m["name"] or (key == "Shoes" and m["name"] == "K_rubber"):
             m["normalTexture"] = dict(tex)
     if "HAIR_0" in m["name"]:
-        m["pbrMetallicRoughness"]["roughnessFactor"] = 0.56
-
-# zipper teeth down both front openings of the jacket
-tris, ids = welded(tops)
-seen = {}
-for t in tris:
-    for a_, b_ in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
-        seen.setdefault(tuple(sorted((ids[a_], ids[b_]))), []).append((a_, b_))
-for pairs in seen.values():
-    if len(pairs) != 1:
-        continue
-    a_, b_ = pairs[0]
-    p0, p1 = tops["pos"][a_], tops["pos"][b_]
-    mid, d = (p0 + p1) / 2, p1 - p0
-    if not (abs(mid[0]) < 0.13 and mid[2] > 0.04 and 0.8 < mid[1] < 1.17 and abs(d[1]) > abs(d[0])):
-        continue
-    for t in np.arange(0.006, np.linalg.norm(d), 0.011) / np.linalg.norm(d):
-        c = p0 + d * t + (0, 0, 0.0035)
-        v_ = c + np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]) * (0.0032, 0.0022, 0.0015)
-        quads = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
-        emit(STEEL, v_, [f for q in quads for f in ((q[0], q[1], q[2]), (q[0], q[2], q[3]))],
-             np.tile(tops["j"][a_], (8, 1)), np.tile(tops["w"][a_], (8, 1)))
+        m["pbrMetallicRoughness"]["roughnessFactor"] = 0.68
+        m.setdefault("extensions", {})["KHR_materials_specular"] = {"specularFactor": 0.35}
+        g.setdefault("extensionsUsed", []).append("KHR_materials_specular")
+g["extensionsUsed"] = sorted(set(g["extensionsUsed"]))
 
 # hair: extra thin locks floating over the back, and an uneven fringe
 added = 0
@@ -560,6 +560,19 @@ for name, sf in list(surf.items()):
         mine = tris[label == lab]
         v_ = np.unique(mine)
         q = pos_[v_].copy()
+        if np.abs(q[:, 0]).max() > 0.13 and q[:, 1].min() > 1.2 and q[:, 1].max() > 1.46 and q[:, 2].max() < 0:
+            all_tris[np.isin(all_tris, v_).any(1)] = 0  # leftover of the old tie
+            continue
+        if q[:, 1].min() < 1.2 and q[:, 2].mean() < 0:  # pointed tips on the long locks
+            low = q[:, 1].min()
+            t_ = np.clip((low + 0.16 - q[:, 1]) / 0.16, 0, 1)
+            height = np.linspace(low, q[:, 1].max(), 10)
+            which = np.abs(q[:, 1][:, None] - height[None]).argmin(1)
+            got = [i for i in range(10) if (which == i).any()]
+            for axis in (0, 2):
+                mid_ = np.interp(q[:, 1], height[got], [q[which == i, axis].mean() for i in got])
+                q[:, axis] = mid_ + (q[:, axis] - mid_) * (1 - 0.6 * t_)
+            pos_[v_] = q
         if q[:, 1].min() > 1.36 and q[:, 2].mean() > 0.04:  # fringe
             fall = np.clip((q[:, 1].max() - q[:, 1]) / (np.ptp(q[:, 1]) + 1e-6), 0, 1)
             q[:, 1] += r2.uniform(-0.016, 0.009) * fall ** 2
