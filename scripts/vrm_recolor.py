@@ -190,6 +190,12 @@ texels = np.array(load(10))[..., :3].reshape(-1, 3).astype(int)
 dark = texels[(texels.max(1) < 60) & (texels.min(1) > 15)]
 skin = texels[(texels[:, 0] > 235) & (texels[:, 1] > 195) & (texels[:, 1] < 235)]
 fabric = tuple(int(v) for v in np.median(dark, 0)) + (255,)
+top = np.array(load(10))
+c = top[..., :3].astype(int)
+cloth = (c.max(2) < 60) & (c.min(2) > 15)
+cloth[top.shape[0] // 2:] = False
+top[cloth, :3] = fabric[:3]
+save(10, Image.fromarray(top))
 project(10, "Body", Image.new("RGBA", (8, 8), fabric), (0, 1.156, 0.08), (1, 0, 0), (0, 1, 0), (0.2, 0.074), (0, 0, 1))
 project(10, "Body", Image.new("RGBA", (8, 8), tuple(int(v) for v in np.median(skin, 0)) + (255,)),
         (0.035, 1.215, 0.06), (1, 0, 0), (0, 1, 0), (0.07, 0.05), (0, 0, 1),
@@ -199,17 +205,10 @@ words(draw, (0, 0, 640, 170), [("KATSUMI", RED)])
 project(10, "Body", art, (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.14, 0.037), (0, 0, 1))
 
 # left sleeve (T-pose: text "up" points to the shoulder): turbo and slogan
-art, draw = canvas(480, 960)
-draw.polygon([(60, 330), (20, 180), (110, 215), (90, 40), (200, 130), (260, 10), (320, 130), (440, 60),
-              (400, 220), (470, 200), (420, 330)], fill=(170, 15, 30))
-draw.ellipse((80, 90, 400, 410), fill=(150, 152, 160), outline=(15, 12, 16), width=14)
-draw.rectangle((300, 105, 450, 195), fill=(150, 152, 160), outline=(15, 12, 16), width=12)
-draw.ellipse((135, 145, 345, 355), fill=(35, 32, 38))
-for k in range(9):
-    draw.pieslice((150, 160, 330, 340), k * 40, k * 40 + 24, fill=(185, 188, 196))
-draw.ellipse((210, 220, 270, 280), fill=(90, 92, 100), outline=(15, 12, 16), width=8)
-words(draw, (0, 450, 480, 900), [("AR \u00c9", CREAM), ("DE GRA\u00c7A", CREAM)])
-project(13, "Tops", art, (0.31, 1.212, 0.05), (0, 1, 0), (-1, 0, 0), (0.092, 0.23), (0, 0, 1))
+# the patch is cut from the owner's character sheet
+art = Image.open("assets/vrm/turbo.png").convert("RGBA")
+wide = 0.096
+project(13, "Tops", art, (0.305, 1.212, 0.05), (0, 1, 0), (-1, 0, 0), (wide, wide * art.height / art.width), (0, 0, 1))
 
 # back of the jacket
 art, draw = canvas(600, 640)
