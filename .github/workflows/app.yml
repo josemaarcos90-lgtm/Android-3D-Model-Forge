@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["app/**", ".github/workflows/app.yml"]
+    paths: ["app/**", "scripts/vrm_light.py", ".github/workflows/app.yml"]
 
 permissions:
   contents: write
@@ -23,6 +23,7 @@ jobs:
           python3 scripts/vrm_recolor.py assets/vrm/base.vrm out/katsumi.vrm
           python3 scripts/vrm_outfit.py out/katsumi.vrm
           python3 scripts/vrm_proportions.py out/katsumi.vrm
+          python3 scripts/vrm_light.py out/katsumi.vrm
           npm install --no-save --silent playwright@1.56.1
           npx playwright install --with-deps chromium > /dev/null
           sudo apt-get install -y -qq ffmpeg > /dev/null
