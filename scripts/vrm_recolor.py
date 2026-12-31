@@ -185,6 +185,11 @@ def triangle(draw, cx, cy, side, width):
         draw.line(pts + pts[:2], fill=RED, width=width, joint="curve")
 
 
+# sharper prints: give the surfaces that carry them twice the texels
+for i in (10, 13):
+    big = load(i)
+    save(i, big.resize((big.width * 2, big.height * 2), Image.LANCZOS))
+
 # crop top: erase the old print and the chest stickers, keeping fabric and skin colours
 texels = np.array(load(10))[..., :3].reshape(-1, 3).astype(int)
 dark = texels[(texels.max(1) < 60) & (texels.min(1) > 15)]

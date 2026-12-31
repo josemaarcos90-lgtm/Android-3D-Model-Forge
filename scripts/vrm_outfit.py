@@ -263,6 +263,216 @@ for k, (x, length, mat, width) in enumerate(((0.045, 0.42, RED, 0.022), (-0.115,
         {"node": c, "hitRadius": 0.015, "stiffness": 0.8, "gravityPower": 0.15, "gravityDir": [0, -1, 0],
          "dragForce": 0.5} for c in chain]})
 
+# ---- second pass: volume, trims, hardware, materials ----
+def mat_(name, colour, rough, metal=0.0):
+    g["materials"].append({"name": name, "doubleSided": True, "pbrMetallicRoughness": {
+        "baseColorFactor": [*colour, 1], "roughnessFactor": rough, "metallicFactor": metal}})
+    return len(g["materials"]) - 1
+
+
+RIB = mat_("K_fabric_rib", (0.014, 0.012, 0.016), 0.95)
+STEEL = mat_("K_metal", (0.55, 0.55, 0.6), 0.25, 1.0)
+CRIMSON = mat_("K_fabric_red", (0.3, 0.004, 0.016), 0.8)
+
+
+def welded(sf):
+    tris = sf["idx"].reshape(-1, 3)
+    tris = tris[(tris[:, 0] != tris[:, 1]) & (tris[:, 1] != tris[:, 2])]
+    used = np.unique(tris)
+    ids = np.zeros(len(sf["pos"]), int)
+    ids[used] = np.unique(sf["pos"][used].round(4), axis=0, return_inverse=True)[1].ravel()
+    return tris, ids
+
+
+def piping(sf, mat, r, keep=lambda p: True):
+    """A thin tube along the open edges of a garment, so hems and openings get thickness."""
+    tris, ids = welded(sf)
+    edges = {}
+    for t in tris:
+        for a_, b_ in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            edges.setdefault(tuple(sorted((ids[a_], ids[b_]))), []).append((a_, b_))
+    for pairs in edges.values():
+        if len(pairs) != 1:
+            continue
+        ends = list(pairs[0])
+        p0, p1 = sf["pos"][ends]
+        d = p1 - p0
+        length = np.linalg.norm(d)
+        if length < 1e-5 or not keep((p0 + p1) / 2):
+            continue
+        d /= length
+        u = np.cross(d, (0, 1, 0) if abs(d[1]) < 0.9 else (1, 0, 0))
+        u /= np.linalg.norm(u)
+        v_ = np.cross(d, u)
+        ring = [u * np.cos(t) * r + v_ * np.sin(t) * r for t in np.linspace(0, 2 * np.pi, 6, endpoint=False)]
+        verts = np.array([p0 - d * r * 0.5 + o for o in ring] + [p1 + d * r * 0.5 + o for o in ring])
+        pick = [ends[0]] * 6 + [ends[1]] * 6
+        faces = []
+        for c in range(6):
+            e = (c + 1) % 6
+            faces += [(c, e, 6 + e), (c, 6 + e, 6 + c)]
+        emit(mat, verts, faces, sf["j"][pick], sf["w"][pick])
+
+
+# gentle folds in the jacket: elbows and the lower body of the coat
+p = tops["pos"]
+used = np.unique(tops["idx"])
+axis_y = 1.23
+for i in used:
+    x, y, z = p[i]
+    if abs(x) > 0.19:
+        radial = np.array((0, y - axis_y, z))
+        amount = 0.006 * np.sin(abs(x) * 95 + np.arctan2(z, y - axis_y) * 2) * np.exp(-((abs(x) - 0.34) / 0.11) ** 2)
+    elif y < 1.08:
+        radial = np.array((x, 0, z))
+        amount = 0.005 * np.sin(np.arctan2(x, z) * 11 + y * 18) * np.clip((1.08 - y) / 0.2, 0, 1)
+    else:
+        continue
+    p[i] += radial / (np.linalg.norm(radial) + 1e-9) * amount
+write(tops["prim"]["attributes"]["POSITION"], p)
+
+piping(tops, RIB, 0.0045)
+piping(skirt, CRIMSON, 0.0022, lambda c: c[1] < 0.82)
+
+# ribbed cuffs
+jp = p[used]
+for side in (-1, 1):
+    for x in (0.487, 0.503, 0.519):
+        near = jp[np.abs(jp[:, 0] - side * x) < 0.02]
+        if not len(near):
+            continue
+        cy, cz = near[:, 1].mean(), near[:, 2].mean()
+        rad = np.percentile(np.hypot(near[:, 1] - cy, near[:, 2] - cz), 85) + 0.002
+        t = np.linspace(0, 2 * np.pi, 28, endpoint=False)
+        out = np.stack([np.zeros(28), np.cos(t), np.sin(t)], 1)
+        line = np.array((side * x, cy, cz)) + out * rad
+        strip(RIB, line, out, np.tile((1, 0, 0), (28, 1)), 0.01, skin_from=tops, closed=True)
+
+# knitted welt at the top of each stocking, found from the painted edge
+uv = read(body["prim"]["attributes"]["TEXCOORD_0"])
+u_ = np.unique(body["idx"])
+edge_ = u_[(np.abs(uv[u_, 1] - 0.62) < 0.012) & (np.abs(body["pos"][u_, 0]) < 0.2) & (body["pos"][u_, 1] < 0.8)]
+if len(edge_):
+    sock = float(np.median(body["pos"][edge_, 1]))
+    for leg in ("leftUpperLeg", "rightUpperLeg"):
+        band(RIB, [body], sock, 0.018, cx=world(human[leg])[0], limit=0.085, gap=0.002)
+    print("stocking top at", round(sock, 3))
+
+
+# buckles and cross stitches on the hanging straps
+def bound(x, h, yz_pts):
+    pts = np.array(yz_pts)
+    i = int(np.clip(round((pts[0, 1] - h) / (pts[0, 1] - pts[-1, 1]) * 4), 0, 4))
+    z = np.interp(-h, -pts[:, 1], pts[:, 2])
+    chain = new_joints[:5] if x > 0 else new_joints[5:10]
+    return z, (np.tile([chain[i], hips, hips, hips], (2, 1)), np.tile([1.0, 0, 0, 0], (2, 1)))
+
+
+for x, length in ((0.045, 0.42), (-0.115, 0.30)):
+    top = np.array((x, waist, front([skirt], x, waist) + 0.014))
+    tip = max(front([skirt], x, h) for h in np.linspace(waist - length, waist, 9)) + 0.022
+    pts = [top + (np.array((x, waist - length, tip)) - top) * i / 4 for i in range(5)]
+    pts[1][2] = max(pts[1][2], front([skirt], x, pts[1][1]) + 0.016)
+
+    def bar(a_, b_, width, mat):
+        za, bind = bound(x, (a_[1] + b_[1]) / 2, pts)
+        d = np.subtract(b_, a_)
+        line = [(a_[0], a_[1], za + 0.006), (b_[0], b_[1], za + 0.006)]
+        strip(mat, line, [(0, 0, 1)] * 2, [(-d[1], d[0], 0)] * 2, width, bind=bind)
+
+    for h in (waist - length * 0.18, waist - length + 0.012):
+        for dy in (-0.012, 0.012):
+            bar((x - 0.017, h + dy), (x + 0.017, h + dy), 0.005, STEEL)
+        for dx in (-0.015, 0.015):
+            bar((x + dx, h - 0.012), (x + dx, h + 0.012), 0.005, STEEL)
+    for h in np.linspace(waist - length * 0.4, waist - length * 0.82, 4):
+        bar((x - 0.006, h - 0.007), (x + 0.006, h + 0.007), 0.0028, STEEL)
+        bar((x - 0.006, h + 0.007), (x + 0.006, h - 0.007), 0.0028, STEEL)
+
+# hair: individual locks with their own length and volume; drop the stubs of the old ties
+rng = np.random.default_rng(7)
+for name, sf in surf.items():
+    if "HAIR" not in name:
+        continue
+    tris, ids = welded(sf)
+    root = np.arange(ids.max() + 1)
+
+    def find(a_):
+        while root[a_] != a_:
+            root[a_] = root[root[a_]]
+            a_ = root[a_]
+        return a_
+
+    for t in ids[tris]:
+        a_ = find(t[0])
+        root[find(t[1])] = a_
+        root[find(t[2])] = a_
+    label = np.array([find(ids[t[0]]) for t in tris])
+    pos_ = read(sf["prim"]["attributes"]["POSITION"])
+    all_tris = sf["idx"].reshape(-1, 3)
+    for lab in np.unique(label):
+        v_ = np.unique(tris[label == lab])
+        q = pos_[v_]
+        if np.abs(q[:, 0]).max() > 0.105 and q[:, 1].min() > 1.40 and np.ptp(q[:, 1]) < 0.14:
+            all_tris[np.isin(all_tris, v_).any(1)] = 0
+            continue
+        fall = np.clip((1.36 - q[:, 1]) / 0.3, 0, 1)
+        spread, stretch = rng.uniform(-0.05, 0.11), rng.uniform(-0.07, 0.09)
+        q[:, 0] *= 1 + spread * fall
+        q[:, 2] *= 1 + spread * 0.6 * fall
+        q[:, 1] -= np.clip(1.36 - q[:, 1], 0, None) * stretch
+        pos_[v_] = q
+    write(sf["prim"]["attributes"]["POSITION"], pos_)
+    write(sf["prim"]["indices"], all_tris.reshape(-1, 1))
+
+# materials: each surface gets its own response to light; skin and face stay anime
+for m in g["materials"]:
+    look = next((v for k, v in {"Tops": 0.88, "Bottoms": 0.75, "Shoes": 0.35, "HAIR_0": 0.48}.items()
+                 if k in m["name"]), None)
+    if look:
+        for e in ("VRMC_materials_mtoon", "KHR_materials_unlit"):
+            m.get("extensions", {}).pop(e, None)
+        m.pop("emissiveFactor", None)
+        m.pop("emissiveTexture", None)
+        pbr = m.setdefault("pbrMetallicRoughness", {})
+        pbr["roughnessFactor"], pbr["metallicFactor"] = look, 0.0
+        pbr.pop("metallicRoughnessTexture", None)
+
+# soles become rubber
+shoes = part("Shoes")
+tris = shoes["idx"].reshape(-1, 3)
+sole = shoes["pos"][tris, 1].max(1) < 0.052
+if sole.any() and not sole.all():
+    rubber = json.loads(json.dumps(g["materials"][shoes["prim"]["material"]]))
+    rubber["name"] = "K_rubber"
+    rubber["pbrMetallicRoughness"]["roughnessFactor"] = 0.97
+    g["materials"].append(rubber)
+    mesh = next(m for m in g["meshes"] if shoes["prim"] in m["primitives"])
+    mesh["primitives"].append({"attributes": shoes["prim"]["attributes"], "mode": 4,
+                               "material": len(g["materials"]) - 1,
+                               "indices": add(tris[sole].reshape(-1, 1), 5125, "SCALAR")})
+    shoes["prim"]["indices"] = add(tris[~sole].reshape(-1, 1), 5125, "SCALAR")
+
+# face: slightly lowered lids and a firmer brow, baked from the model's own blend shapes
+for mesh in g["meshes"]:
+    names = mesh.get("extras", {}).get("targetNames") or mesh["primitives"][0].get("extras", {}).get("targetNames")
+    if not names:
+        continue
+    wanted = {i: w for i, nm in enumerate(names) for key, w in
+              (("EYE_Angry", 0.3), ("EYE_Close", 0.07), ("BRW_Angry", 0.15)) if nm.endswith(key)}
+    done = set()
+    for prim in mesh["primitives"]:
+        key = prim["attributes"]["POSITION"]
+        if key in done or not wanted:
+            continue
+        done.add(key)
+        q = read(key)
+        for i, w in wanted.items():
+            q += w * read(prim["targets"][i]["POSITION"])
+        write(key, q)
+    if wanted:
+        print("face shapes:", [names[i] for i in wanted])
+
 # ---- one extra skin and mesh for everything new ----
 base = g["skins"][skin_of[next(k for k in surf if "Body_00_SKIN" in k)]]
 joints = list(base["joints"])
