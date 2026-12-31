@@ -236,11 +236,8 @@ g["materials"].append({"name": "K_metal_link", "doubleSided": True, "pbrMetallic
     "baseColorFactor": [0.55, 0.55, 0.6, 1], "roughnessFactor": 0.3, "metallicFactor": 1.0}})
 STEEL_ = len(g["materials"]) - 1
 triangle((0, neck_y - 0.028, front([body], 0, neck_y - 0.028) + 0.014), 0.036, body)
-z_ = front([body], 0, neck_y - 0.008) + 0.016
-for dx in (-0.0035, 0.0035):
-    strip(STEEL_, [(dx, neck_y + 0.008, z_), (dx, neck_y - 0.019, z_)], [(0, 0, 1)] * 2, [(1, 0, 0)] * 2, 0.0022, skin_from=body)
-for y_ in (neck_y + 0.008, neck_y - 0.019):
-    strip(STEEL_, [(-0.0045, y_, z_), (0.0045, y_, z_)], [(0, 0, 1)] * 2, [(0, 1, 0)] * 2, 0.0025, skin_from=body)
+z_ = front([body], 0, neck_y - 0.012) + 0.016
+strip(STEEL_, [(0, neck_y + 0.004, z_), (0, neck_y - 0.02, z_)], [(0, 0, 1)] * 2, [(1, 0, 0)] * 2, 0.004, skin_from=body)
 waist = 0.975
 triangle((-0.07, waist - 0.035, front([skirt], -0.07, waist - 0.035) + 0.012), 0.038, skirt)
 
