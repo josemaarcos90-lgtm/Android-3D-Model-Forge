@@ -331,8 +331,7 @@ for i in used:
     p[i] += radial / (np.linalg.norm(radial) + 1e-9) * amount
 write(tops["prim"]["attributes"]["POSITION"], p)
 
-piping(tops, RIB, 0.0045)
-piping(skirt, CRIMSON, 0.0022, lambda c: c[1] < 0.82)
+piping(tops, RIB, 0.003)
 
 # ribbed cuffs
 jp = p[used]
@@ -348,15 +347,9 @@ for side in (-1, 1):
         line = np.array((side * x, cy, cz)) + out * rad
         strip(RIB, line, out, np.tile((1, 0, 0), (28, 1)), 0.01, skin_from=tops, closed=True)
 
-# knitted welt at the top of each stocking, found from the painted edge
-uv = read(body["prim"]["attributes"]["TEXCOORD_0"])
-u_ = np.unique(body["idx"])
-edge_ = u_[(np.abs(uv[u_, 1] - 0.62) < 0.012) & (np.abs(body["pos"][u_, 0]) < 0.2) & (body["pos"][u_, 1] < 0.8)]
-if len(edge_):
-    sock = float(np.median(body["pos"][edge_, 1]))
-    for leg in ("leftUpperLeg", "rightUpperLeg"):
-        band(RIB, [body], sock, 0.018, cx=world(human[leg])[0], limit=0.085, gap=0.002)
-    print("stocking top at", round(sock, 3))
+# knitted welt at the top of each stocking
+for leg in ("leftUpperLeg", "rightUpperLeg"):
+    band(RIB, [body], 0.605, 0.018, cx=world(human[leg])[0], limit=0.085, gap=0.0015)
 
 
 # buckles and cross stitches on the hanging straps

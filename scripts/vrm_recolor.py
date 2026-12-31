@@ -54,8 +54,8 @@ for i in (15, 18):
     hair = load(i)
     w, h = hair.size
     fade = Image.new("L", (1, h))
-    fade.putdata([int(255 * min(1, max(0, (y / h - 0.45) / 0.4))) for y in range(h)])
-    mixed = Image.composite(tone(hair, (25, 4, 10), (150, 18, 40)), tone(hair, (8, 7, 10), (70, 58, 68)), fade.resize((w, h)))
+    fade.putdata([int(255 * min(1, max(0, (y / h - 0.34) / 0.45))) for y in range(h)])
+    mixed = Image.composite(tone(hair, (45, 4, 14), (225, 28, 55)), tone(hair, (8, 7, 10), (70, 58, 68)), fade.resize((w, h)))
     save(i, mixed)
 save(24, tone(load(24), (10, 8, 12), (60, 40, 48)))                    # coloured streaks
 save(26, Image.new("RGBA", load(26).size, (0, 0, 0, 0)))  # ribbons off
@@ -207,7 +207,7 @@ project(10, "Body", Image.new("RGBA", (8, 8), tuple(int(v) for v in np.median(sk
         only=lambda c: (c[:, 0] - c[:, 1] > 90) | (c.max(1) < 70) & (c[:, 0] > c[:, 2]))
 art, draw = canvas(640, 170)
 words(draw, (0, 0, 640, 170), [("KATSUMI", RED)])
-project(10, "Body", art, (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.14, 0.037), (0, 0, 1))
+project(10, "Body", art, (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.118, 0.031), (0, 0, 1))
 
 # left sleeve (T-pose: text "up" points to the shoulder): the logo cut from her character sheet
 art = Image.open("assets/vrm/logo_turbina.png").convert("RGBA")
