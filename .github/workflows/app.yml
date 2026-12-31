@@ -1,0 +1,48 @@
+name: App idle preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/app.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build model and render idle
+        run: |
+          set -o pipefail
+          mkdir -p out
+          python3 -m pip install -q pillow numpy
+          python3 scripts/vrm_recolor.py assets/vrm/base.vrm out/katsumi.vrm
+          python3 scripts/vrm_outfit.py out/katsumi.vrm
+          python3 scripts/vrm_proportions.py out/katsumi.vrm
+          npm install --no-save --silent playwright@1.56.1
+          npx playwright install --with-deps chromium > /dev/null
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          node app/preview.mjs 2>&1 | tee logs.txt
+          ffmpeg -v error -y -framerate 12 -i out/frames/%04d.png -c:v libx264 -crf 23 -pix_fmt yuv420p -movflags +faststart out/anim.mp4
+          ffmpeg -v error -y -i out/frames/%04d.png -vf "select='not(mod(n\,32))',scale=360:640,tile=6x1" -frames:v 1 out/anim_sheet.png
+      - name: Save CI results snapshot
+        if: always()
+        env:
+          STATUS: ${{ job.status }}
+        run: |
+          set +e
+          rm -rf /tmp/ci && mkdir -p /tmp/ci
+          cp logs.txt out/report.json out/anim_sheet.png out/anim.mp4 /tmp/ci/ 2>/dev/null
+          echo "run=${{ github.run_number }} type=app status=$STATUS sha=${{ github.sha }}" > /tmp/ci/STATUS.txt
+          git fetch origin ci-results
+          git worktree add -B ci-results /tmp/wt origin/ci-results
+          d=/tmp/wt/latest/app; rm -rf "$d" && mkdir -p "$d" && cp /tmp/ci/* "$d"/
+          cd /tmp/wt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "App preview run ${{ github.run_number }}: $STATUS"
+          for i in 1 2 3; do git pull -q --rebase origin ci-results && git push -q origin ci-results && break; sleep 5; done
