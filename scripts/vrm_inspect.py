@@ -91,3 +91,21 @@ for name, deg in (("front", 0), ("side", 90), ("back", 180)):
     cam.rotation_euler = (mid - cam.location).to_track_quat("-Z", "Y").to_euler()
     scene.render.filepath = os.path.abspath(os.path.join(out, name + ".png"))
     bpy.ops.render.render(write_still=True)
+
+# close-ups to check the prints
+scene.render.resolution_x, scene.render.resolution_y = 720, 720
+cam.data.ortho_scale = 0.75
+chest = Vector((0.12, 0, lo.z + 1.13))
+for name, dist in (("torso", 5), ("torso_back", -5)):
+    cam.location = chest + Vector((0, front * dist, 0))
+    cam.rotation_euler = (chest - cam.location).to_track_quat("-Z", "Y").to_euler()
+    if name == "torso_back":
+        for o in meshes:
+            for i, m in enumerate(o.data.materials):
+                if m and "HAIR" in m.name:
+                    m.node_tree.nodes.clear()
+                    t = m.node_tree.nodes.new("ShaderNodeBsdfTransparent")
+                    e = m.node_tree.nodes.new("ShaderNodeOutputMaterial")
+                    m.node_tree.links.new(t.outputs[0], e.inputs["Surface"])
+    scene.render.filepath = os.path.abspath(os.path.join(out, name + ".png"))
+    bpy.ops.render.render(write_still=True)

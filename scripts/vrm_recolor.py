@@ -4,7 +4,8 @@ import json
 import struct
 import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageOps
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 src, dst = sys.argv[1], sys.argv[2]
 data = open(src, "rb").read()
@@ -95,6 +96,126 @@ cyan = where(shoes, lambda r, g, b, a: b > r + 60 and g > r + 50)
 white = where(shoes, lambda r, g, b, a: min(r, g, b) > 150)
 shoes = Image.composite(Image.new("RGBA", shoes.size, RED + (255,)), shoes, cyan)
 save(12, Image.composite(tone(shoes, BLACK, (70, 62, 70)), shoes, white))
+
+# ---- prints, projected in 3D so they land right whatever the UV layout ----
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+CREAM = (235, 228, 225)
+
+
+def accessor(i):
+    a = gltf["accessors"][i]
+    view = gltf["bufferViews"][a["bufferView"]]
+    dtype = np.dtype({5126: "<f4", 5125: "<u4", 5123: "<u2"}[a["componentType"]])
+    cols = {"SCALAR": 1, "VEC2": 2, "VEC3": 3}[a["type"]]
+    size = cols * dtype.itemsize
+    stride = view.get("byteStride") or size
+    raw = np.frombuffer(views[a["bufferView"]], np.uint8, offset=a.get("byteOffset", 0))
+    rows = np.arange(a["count"])[:, None] * stride + np.arange(size)
+    return np.frombuffer(raw[rows].tobytes(), dtype).reshape(a["count"], cols)
+
+
+def project(image_index, material_part, art, center, right, up, size, normal):
+    """Paint `art` on the surface as seen from `normal`; glTF axes: +Y up, +Z front."""
+    tex = np.array(load(image_index))
+    h, w = tex.shape[:2]
+    art = np.array(art)
+    center, right, up, normal = (np.array(v, float) for v in (center, right, up, normal))
+    for mesh in gltf["meshes"]:
+        for prim in mesh["primitives"]:
+            if material_part not in gltf["materials"][prim["material"]]["name"]:
+                continue
+            att = prim["attributes"]
+            pos, nor, uv = (accessor(att[k]) for k in ("POSITION", "NORMAL", "TEXCOORD_0"))
+            for tri in accessor(prim["indices"]).reshape(-1, 3):
+                rel = pos[tri] - center
+                if np.abs(rel @ right).min() > size[0] or np.abs(rel @ up).min() > size[1]:
+                    continue
+                if (nor[tri] @ normal).max() < 0.15 or np.abs(rel @ normal).min() > 0.25:
+                    continue
+                t = uv[tri] * (w, h)
+                x0, y0 = np.floor(t.min(0)).astype(int).clip(0)
+                x1, y1 = np.ceil(t.max(0)).astype(int) + 1
+                gx, gy = np.meshgrid(np.arange(x0, min(x1, w)) + 0.5, np.arange(y0, min(y1, h)) + 0.5)
+                e1, e2 = t[1] - t[0], t[2] - t[0]
+                det = e1[0] * e2[1] - e1[1] * e2[0]
+                if abs(det) < 1e-9 or not gx.size:
+                    continue
+                dx, dy = gx - t[0][0], gy - t[0][1]
+                b1 = (dx * e2[1] - dy * e2[0]) / det
+                b2 = (dy * e1[0] - dx * e1[1]) / det
+                inside = (b1 >= -0.02) & (b2 >= -0.02) & (b1 + b2 <= 1.02)
+                point = rel[0] + b1[..., None] * (rel[1] - rel[0]) + b2[..., None] * (rel[2] - rel[0])
+                u = point @ right / size[0] + 0.5
+                v = 0.5 - point @ up / size[1]
+                inside &= (u >= 0) & (u < 1) & (v >= 0) & (v < 1)
+                if not inside.any():
+                    continue
+                sample = art[(v[inside] * art.shape[0]).astype(int), (u[inside] * art.shape[1]).astype(int)]
+                px, py = gx[inside].astype(int), gy[inside].astype(int)
+                alpha = sample[:, 3:4] / 255.0
+                tex[py, px, :3] = (sample[:, :3] * alpha + tex[py, px, :3] * (1 - alpha)).astype(np.uint8)
+    save(image_index, Image.fromarray(tex))
+
+
+def canvas(w, h):
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    return img, ImageDraw.Draw(img)
+
+
+def words(draw, box, lines):
+    """Fit each (text, colour) line into an equal slice of the box."""
+    x0, y0, x1, y1 = box
+    step = (y1 - y0) / len(lines)
+    for k, (text, colour) in enumerate(lines):
+        font = ImageFont.truetype(FONT, int(step))
+        l, t, r, b = font.getbbox(text)
+        font = ImageFont.truetype(FONT, int(step * min(1, (x1 - x0) * 0.95 / (r - l))))
+        draw.text(((x0 + x1) / 2, y0 + step * (k + 0.5)), text, font=font, fill=colour, anchor="mm",
+                  stroke_width=3, stroke_fill=(10, 5, 8))
+
+
+def triangle(draw, cx, cy, side, width):
+    for scale in (1, 0.45):
+        s = side * scale
+        pts = [(cx, cy - s * 0.58), (cx + s / 2, cy + s * 0.29), (cx - s / 2, cy + s * 0.29)]
+        draw.line(pts + pts[:2], fill=RED, width=width, joint="curve")
+
+
+# crop top: cover the old print, then the name
+patch = Image.new("RGBA", (64, 64), (27, 25, 28, 255))
+project(10, "Body", patch, (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.175, 0.075), (0, 0, 1))
+art, draw = canvas(640, 170)
+words(draw, (0, 0, 640, 170), [("KATSUMI", RED)])
+project(10, "Body", art, (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.14, 0.037), (0, 0, 1))
+
+# left sleeve (T-pose: text "up" points to the shoulder): turbo and slogan
+art, draw = canvas(480, 960)
+draw.polygon([(60, 330), (20, 180), (110, 215), (90, 40), (200, 130), (260, 10), (320, 130), (440, 60),
+              (400, 220), (470, 200), (420, 330)], fill=(170, 15, 30))
+draw.ellipse((80, 90, 400, 410), fill=(150, 152, 160), outline=(15, 12, 16), width=14)
+draw.rectangle((300, 105, 450, 195), fill=(150, 152, 160), outline=(15, 12, 16), width=12)
+draw.ellipse((135, 145, 345, 355), fill=(35, 32, 38))
+for k in range(9):
+    draw.pieslice((150, 160, 330, 340), k * 40, k * 40 + 24, fill=(185, 188, 196))
+draw.ellipse((210, 220, 270, 280), fill=(90, 92, 100), outline=(15, 12, 16), width=8)
+words(draw, (0, 450, 480, 900), [("AR \u00c9", CREAM), ("DE GRA\u00c7A", CREAM)])
+project(13, "Tops", art, (0.31, 1.23, 0.05), (0, 1, 0), (-1, 0, 0), (0.125, 0.25), (0, 0, 1))
+
+# back of the jacket
+art, draw = canvas(600, 640)
+triangle(draw, 300, 300, 420, 34)
+words(draw, (0, 450, 600, 600), [("KATSUMI", RED)])
+project(13, "Tops", art, (0, 1.03, -0.1), (-1, 0, 0), (0, 1, 0), (0.22, 0.235), (0, 0, -1))
+
+# hair clips: the star becomes her triangle, the other stars go away
+clips = load(20)
+draw = ImageDraw.Draw(clips)
+draw.rectangle((0, 340, 372, 590), fill=(0, 0, 0, 0))
+draw.polygon([(88, 362), (170, 545), (6, 545)], outline=(235, 35, 55), width=24)
+save(20, clips)
+pins = load(22)
+blue = where(pins, lambda r, g, b, a: b > r + 50)
+save(22, Image.composite(Image.new("RGBA", pins.size, (0, 0, 0, 0)), pins, blue))
 
 gltf["extensions"]["VRMC_vrm"]["meta"]["name"] = "Katsumi"
 body_bytes = bytearray()
