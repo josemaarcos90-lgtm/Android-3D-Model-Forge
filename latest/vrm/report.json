@@ -135,7 +135,22 @@
   "J_Sec_R_CoatSkirtSide2_end_01",
   "J_Sec_R_CoatSkirtSide2_end_01_end",
   "J_Bip_R_Foot",
-  "J_Bip_R_ToeBase"
+  "J_Bip_R_ToeBase",
+  "K_ribbon0_0",
+  "K_ribbon0_1",
+  "K_ribbon0_2",
+  "K_ribbon0_3",
+  "K_ribbon0_4",
+  "K_ribbon1_0",
+  "K_ribbon1_1",
+  "K_ribbon1_2",
+  "K_ribbon1_3",
+  "K_ribbon1_4",
+  "K_ribbon2_0",
+  "K_ribbon2_1",
+  "K_ribbon2_2",
+  "K_ribbon2_3",
+  "K_ribbon2_4"
  ],
  "meshes": [
   {
@@ -224,7 +239,7 @@
   },
   {
    "name": "Hair",
-   "vertices": 9255,
+   "vertices": 9024,
    "materials": [
     "N00_000_Hair_00_HAIR_01 (Instance)",
     "N00_000_Hair_00_HAIR_02 (Instance)",
@@ -232,6 +247,16 @@
     "N00_000_Hair_00_HAIR_04 (Instance)",
     "N00_000_Hair_00_HAIR_05 (Instance)",
     "N00_000_Hair_00_HAIR_06 (Instance)"
+   ],
+   "shape_keys": []
+  },
+  {
+   "name": "K_outfit",
+   "vertices": 9948,
+   "materials": [
+    "K_leather",
+    "K_red",
+    "K_metal"
    ],
    "shape_keys": []
   }
@@ -426,6 +451,36 @@
     "J_Sec_Hair2_08",
     "J_Sec_Hair3_08",
     "J_Sec_Hair3_08_end"
+   ]
+  },
+  {
+   "name": "Ribbon0",
+   "joints": [
+    "K_ribbon0_0",
+    "K_ribbon0_1",
+    "K_ribbon0_2",
+    "K_ribbon0_3",
+    "K_ribbon0_4"
+   ]
+  },
+  {
+   "name": "Ribbon1",
+   "joints": [
+    "K_ribbon1_0",
+    "K_ribbon1_1",
+    "K_ribbon1_2",
+    "K_ribbon1_3",
+    "K_ribbon1_4"
+   ]
+  },
+  {
+   "name": "Ribbon2",
+   "joints": [
+    "K_ribbon2_0",
+    "K_ribbon2_1",
+    "K_ribbon2_2",
+    "K_ribbon2_3",
+    "K_ribbon2_4"
    ]
   }
  ]
