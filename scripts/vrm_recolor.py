@@ -204,11 +204,9 @@ art, draw = canvas(640, 170)
 words(draw, (0, 0, 640, 170), [("KATSUMI", RED)])
 project(10, "Body", art, (0, 1.163, 0.08), (1, 0, 0), (0, 1, 0), (0.14, 0.037), (0, 0, 1))
 
-# left sleeve (T-pose: text "up" points to the shoulder): turbo and slogan
-# the patch is cut from the owner's character sheet
-art = Image.open("assets/vrm/turbo.png").convert("RGBA")
-wide = 0.096
-project(13, "Tops", art, (0.305, 1.212, 0.05), (0, 1, 0), (-1, 0, 0), (wide, wide * art.height / art.width), (0, 0, 1))
+# left sleeve (T-pose: text "up" points to the shoulder): the logo cut from her character sheet
+art = Image.open("assets/vrm/logo_turbina.png").convert("RGBA")
+project(13, "Tops", art, (0.31, 1.212, 0.05), (0, 1, 0), (-1, 0, 0), (0.098, 0.154), (0, 0, 1))
 
 # back of the jacket
 art, draw = canvas(600, 640)
