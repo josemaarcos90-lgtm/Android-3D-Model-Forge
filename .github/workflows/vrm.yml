@@ -43,7 +43,14 @@ jobs:
       - name: Inspect and render
         run: |
           set -o pipefail
-          ~/blender/blender -b --python-exit-code 1 --python scripts/vrm_inspect.py -- assets/vrm/base.vrm out 2>&1 | grep -v "^Fra:" | tee -a logs.txt
+          python3 -m pip install -q pillow
+          mkdir -p out
+          python3 scripts/vrm_recolor.py assets/vrm/base.vrm out/katsumi.vrm | tee -a logs.txt
+          ~/blender/blender -b --python-exit-code 1 --python scripts/vrm_inspect.py -- out/katsumi.vrm out 2>&1 | grep -v "^Fra:" | tee -a logs.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: katsumi-vrm
+          path: out/katsumi.vrm
       - name: Save CI results snapshot
         if: always()
         env:
