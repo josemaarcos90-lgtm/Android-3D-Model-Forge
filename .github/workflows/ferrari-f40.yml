@@ -1,0 +1,40 @@
+name: Build Ferrari F40
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/ferrari_f40.py"
+      - ".github/workflows/ferrari-f40.yml"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Blender 4.2.3
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          mkdir -p "$HOME/blender"
+          tar -xf /tmp/blender.tar.xz -C "$HOME/blender" --strip-components=1
+      - name: Install Blender runtime libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1
+      - name: Generate F40 model
+        env:
+          OUT_DIR: out
+        run: |
+          mkdir -p out
+          "$HOME/blender/blender" -b --factory-startup --python-exit-code 1 --python scripts/ferrari_f40.py
+      - name: Upload GLB, BLEND and preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrari-f40-blender-4.2.3
+          path: out/
+          if-no-files-found: error
+          retention-days: 30
